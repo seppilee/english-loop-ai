@@ -4,7 +4,7 @@ Mobile-first English study MVP for a 300-day vocabulary project.
 
 ## Features
 
-- Name-based local demo profiles, today vocabulary, TTS audio, student writing, OpenAI-based server-side correction (when configured), three study examples
+- Name-based local demo profiles, today vocabulary, TTS audio, student writing, Groq-powered server-side correction (when configured), three study examples
 - Fill-in-from-Korean memorization quiz, preview writing, guardian confirmation of reading, per-day reward ledger, KakaoTalk-friendly text copy
 - Responsive student and parent demonstration views
 
@@ -16,11 +16,11 @@ cp .env.example .env.local
 npm run dev
 ```
 
-For AI corrections, configure `OPENAI_API_KEY` **server-side**. No key means the AI correction button returns a clear configuration message; it does not invent a correction.
+For AI corrections, configure `GROQ_API_KEY` **server-side**. The app uses Groq's `openai/gpt-oss-20b` model within the limits of your Groq plan. No key means the AI correction button returns a clear configuration message; it does not invent a correction.
 
 ## Deployment
 
-Framework: Next.js. Import into Vercel or deploy with its API/CLI. Configure `OPENAI_API_KEY` in Vercel Project Settings > Environment Variables for secure AI calls.
+Framework: Next.js. Import into Vercel or deploy with its API/CLI. Configure `GROQ_API_KEY` in Vercel Project Settings > Environment Variables for secure AI calls.
 
 ## Security and product limitations
 
