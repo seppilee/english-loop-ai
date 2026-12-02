@@ -9,8 +9,8 @@ const SentencePacks=dynamic(()=>import('./sentence-packs').then(module=>module.S
 type Missions={reading:boolean;memory:boolean;tomorrow:boolean;tomorrowText:string;writing:string;correction?:Correction};
 type Correction={corrected:string;natural:string;korean:string;explanation:string};
 type RecordMap=Record<string,Missions>;
-type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>};
-const initialStore:Store={people:[],records:{},payouts:{},packProgress:{}};
+type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>; guestPackProgress:string[]};
+const initialStore:Store={people:[],records:{},payouts:{},packProgress:{},guestPackProgress:[]};
 const DEFAULT_RECORD:Missions={reading:false,memory:false,tomorrow:false,tomorrowText:'',writing:''};
 function kstHuman(date:string){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
 function money(v:number){return v.toLocaleString('ko-KR')+'원'}
@@ -22,6 +22,7 @@ export default function Home(){
  const [person,setPerson]=useState('');
  const [nameInput,setNameInput]=useState('');
  const [section,setSection]=useState<'learn'|'memorize'|'packs'|'wallet'|'parent'>('learn');
+ const [selectedPack,setSelectedPack]=useState<'exam'|'business'>('exam');
  const [date,setDate]=useState('2026-12-03');
  const [writing,setWriting]=useState('');
  const [feedback,setFeedback]=useState<Correction|null>(null);
@@ -36,7 +37,16 @@ export default function Home(){
  const [showToday,setShowToday]=useState(false);
  const lesson=useMemo(()=>lessonFor(date),[date]);
  const nextLesson=lessons[Math.min(lessons.length-1,lessons.findIndex(l=>l.word===lesson.word)+1)];
- useEffect(()=>{setDate(TODAY());setStore(safeRead());setReady(true)},[]);
+ useEffect(()=>{
+  setDate(TODAY());
+  setStore(safeRead());
+  setReady(true);
+  const pack=new URLSearchParams(window.location.search).get('pack');
+  if(pack==='exam'||pack==='business'){
+   setSelectedPack(pack);
+   setSection('packs');
+  }
+ },[]);
  useEffect(()=>{if(ready)localStorage.setItem('english-loop-ai-demo-v1',JSON.stringify(store))},[store,ready]);
  const record=store.records[person]?.[date]??DEFAULT_RECORD;
  useEffect(()=>{setWriting(record.writing||'');setFeedback(record.correction||null);setAnswers(['','','']);setIncorrectAnswers([]);setRevealed({});setTestOpen(false);setError('')},[person,date]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,8 +99,17 @@ export default function Home(){
    setTestOpen(false);
   }
  }
+ function openPack(pack:'exam'|'business'){
+  setSelectedPack(pack);
+  setSection('packs');
+ }
+
  function recordPackSentence(id:string){
   setStore(previous=>{
+   if(!person){
+    if(previous.guestPackProgress.includes(id))return previous;
+    return {...previous,guestPackProgress:[...previous.guestPackProgress,id]};
+   }
    const mastered=Object.hasOwn(previous.packProgress,person)?previous.packProgress[person]:[];
    if(mastered.includes(id))return previous;
    return {...previous,packProgress:{...previous.packProgress,[person]:[...mastered,id]}};
@@ -107,7 +126,29 @@ export default function Home(){
    <div className="workspace">
     <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 300일의 작은 성장</div><div className="top-actions"><div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={()=>setPerson('')}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
     <div className="content">
-      {!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 체험판 학습 내역은 이 브라우저에만 저장됩니다.</p></div></>:
+      {section!=='packs'&&(!person||section==='learn')?<section className="pack-entry" aria-labelledby="pack-entry-title">
+       <div className="pack-entry-heading">
+        <h2 id="pack-entry-title">문장 암기 패키지</h2>
+        <span>무료 데모</span>
+       </div>
+       <div className="pack-entry-grid">
+        <button type="button" className="pack-entry-card" onClick={()=>openPack('exam')}>
+         <BookOpen size={20} aria-hidden="true"/>
+         <span><strong>수능 대비 1,000문장</strong><small>25개 주제로 수능 영어 구문 연습</small></span>
+         <ChevronRight size={18} aria-hidden="true"/>
+        </button>
+        <button type="button" className="pack-entry-card" onClick={()=>openPack('business')}>
+         <BookOpen size={20} aria-hidden="true"/>
+         <span><strong>기초 비즈니스 회화 100문장</strong><small>인사와 일정, 이메일 등 쉬운 표현</small></span>
+         <ChevronRight size={18} aria-hidden="true"/>
+        </button>
+       </div>
+       {!person?<p>카드를 누르면 바로 체험할 수 있어요. 별명 기록을 이어가려면 아래에서 선택하세요.</p>:null}
+      </section>:null}
+      {section==='packs'?<>
+       {!person?<button type="button" className="secondary pack-entry-back" onClick={()=>setSection('learn')}><ArrowLeft size={16} aria-hidden="true"/> 처음 화면</button>:null}
+       <SentencePacks key={`${person}-${selectedPack}`} initialPack={selectedPack} mastered={person?(Object.hasOwn(store.packProgress,person)?store.packProgress[person]:[]):store.guestPackProgress} onMaster={recordPackSentence}/>
+      </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 체험판 학습 내역은 이 브라우저에만 저장됩니다.</p></div></>:
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 300</small></strong></div></div></div>
       {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<div className="word-card"><div className="word-info"><span className="word-tag"><Sparkles size={13}/> 수능 필수 어휘 · {lesson.rank}위</span><div className="word-row"><h3>{lesson.word}</h3><button className="speak" aria-label="단어 발음 듣기" onClick={()=>playPronunciation('word')}><Volume2 size={22}/></button></div><div className="phonetics">{lesson.pronunciation}</div><div className="meaning">{lesson.meaning}</div><p className="derivation"><span>함께 익힐 표현</span> {lesson.derivations}</p></div><div className="word-decor"><span>ABC</span><i>✦</i></div></div>
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>틀려도 괜찮아요! 직접 생각하고 써보는 게 가장 중요해요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>{writing.length} / 650자</span><button className="primary" disabled={writing.trim().length<5||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
@@ -156,7 +197,6 @@ export default function Home(){
         <div className="action-row"><span>대소문자와 문장부호는 채점에서 제외</span><button className="primary" onClick={checkMemory}>제출하고 채점하기 <Check size={18}/></button></div>
        </div>:null}
        <div className="panel tasks"><div className="task-head"><h2>오늘의 나머지 미션</h2><span>아빠 확인 후 완료 처리</span></div><button className={'task '+(record.reading?'task-done':'')} onClick={()=>changeMissions({reading:!record.reading})}><span className="check-box">{record.reading?<Check size={17}/>:null}</span><div><strong>큰 소리로 3번씩 읽어주기</strong><p>아빠 앞에서 세 문장 읽기 · 보호자가 확인한 뒤 체크</p></div><b>+500원</b></button><div className="tomorrow"><div className="tomorrow-head"><PenLine size={19}/><div><strong>내일 단어 미리 영작</strong><small>{nextLesson.word} — {nextLesson.meaning}</small></div><b>+500원</b></div><textarea placeholder={`${nextLesson.word}를 활용해 영어 문장을 직접 써보세요.`} value={record.tomorrowText} onChange={e=>changeMissions({tomorrowText:e.target.value,tomorrow:false})}/><button className="secondary" disabled={record.tomorrowText.trim().length<5||!record.tomorrowText.toLowerCase().includes(nextLesson.word)} onClick={()=>changeMissions({tomorrow:true})}>{record.tomorrow?<><Check size={16}/> 영작 미션 완료</>:'내일 영작 제출하기'}</button></div></div></>:
-      section==='packs'?<SentencePacks key={person} mastered={Object.hasOwn(store.packProgress,person)?store.packProgress[person]:[]} onMaster={recordPackSentence}/>:
       section==='wallet'?<><div className="section-heading"><span className="step-pill">MY REWARDS</span><h2>나의 영어 적립금 통장</h2></div><div className="wallet-hero"><div><span>나의 누적 적립금</span><strong>{money(totalFor(person))}</strong><p>매일 조금씩 쌓이는 나의 노력 ✨</p></div><div className="wallet-icon"><Wallet size={42}/></div></div><div className="panel"><div className="task-head"><h2>오늘 미션 내역</h2><span>{date}</span></div>{[['큰 소리로 읽기',record.reading,500],['세 문장 암기 테스트',record.memory,1500],['내일 단어 미리 영작',record.tomorrow,500]].map(([label,done,amount])=><div className="reward-line" key={String(label)}><span>{done?<CheckCircle2 size={19} className="green"/>:<div className="empty-dot"/>}{label}</span><b>{done?'+'+money(Number(amount)):'미완료'}</b></div>)}<div className="reward-total"><span>오늘 적립</span><b>{money(todayAmount)}</b></div><div className="note"><ShieldCheck size={17}/> 중복 적립 없이 날짜별로 합산됩니다. 지급액 관리와 기기 간 동기화는 정식 버전에서 제공할 예정입니다.</div></div><div className="bottom-actions"><button className="primary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div></>:
       <><div className="section-heading"><span className="step-pill">PARENT VIEW</span><h2>학생별 학습 현황</h2></div><div className="warning-note"><LockKeyhole size={18}/><div><b>체험판 관리자 화면</b><p>로그인 기능을 연결하기 전에는 같은 브라우저를 사용하는 누구나 볼 수 있습니다. 실제 학생 정보는 입력하지 마세요.</p></div></div><div className="people-grid">{store.people.map(p=><div className="person-card" key={p}><div className="person-card-head"><span className="avatar">{p.slice(0,1)}</span><strong>{p}</strong></div><span>누적 적립금</span><b>{money(totalFor(p))}</b><small>오늘 미션 {([store.records[p]?.[date]?.reading,store.records[p]?.[date]?.memory,store.records[p]?.[date]?.tomorrow].filter(Boolean).length)}/3</small></div>)}</div><div className="note">현재는 사용자 기기에만 기록됩니다. 공식적인 학습 기록 및 보상 정산에는 보호자 계정과 서버 데이터베이스가 필요합니다.</div></>}
       </>}

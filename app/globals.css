@@ -32,3 +32,17 @@
 .pack-navigation { justify-content: space-between; }
 .pack-navigation button { min-height: 44px; }
 .mobile-nav button { flex: 1; min-width: 0; padding-inline: 2px; }
+
+.pack-entry { margin: 0 0 24px; padding: 16px; border: 1px solid #dce4f6; border-radius: 16px; background: #f0f4ff; }
+.pack-entry-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pack-entry-heading h2 { margin: 0; font-size: 17px; }
+.pack-entry-heading > span { color: #405995; background: #fff; border-radius: 12px; padding: 4px 8px; font-size: 11px; font-weight: 800; }
+.pack-entry-grid { display: grid; gap: 8px; }
+.pack-entry-card { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 12px; text-align: left; color: #203761; background: #fff; border: 1px solid #cbd8f4; border-radius: 10px; }
+.pack-entry-card:hover, .pack-entry-card:focus-visible { border-color: #5272df; }
+.pack-entry-card svg { flex: none; color: #5272df; }
+.pack-entry-card > span { flex: 1; }
+.pack-entry-card strong, .pack-entry-card small { display: block; }
+.pack-entry-card small { margin-top: 3px; color: #566784; }
+.pack-entry > p { margin: 12px 0 0; color: #42546f; font-size: 12px; line-height: 1.7; }
+@media (min-width: 650px) { .pack-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

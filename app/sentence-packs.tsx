@@ -30,8 +30,8 @@ type ProgressProps = {
   onMaster: (id: string) => void;
 };
 
-export function SentencePacks({ mastered, onMaster }: ProgressProps) {
-  const [packId, setPackId] = useState<PackId>('exam');
+export function SentencePacks({ initialPack, mastered, onMaster }: ProgressProps & { initialPack: PackId }) {
+  const [packId, setPackId] = useState(initialPack);
   const [unitIndex, setUnitIndex] = useState(0);
   const pack = packs[packId];
   const unit = pack.units[unitIndex];
