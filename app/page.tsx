@@ -29,13 +29,15 @@ export default function Home(){
  const activeAudio=useRef<HTMLAudioElement|null>(null);
  const [answers,setAnswers]=useState(['','','']);
  const [testOpen,setTestOpen]=useState(false);
+ const [incorrectAnswers,setIncorrectAnswers]=useState<number[]>([]);
+ const [revealed,setRevealed]=useState<Partial<Record<number,'hint'|'answer'>>>({});
  const [showToday,setShowToday]=useState(false);
  const lesson=useMemo(()=>lessonFor(date),[date]);
  const nextLesson=lessons[Math.min(lessons.length-1,lessons.findIndex(l=>l.word===lesson.word)+1)];
  useEffect(()=>{setDate(TODAY());setStore(safeRead());setReady(true)},[]);
  useEffect(()=>{if(ready)localStorage.setItem('english-loop-ai-demo-v1',JSON.stringify(store))},[store,ready]);
  const record=store.records[person]?.[date]??DEFAULT_RECORD;
- useEffect(()=>{setWriting(record.writing||'');setFeedback(record.correction||null);setAnswers(['','','']);setTestOpen(false);setError('')},[person,date]); // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{setWriting(record.writing||'');setFeedback(record.correction||null);setAnswers(['','','']);setIncorrectAnswers([]);setRevealed({});setTestOpen(false);setError('')},[person,date]); // eslint-disable-line react-hooks/exhaustive-deps
  useEffect(()=>{
   setAudioError('');
   return ()=>{
@@ -67,7 +69,24 @@ export default function Home(){
  const todayAmount=(record.reading?500:0)+(record.memory?1500:0)+(record.tomorrow?500:0);
  function join(){const n=nameInput.trim().slice(0,24);if(!n)return;setStore(s=>({...s,people:s.people.includes(n)?s.people:[...s.people,n]}));setPerson(n);setSection('learn')}
  async function correct(){if(!writing.trim()||working)return;setError('');setWorking(true);changeMissions({writing:writing.trim()});try{const response=await fetch('/api/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({word:lesson.word,sentence:writing.trim()})});const data=await response.json();if(!response.ok){setError(data.error||'교정이 실패했습니다.');return}setFeedback(data);changeMissions({writing:writing.trim(),correction:data})}catch{setError('네트워크 오류가 발생했습니다.')}finally{setWorking(false)}}
- function checkMemory(){if(answers.every((v,i)=>canon(v)===canon(lesson.examples[i].english))){changeMissions({memory:true});setTestOpen(false);setError('')}else setError('아직 정답과 다른 문장이 있어요. 아래 힌트를 참고해 다시 도전해 보세요.')}
+ function editMemoryAnswer(index:number,value:string){
+  setAnswers(previous=>previous.map((answer,i)=>i===index?value:answer));
+  setIncorrectAnswers(previous=>previous.filter(i=>i!==index));
+ }
+
+ function toggleMemoryReveal(index:number,kind:'hint'|'answer'){
+  setRevealed(previous=>({...previous,[index]:previous[index]===kind?undefined:kind}));
+ }
+
+ function checkMemory(){
+  const incorrect=lesson.examples.flatMap((example,i)=>canon(answers[i]??'')===canon(example.english)?[]:[i]);
+  setIncorrectAnswers(incorrect);
+  setRevealed({});
+  if(incorrect.length===0){
+   changeMissions({memory:true});
+   setTestOpen(false);
+  }
+ }
  function copyReport(){const txt=`📚 English Loop AI | ${date}\n👧 ${person}\n오늘 단어: ${lesson.word} (${lesson.meaning})\n\n${lesson.examples.map((e,i)=>`${i+1}. ${e.english}\n${e.korean}`).join('\n\n')}\n\n🔊 큰 소리로 읽기: ${record.reading?'완료':'미완료'}\n🧠 3문장 암기: ${record.memory?'완료':'미완료'}\n✍️ 내일 단어 영작: ${record.tomorrow?'완료':'미완료'}\n💰 오늘 적립금: ${money(todayAmount)}\n🏦 누적 적립금: ${money(totalFor(person))}`;navigator.clipboard.writeText(txt).then(()=>setError('카카오톡에 붙여넣을 학습 결과를 복사했어요.')).catch(()=>setError('복사 권한을 확인해 주세요.'))}
  const nav=[{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'wallet',icon:Wallet,label:'적립금'},{key:'parent',icon:Users,label:'전체 현황'}] as const;
  return <main className="shell">
@@ -85,7 +104,48 @@ export default function Home(){
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>틀려도 괜찮아요! 직접 생각하고 써보는 게 가장 중요해요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>{writing.length} / 650자</span><button className="primary" disabled={writing.trim().length<5||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
         <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 카카오톡 공유용 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
       section==='memorize'?<><div className="section-heading"><span className="step-pill">STEP 04</span><h2>3문장 암기 도전</h2></div><div className="panel challenge"><div className="round-icon"><ClipboardCheck size={27}/></div><h2>이제 내 문장으로 만들어 볼까요?</h2><p>한국어 뜻을 보고 영어 문장 3개를 정확히 입력하면 암기 미션이 완료됩니다.</p><div className="progress-line"><span>암기 미션</span><strong>{record.memory?'완료!':'도전 중'}</strong></div><div className="progress-track"><div style={{width:record.memory?'100%':'0%'}}/></div>{!testOpen&&!record.memory?<button className="primary wide" onClick={()=>{setTestOpen(true);setError('')}}>암기 테스트 시작 <ChevronRight size={17}/></button>:null}{record.memory?<div className="success"><CheckCircle2 size={19}/> 오늘 3문장 암기 완료! +1,500원 적립</div>:null}</div>
-       {testOpen&&!record.memory?<div className="panel test-panel">{lesson.examples.map((ex,i)=><div className="test-item" key={i}><span className="test-number">문제 {i+1}</span><p>{ex.korean}</p><textarea aria-label={`암기 문장 ${i+1}`} placeholder="영어 문장을 입력하세요" value={answers[i]} onChange={e=>setAnswers(prev=>prev.map((s,j)=>i===j?e.target.value:s))}/>{error?<small>힌트: {ex.english.split(' ').slice(0,2).join(' ')} ...</small>:null}</div>)}{error?<div className="message error">{error}</div>:null}<div className="action-row"><span>대소문자와 문장부호는 채점에서 제외</span><button className="primary" onClick={checkMemory}>제출하고 채점하기 <Check size={18}/></button></div></div>:null}
+       {testOpen&&!record.memory?<div className="panel test-panel">
+        {lesson.examples.map((ex,i)=>{
+         const incorrect=incorrectAnswers.includes(i);
+         const hintOpen=revealed[i]==='hint';
+         const answerOpen=revealed[i]==='answer';
+         const hintId=`memory-hint-${i}`;
+         const answerId=`memory-answer-${i}`;
+         const feedbackId=`memory-feedback-${i}`;
+
+         return <div className="test-item" key={i}>
+          <span className="test-number">문제 {i+1}</span>
+          <p>{ex.korean}</p>
+          <textarea
+           aria-label={`암기 문장 ${i+1}`}
+           aria-invalid={incorrect||undefined}
+           aria-describedby={incorrect?feedbackId:undefined}
+           placeholder="영어 문장을 입력하세요"
+           value={answers[i]??''}
+           onChange={event=>editMemoryAnswer(i,event.target.value)}
+          />
+          {incorrect?<p id={feedbackId} className="memory-feedback">정답과 다른 문장이에요. 다시 확인해 보세요.</p>:null}
+          <div className="memory-actions">
+           <button type="button" className="secondary" aria-expanded={hintOpen} aria-controls={hintId} onClick={()=>toggleMemoryReveal(i,'hint')}>힌트</button>
+           <button type="button" className="secondary" aria-expanded={answerOpen} aria-controls={answerId} onClick={()=>toggleMemoryReveal(i,'answer')}>정답 보기</button>
+          </div>
+          <div className="memory-reveal" id={hintId} hidden={!hintOpen}>
+           <span>순서를 섞은 단어·구문</span>
+           <ul lang="en">{ex.memoryHints.map(phrase=><li key={phrase}>{phrase}</li>)}</ul>
+          </div>
+          <div className="memory-reveal" id={answerId} hidden={!answerOpen}>
+           <span>정답 문장</span>
+           <p lang="en">{ex.english}</p>
+          </div>
+         </div>;
+        })}
+        <div aria-live="polite">
+         {incorrectAnswers.length>0?<div className="message error">
+          {incorrectAnswers.map(i=>`${i+1}번`).join(', ')} 문장을 다시 확인해 보세요.
+         </div>:null}
+        </div>
+        <div className="action-row"><span>대소문자와 문장부호는 채점에서 제외</span><button className="primary" onClick={checkMemory}>제출하고 채점하기 <Check size={18}/></button></div>
+       </div>:null}
        <div className="panel tasks"><div className="task-head"><h2>오늘의 나머지 미션</h2><span>아빠 확인 후 완료 처리</span></div><button className={'task '+(record.reading?'task-done':'')} onClick={()=>changeMissions({reading:!record.reading})}><span className="check-box">{record.reading?<Check size={17}/>:null}</span><div><strong>큰 소리로 3번씩 읽어주기</strong><p>아빠 앞에서 세 문장 읽기 · 보호자가 확인한 뒤 체크</p></div><b>+500원</b></button><div className="tomorrow"><div className="tomorrow-head"><PenLine size={19}/><div><strong>내일 단어 미리 영작</strong><small>{nextLesson.word} — {nextLesson.meaning}</small></div><b>+500원</b></div><textarea placeholder={`${nextLesson.word}를 활용해 영어 문장을 직접 써보세요.`} value={record.tomorrowText} onChange={e=>changeMissions({tomorrowText:e.target.value,tomorrow:false})}/><button className="secondary" disabled={record.tomorrowText.trim().length<5||!record.tomorrowText.toLowerCase().includes(nextLesson.word)} onClick={()=>changeMissions({tomorrow:true})}>{record.tomorrow?<><Check size={16}/> 영작 미션 완료</>:'내일 영작 제출하기'}</button></div></div></>:
       section==='wallet'?<><div className="section-heading"><span className="step-pill">MY REWARDS</span><h2>나의 영어 적립금 통장</h2></div><div className="wallet-hero"><div><span>나의 누적 적립금</span><strong>{money(totalFor(person))}</strong><p>매일 조금씩 쌓이는 나의 노력 ✨</p></div><div className="wallet-icon"><Wallet size={42}/></div></div><div className="panel"><div className="task-head"><h2>오늘 미션 내역</h2><span>{date}</span></div>{[['큰 소리로 읽기',record.reading,500],['세 문장 암기 테스트',record.memory,1500],['내일 단어 미리 영작',record.tomorrow,500]].map(([label,done,amount])=><div className="reward-line" key={String(label)}><span>{done?<CheckCircle2 size={19} className="green"/>:<div className="empty-dot"/>}{label}</span><b>{done?'+'+money(Number(amount)):'미완료'}</b></div>)}<div className="reward-total"><span>오늘 적립</span><b>{money(todayAmount)}</b></div><div className="note"><ShieldCheck size={17}/> 중복 적립 없이 날짜별로 합산됩니다. 지급액 관리와 기기 간 동기화는 정식 버전에서 제공할 예정입니다.</div></div><div className="bottom-actions"><button className="primary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div></>:
       <><div className="section-heading"><span className="step-pill">PARENT VIEW</span><h2>학생별 학습 현황</h2></div><div className="warning-note"><LockKeyhole size={18}/><div><b>체험판 관리자 화면</b><p>로그인 기능을 연결하기 전에는 같은 브라우저를 사용하는 누구나 볼 수 있습니다. 실제 학생 정보는 입력하지 마세요.</p></div></div><div className="people-grid">{store.people.map(p=><div className="person-card" key={p}><div className="person-card-head"><span className="avatar">{p.slice(0,1)}</span><strong>{p}</strong></div><span>누적 적립금</span><b>{money(totalFor(p))}</b><small>오늘 미션 {([store.records[p]?.[date]?.reading,store.records[p]?.[date]?.memory,store.records[p]?.[date]?.tomorrow].filter(Boolean).length)}/3</small></div>)}</div><div className="note">현재는 사용자 기기에만 기록됩니다. 공식적인 학습 기록 및 보상 정산에는 보호자 계정과 서버 데이터베이스가 필요합니다.</div></>}
