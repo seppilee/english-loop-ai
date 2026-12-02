@@ -1,25 +1,27 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Volume2,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
-import {lessonFor,lessons,todayKst,type Example} from '@/lib/lesson';
+import {lessonFor,lessons,todayKst,normalizeSentence,type Example} from '@/lib/lesson';
+import dynamic from 'next/dynamic';
+
+const SentencePacks=dynamic(()=>import('./sentence-packs').then(module=>module.SentencePacks),{loading:()=> <p role="status">문장 패키지를 불러오는 중이에요.</p>});
 
 type Missions={reading:boolean;memory:boolean;tomorrow:boolean;tomorrowText:string;writing:string;correction?:Correction};
 type Correction={corrected:string;natural:string;korean:string;explanation:string};
 type RecordMap=Record<string,Missions>;
-type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>};
-const initialStore:Store={people:[],records:{},payouts:{}};
+type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>};
+const initialStore:Store={people:[],records:{},payouts:{},packProgress:{}};
 const DEFAULT_RECORD:Missions={reading:false,memory:false,tomorrow:false,tomorrowText:'',writing:''};
 function kstHuman(date:string){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
 function money(v:number){return v.toLocaleString('ko-KR')+'원'}
-function safeRead():Store{try{const data=JSON.parse(localStorage.getItem('english-loop-ai-demo-v1')||'null');if(data&&Array.isArray(data.people)&&data.records)return {...initialStore,...data};return initialStore}catch{return initialStore}}
-function canon(v:string){return v.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim()}
+function safeRead():Store{try{const data=JSON.parse(localStorage.getItem('english-loop-ai-demo-v1')||'null');if(data&&Array.isArray(data.people)&&data.records)return {...initialStore,...data,packProgress:data.packProgress??{}};return initialStore}catch{return initialStore}}
 const TODAY=()=>todayKst();
 export default function Home(){
  const [store,setStore]=useState<Store>(initialStore);
  const [ready,setReady]=useState(false);
  const [person,setPerson]=useState('');
  const [nameInput,setNameInput]=useState('');
- const [section,setSection]=useState<'learn'|'memorize'|'wallet'|'parent'>('learn');
+ const [section,setSection]=useState<'learn'|'memorize'|'packs'|'wallet'|'parent'>('learn');
  const [date,setDate]=useState('2026-12-03');
  const [writing,setWriting]=useState('');
  const [feedback,setFeedback]=useState<Correction|null>(null);
@@ -79,7 +81,7 @@ export default function Home(){
  }
 
  function checkMemory(){
-  const incorrect=lesson.examples.flatMap((example,i)=>canon(answers[i]??'')===canon(example.english)?[]:[i]);
+  const incorrect=lesson.examples.flatMap((example,i)=>normalizeSentence(answers[i]??'')===normalizeSentence(example.english)?[]:[i]);
   setIncorrectAnswers(incorrect);
   setRevealed({});
   if(incorrect.length===0){
@@ -87,8 +89,15 @@ export default function Home(){
    setTestOpen(false);
   }
  }
+ function recordPackSentence(id:string){
+  setStore(previous=>{
+   const mastered=Object.hasOwn(previous.packProgress,person)?previous.packProgress[person]:[];
+   if(mastered.includes(id))return previous;
+   return {...previous,packProgress:{...previous.packProgress,[person]:[...mastered,id]}};
+  });
+ }
  function copyReport(){const txt=`📚 English Loop AI | ${date}\n👧 ${person}\n오늘 단어: ${lesson.word} (${lesson.meaning})\n\n${lesson.examples.map((e,i)=>`${i+1}. ${e.english}\n${e.korean}`).join('\n\n')}\n\n🔊 큰 소리로 읽기: ${record.reading?'완료':'미완료'}\n🧠 3문장 암기: ${record.memory?'완료':'미완료'}\n✍️ 내일 단어 영작: ${record.tomorrow?'완료':'미완료'}\n💰 오늘 적립금: ${money(todayAmount)}\n🏦 누적 적립금: ${money(totalFor(person))}`;navigator.clipboard.writeText(txt).then(()=>setError('카카오톡에 붙여넣을 학습 결과를 복사했어요.')).catch(()=>setError('복사 권한을 확인해 주세요.'))}
- const nav=[{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'wallet',icon:Wallet,label:'적립금'},{key:'parent',icon:Users,label:'전체 현황'}] as const;
+ const nav=[{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'문장 패키지'},{key:'wallet',icon:Wallet,label:'적립금'},{key:'parent',icon:Users,label:'전체 현황'}] as const;
  return <main className="shell">
    <aside className="sidebar"><div className="brand"><div className="brand-mark"><GraduationCap size={25}/></div><div><b>english loop<span>.</span></b><small>AI LEARNING STUDIO</small></div></div>
      <div className="sidebar-section">MY LEARNING</div>
@@ -147,6 +156,7 @@ export default function Home(){
         <div className="action-row"><span>대소문자와 문장부호는 채점에서 제외</span><button className="primary" onClick={checkMemory}>제출하고 채점하기 <Check size={18}/></button></div>
        </div>:null}
        <div className="panel tasks"><div className="task-head"><h2>오늘의 나머지 미션</h2><span>아빠 확인 후 완료 처리</span></div><button className={'task '+(record.reading?'task-done':'')} onClick={()=>changeMissions({reading:!record.reading})}><span className="check-box">{record.reading?<Check size={17}/>:null}</span><div><strong>큰 소리로 3번씩 읽어주기</strong><p>아빠 앞에서 세 문장 읽기 · 보호자가 확인한 뒤 체크</p></div><b>+500원</b></button><div className="tomorrow"><div className="tomorrow-head"><PenLine size={19}/><div><strong>내일 단어 미리 영작</strong><small>{nextLesson.word} — {nextLesson.meaning}</small></div><b>+500원</b></div><textarea placeholder={`${nextLesson.word}를 활용해 영어 문장을 직접 써보세요.`} value={record.tomorrowText} onChange={e=>changeMissions({tomorrowText:e.target.value,tomorrow:false})}/><button className="secondary" disabled={record.tomorrowText.trim().length<5||!record.tomorrowText.toLowerCase().includes(nextLesson.word)} onClick={()=>changeMissions({tomorrow:true})}>{record.tomorrow?<><Check size={16}/> 영작 미션 완료</>:'내일 영작 제출하기'}</button></div></div></>:
+      section==='packs'?<SentencePacks key={person} mastered={Object.hasOwn(store.packProgress,person)?store.packProgress[person]:[]} onMaster={recordPackSentence}/>:
       section==='wallet'?<><div className="section-heading"><span className="step-pill">MY REWARDS</span><h2>나의 영어 적립금 통장</h2></div><div className="wallet-hero"><div><span>나의 누적 적립금</span><strong>{money(totalFor(person))}</strong><p>매일 조금씩 쌓이는 나의 노력 ✨</p></div><div className="wallet-icon"><Wallet size={42}/></div></div><div className="panel"><div className="task-head"><h2>오늘 미션 내역</h2><span>{date}</span></div>{[['큰 소리로 읽기',record.reading,500],['세 문장 암기 테스트',record.memory,1500],['내일 단어 미리 영작',record.tomorrow,500]].map(([label,done,amount])=><div className="reward-line" key={String(label)}><span>{done?<CheckCircle2 size={19} className="green"/>:<div className="empty-dot"/>}{label}</span><b>{done?'+'+money(Number(amount)):'미완료'}</b></div>)}<div className="reward-total"><span>오늘 적립</span><b>{money(todayAmount)}</b></div><div className="note"><ShieldCheck size={17}/> 중복 적립 없이 날짜별로 합산됩니다. 지급액 관리와 기기 간 동기화는 정식 버전에서 제공할 예정입니다.</div></div><div className="bottom-actions"><button className="primary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div></>:
       <><div className="section-heading"><span className="step-pill">PARENT VIEW</span><h2>학생별 학습 현황</h2></div><div className="warning-note"><LockKeyhole size={18}/><div><b>체험판 관리자 화면</b><p>로그인 기능을 연결하기 전에는 같은 브라우저를 사용하는 누구나 볼 수 있습니다. 실제 학생 정보는 입력하지 마세요.</p></div></div><div className="people-grid">{store.people.map(p=><div className="person-card" key={p}><div className="person-card-head"><span className="avatar">{p.slice(0,1)}</span><strong>{p}</strong></div><span>누적 적립금</span><b>{money(totalFor(p))}</b><small>오늘 미션 {([store.records[p]?.[date]?.reading,store.records[p]?.[date]?.memory,store.records[p]?.[date]?.tomorrow].filter(Boolean).length)}/3</small></div>)}</div><div className="note">현재는 사용자 기기에만 기록됩니다. 공식적인 학습 기록 및 보상 정산에는 보호자 계정과 서버 데이터베이스가 필요합니다.</div></>}
       </>}

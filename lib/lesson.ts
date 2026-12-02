@@ -24,3 +24,7 @@ export const lessons:Lesson[] = [
 ];
 export function todayKst(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 export function lessonFor(date:string){const baseline=new Date('2026-12-02T00:00:00Z').getTime();const current=new Date(date+'T00:00:00Z').getTime();const day=Math.floor((current-baseline)/86400000);return lessons[Math.max(0,Math.min(lessons.length-1,day))]}
+
+export function normalizeSentence(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+}
