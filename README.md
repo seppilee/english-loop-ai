@@ -28,7 +28,7 @@ Framework: Next.js. Import into Vercel or deploy with its API/CLI. Configure `GR
 
 The curriculum currently contains five demo ranked words, starting on Dec 2, 2026. The remaining 295 ranked items need to be reviewed and uploaded; this version repeats the fifth demo lesson afterward, so should not be used as a 300-day production curriculum yet.
 
-The browser's speech synthesis voices depend on device support. Automated KakaoTalk messaging is **not** implemented; users can copy the generated message.
+Sample words and examples use bundled US English MP3s generated with the [Kokoro-82M model](https://huggingface.co/hexgrad/Kokoro-82M), voice `af_heart`. Place the word and three example clips in `public/audio/en-us/v1/<word>/` as `word.mp3`, `1.mp3`, `2.mp3`, and `3.mp3` when adding a lesson. Automated KakaoTalk messaging is **not** implemented; users can copy the generated message.
 
 ## Reward rules
 

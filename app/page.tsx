@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Volume2,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
 import {lessonFor,lessons,todayKst,type Example} from '@/lib/lesson';
 
@@ -13,26 +13,6 @@ function kstHuman(date:string){return new Intl.DateTimeFormat('ko-KR',{year:'num
 function money(v:number){return v.toLocaleString('ko-KR')+'원'}
 function safeRead():Store{try{const data=JSON.parse(localStorage.getItem('english-loop-ai-demo-v1')||'null');if(data&&Array.isArray(data.people)&&data.records)return {...initialStore,...data};return initialStore}catch{return initialStore}}
 function canon(v:string){return v.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim()}
-function speak(text:string,rate:number){
- const synthesis=window.speechSynthesis;
- if(!synthesis){
-  const translationUrl='https://translate.google.com/?sl=en&tl=ko&text='+encodeURIComponent(text)+'&op=translate';
-  window.open(translationUrl,'_blank','noopener,noreferrer');
-  return;
- }
-
- const americanVoices=synthesis.getVoices().filter(voice=>/^en[-_]us$/i.test(voice.lang));
- const voice=americanVoices.find(voice=>/natural|neural|premium|enhanced/i.test(voice.name))
-  ?? americanVoices.find(voice=>/^(Google US English|Samantha|Microsoft (Aria|Jenny|Guy)\b)/i.test(voice.name))
-  ?? americanVoices.find(voice=>voice.default)
-  ?? americanVoices[0];
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='en-US';
- utterance.rate=rate;
- if(voice)utterance.voice=voice;
- synthesis.cancel();
- synthesis.speak(utterance);
-}
 const TODAY=()=>todayKst();
 export default function Home(){
  const [store,setStore]=useState<Store>(initialStore);
@@ -45,15 +25,39 @@ export default function Home(){
  const [feedback,setFeedback]=useState<Correction|null>(null);
  const [working,setWorking]=useState(false);
  const [error,setError]=useState('');
+ const [audioError,setAudioError]=useState('');
+ const activeAudio=useRef<HTMLAudioElement|null>(null);
  const [answers,setAnswers]=useState(['','','']);
  const [testOpen,setTestOpen]=useState(false);
  const [showToday,setShowToday]=useState(false);
  const lesson=useMemo(()=>lessonFor(date),[date]);
  const nextLesson=lessons[Math.min(lessons.length-1,lessons.findIndex(l=>l.word===lesson.word)+1)];
- useEffect(()=>{setDate(TODAY());setStore(safeRead());setReady(true);window.speechSynthesis?.getVoices()},[]);
+ useEffect(()=>{setDate(TODAY());setStore(safeRead());setReady(true)},[]);
  useEffect(()=>{if(ready)localStorage.setItem('english-loop-ai-demo-v1',JSON.stringify(store))},[store,ready]);
  const record=store.records[person]?.[date]??DEFAULT_RECORD;
  useEffect(()=>{setWriting(record.writing||'');setFeedback(record.correction||null);setAnswers(['','','']);setTestOpen(false);setError('')},[person,date]); // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{
+  setAudioError('');
+  return ()=>{
+   const audio=activeAudio.current;
+   activeAudio.current=null;
+   audio?.pause();
+  };
+ },[person,date,section]);
+
+ function playPronunciation(clip:string){
+  activeAudio.current?.pause();
+  setAudioError('');
+  const audio=new Audio(`/audio/en-us/v1/${lesson.word}/${clip}.mp3`);
+  activeAudio.current=audio;
+  const showAudioError=()=>{
+   if(activeAudio.current===audio){
+    setAudioError('발음 음원을 재생하지 못했어요. 연결을 확인하고 다시 눌러 주세요.');
+   }
+  };
+  audio.addEventListener('error',showAudioError,{once:true});
+  void audio.play().catch(showAudioError);
+ }
  function changeMissions(patch:Partial<Missions>){setStore(prev=>({...prev,records:{...prev.records,[person]:{...(prev.records[person]||{}),[date]:{...DEFAULT_RECORD,...prev.records[person]?.[date],...patch}}}}))}
  function totalFor(p:string){
   const records=Object.values(store.records[p]||{});
@@ -77,9 +81,9 @@ export default function Home(){
     <div className="content">
       {!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 체험판 학습 내역은 이 브라우저에만 저장됩니다.</p></div></>:
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 300</small></strong></div></div></div>
-      {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div><div className="word-card"><div className="word-info"><span className="word-tag"><Sparkles size={13}/> 수능 필수 어휘 · {lesson.rank}위</span><div className="word-row"><h3>{lesson.word}</h3><button className="speak" aria-label="단어 발음 듣기" onClick={()=>speak(lesson.word,0.88)}><Volume2 size={22}/></button></div><div className="phonetics">{lesson.pronunciation}</div><div className="meaning">{lesson.meaning}</div><p className="derivation"><span>함께 익힐 표현</span> {lesson.derivations}</p></div><div className="word-decor"><span>ABC</span><i>✦</i></div></div>
+      {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<div className="word-card"><div className="word-info"><span className="word-tag"><Sparkles size={13}/> 수능 필수 어휘 · {lesson.rank}위</span><div className="word-row"><h3>{lesson.word}</h3><button className="speak" aria-label="단어 발음 듣기" onClick={()=>playPronunciation('word')}><Volume2 size={22}/></button></div><div className="phonetics">{lesson.pronunciation}</div><div className="meaning">{lesson.meaning}</div><p className="derivation"><span>함께 익힐 표현</span> {lesson.derivations}</p></div><div className="word-decor"><span>ABC</span><i>✦</i></div></div>
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>틀려도 괜찮아요! 직접 생각하고 써보는 게 가장 중요해요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>{writing.length} / 650자</span><button className="primary" disabled={writing.trim().length<5||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
-        <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>speak(ex.english,0.95)}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 카카오톡 공유용 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
+        <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 카카오톡 공유용 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
       section==='memorize'?<><div className="section-heading"><span className="step-pill">STEP 04</span><h2>3문장 암기 도전</h2></div><div className="panel challenge"><div className="round-icon"><ClipboardCheck size={27}/></div><h2>이제 내 문장으로 만들어 볼까요?</h2><p>한국어 뜻을 보고 영어 문장 3개를 정확히 입력하면 암기 미션이 완료됩니다.</p><div className="progress-line"><span>암기 미션</span><strong>{record.memory?'완료!':'도전 중'}</strong></div><div className="progress-track"><div style={{width:record.memory?'100%':'0%'}}/></div>{!testOpen&&!record.memory?<button className="primary wide" onClick={()=>{setTestOpen(true);setError('')}}>암기 테스트 시작 <ChevronRight size={17}/></button>:null}{record.memory?<div className="success"><CheckCircle2 size={19}/> 오늘 3문장 암기 완료! +1,500원 적립</div>:null}</div>
        {testOpen&&!record.memory?<div className="panel test-panel">{lesson.examples.map((ex,i)=><div className="test-item" key={i}><span className="test-number">문제 {i+1}</span><p>{ex.korean}</p><textarea aria-label={`암기 문장 ${i+1}`} placeholder="영어 문장을 입력하세요" value={answers[i]} onChange={e=>setAnswers(prev=>prev.map((s,j)=>i===j?e.target.value:s))}/>{error?<small>힌트: {ex.english.split(' ').slice(0,2).join(' ')} ...</small>:null}</div>)}{error?<div className="message error">{error}</div>:null}<div className="action-row"><span>대소문자와 문장부호는 채점에서 제외</span><button className="primary" onClick={checkMemory}>제출하고 채점하기 <Check size={18}/></button></div></div>:null}
        <div className="panel tasks"><div className="task-head"><h2>오늘의 나머지 미션</h2><span>아빠 확인 후 완료 처리</span></div><button className={'task '+(record.reading?'task-done':'')} onClick={()=>changeMissions({reading:!record.reading})}><span className="check-box">{record.reading?<Check size={17}/>:null}</span><div><strong>큰 소리로 3번씩 읽어주기</strong><p>아빠 앞에서 세 문장 읽기 · 보호자가 확인한 뒤 체크</p></div><b>+500원</b></button><div className="tomorrow"><div className="tomorrow-head"><PenLine size={19}/><div><strong>내일 단어 미리 영작</strong><small>{nextLesson.word} — {nextLesson.meaning}</small></div><b>+500원</b></div><textarea placeholder={`${nextLesson.word}를 활용해 영어 문장을 직접 써보세요.`} value={record.tomorrowText} onChange={e=>changeMissions({tomorrowText:e.target.value,tomorrow:false})}/><button className="secondary" disabled={record.tomorrowText.trim().length<5||!record.tomorrowText.toLowerCase().includes(nextLesson.word)} onClick={()=>changeMissions({tomorrow:true})}>{record.tomorrow?<><Check size={16}/> 영작 미션 완료</>:'내일 영작 제출하기'}</button></div></div></>:
