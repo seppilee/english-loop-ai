@@ -4,7 +4,7 @@ import { PenLine } from 'lucide-react';
 import { WordCard } from './word-card';
 import { lessons, normalizeSentence } from '@/lib/lesson';
 import { courseCatalog, COURSE_LENGTH, COURSE_SENTENCES } from '@/lib/course-catalog';
-import { englishWords, qualifiesForWriting } from '@/lib/study-rewards';
+import { canRequestCorrection, englishWords, qualifiesForWriting } from '@/lib/study-rewards';
 import { findRecallDay } from '@/lib/course-recall';
 import { compareSentences, type SentencePart } from '@/lib/sentence-diff';
 import { useEffect, useRef, useState } from 'react';
@@ -25,15 +25,20 @@ type Props = {
   onSave: (day: number, result: CourseRecord) => Promise<boolean>;
   onRecall: (day: number, event: RecallEvent) => Promise<boolean>;
   earnsRewards: boolean;
+  writingAward: boolean;
 };
 
-export function SentenceCourse({ course, date, history: allHistory, onSave, onRecall, earnsRewards }: Props) {
+export function SentenceCourse({ course, date, history: allHistory, onSave, onRecall, earnsRewards, writingAward }: Props) {
   const history = Object.fromEntries(Object.entries(allHistory).filter(([day]) => Number(day) <= COURSE_LENGTH));
   const [reviewDay, setReviewDay] = useState<number>();
+  const [revisingDay, setRevisingDay] = useState<number>();
   const { latest, sunday, day, canStart } = getCourseDay(history, date);
   const activeDay = reviewDay ?? (canStart || latest === 0 ? day : latest);
   const lesson = findCourseLesson(course, activeDay);
   const saved = history[activeDay];
+  const canRevise = Boolean(earnsRewards && !writingAward && lesson && saved && saved.date === date &&
+    !qualifiesForWriting(saved.draft, lesson.word));
+  const revising = canRevise && revisingDay === activeDay;
   const count = Object.values(history).reduce((sum, result) => sum + 1 + result.examples.length + result.review.length, 0);
   const progress = Object.keys(history).length;
   const recallDay = !sunday && reviewDay === undefined ? findRecallDay(history, date) : undefined;
@@ -58,10 +63,25 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
           canOpenHint={earnsRewards}
           onEvent={event => onRecall(recallDay, event)}
         /> : null}
-        {saved ? <div className="panel"><strong>내가 쓴 문장</strong><p lang="en" className="course-draft">{saved.draft}</p></div>
-          : canStart && activeDay === day
-            ? <CourseWriting key={day} course={course} day={day} word={lesson.word} date={date} onSave={onSave} earnsRewards={earnsRewards} />
-            : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
+        {saved && !revising ? <div className="panel">
+          <strong>내가 쓴 문장</strong><p lang="en" className="course-draft">{saved.draft}</p>
+          {canRevise ? <button type="button" className="secondary" onClick={() => setRevisingDay(activeDay)}>다시 써서 500원에 도전</button> : null}
+        </div> : revising || (canStart && activeDay === day)
+          ? <CourseWriting
+              key={activeDay}
+              course={course}
+              day={activeDay}
+              word={lesson.word}
+              date={date}
+              initialDraft={revising ? saved?.draft : undefined}
+              onSave={async (number, result) => {
+                const savedResult = await onSave(number, result);
+                if (savedResult) setRevisingDay(undefined);
+                return savedResult;
+              }}
+              earnsRewards={earnsRewards}
+            />
+          : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
         {saved ? <CourseSentences course={course} result={saved} /> : null}
       </> : null}
       <div className="panel course-summary">
@@ -137,15 +157,16 @@ function CourseWord({ course, lesson }: {
   </>;
 }
 
-function CourseWriting({ course, day, word, date, onSave, earnsRewards }: {
+function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRewards }: {
   course: CourseId;
   day: number;
   word: string;
   date: string;
+  initialDraft?: string;
   onSave: Props['onSave'];
   earnsRewards: boolean;
 }) {
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialDraft ?? '');
   const [error, setError] = useState('');
   const [working, setWorking] = useState(false);
   const request = useRef<AbortController | null>(null);
@@ -154,7 +175,7 @@ function CourseWriting({ course, day, word, date, onSave, earnsRewards }: {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const sentence = draft.trim();
-    if (!qualifiesForWriting(sentence, word) || request.current) return;
+    if (!canRequestCorrection(sentence) || request.current) return;
 
     const controller = new AbortController();
     request.current = controller;
@@ -187,7 +208,7 @@ function CourseWriting({ course, day, word, date, onSave, earnsRewards }: {
       <div className="panel-top">
         <div>
           <label htmlFor="course-draft"><strong>{word}</strong>를 사용해 영어 문장을 만들어 보세요.</label>
-          <p>{earnsRewards ? '오늘의 단어를 포함한 영어 5단어 이상으로 교정을 받으면 하루 한 번 500원이 적립돼요.' : '오늘의 단어를 포함해 영어 단어 5개 이상을 써 보세요. 적립은 학생 별명으로 들어가면 할 수 있어요.'}</p>
+          <p>{earnsRewards ? '오늘의 단어를 포함한 영어 5단어 이상으로 교정을 받으면 하루 한 번 500원이 적립돼요.' : '짧은 영어 문장도 교정받을 수 있어요. 적립은 학생 별명으로 들어가면 할 수 있어요.'}</p>
         </div>
         <PenLine size={23} className="muted-icon" aria-hidden="true" />
       </div>
@@ -201,8 +222,8 @@ function CourseWriting({ course, day, word, date, onSave, earnsRewards }: {
         maxLength={650}
         readOnly={working}
       />
-      <span>영어 {englishWords(draft).length} / 최소 5단어</span>
-      <button className="primary" type="submit" disabled={working || !qualifiesForWriting(draft, word)}>
+      <span>영어 {englishWords(draft).length}단어 · 적립 기준 5단어</span>
+      <button className="primary" type="submit" disabled={working || !canRequestCorrection(draft)}>
         {working ? '교정과 예문을 만드는 중…' : 'AI 교정과 예문 받기'}
       </button>
       {error ? <p className="message error" role="alert">{error}</p> : null}

@@ -8,7 +8,7 @@ import {recordRecallEvent} from '@/lib/course-recall';
 import {WordCard} from './word-card';
 import {ParentDashboard,type AnswerSet,type ParentPin,type PayoutReceipt} from './parent-dashboard';
 import {courseCatalog,courseHistoryKey as historyKey,courseIds,isCourseId,COURSE_LENGTH} from '@/lib/course-catalog';
-import {addHint,earnedForDay,englishWords,hintCost,qualifiesForWriting,type MissionAward,type RewardDay} from '@/lib/study-rewards';
+import {addHint,canRequestCorrection,earnedForDay,englishWords,hintCost,qualifiesForWriting,type MissionAward,type RewardDay} from '@/lib/study-rewards';
 import {isStudentTheme,studentThemes,type StudentTheme} from '@/lib/student-themes';
 
 const SentenceCourse=dynamic(()=>import('./sentence-course').then(module=>module.SentenceCourse),{loading:()=> <p role="status">영작 과정을 불러오는 중이에요.</p>});
@@ -145,14 +145,14 @@ export default function Home(){
 
  async function correct(){
   const draft=writing.trim();
-  if(working||!qualifiesForWriting(draft,lesson.word))return;
+  if(working||!canRequestCorrection(draft))return;
   setError('');
   setWorking(true);
   try{
    const response=await fetch('/api/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({word:lesson.word,sentence:draft})});
    const data=await response.json();
    if(!response.ok){setError(data.error||'교정이 실패했습니다.');return}
-   const saved=await updateStore(previous=>withMission(previous,person,date,day=>({...day,writing:draft,correction:data,writingAward:true})));
+   const saved=await updateStore(previous=>withMission(previous,person,date,day=>({...day,writing:draft,correction:data,writingAward:day.writingAward||qualifiesForWriting(draft,lesson.word)})));
    if(saved)setFeedback(data);
   }catch{setError('네트워크 오류가 발생했습니다.')}finally{setWorking(false)}
  }
@@ -189,13 +189,19 @@ export default function Home(){
  const courseHistoryKey=historyKey(selectedPack);
  const history=store.courseHistory[courseOwner]?.[courseHistoryKey]??{};
 
- function saveCourseLesson(day:number,result:CourseRecord){
+ async function saveCourseLesson(day:number,result:CourseRecord){
+  const {findCourseLesson}=await import('@/lib/course-learning');
+  const target=findCourseLesson(selectedPack,day);
+  if(!target)return false;
   return updateStore(previous=>{
    const ownerHistory=previous.courseHistory[courseOwner]??{};
    const course=ownerHistory[courseHistoryKey]??{};
-   if(course[day])return previous;
+   const existing=course[day];
+   if(existing&&(existing.date!==result.date||!person||qualifiesForWriting(existing.draft,target.word)))return previous;
    const next={...previous,courseHistory:{...previous.courseHistory,[courseOwner]:{...ownerHistory,[courseHistoryKey]:{...course,[day]:result}}}};
-   return person?withMission(next,person,result.date,record=>({...record,writingAward:true})):next;
+   return person&&qualifiesForWriting(result.draft,target.word)
+    ?withMission(next,person,result.date,record=>record.writingAward?record:{...record,writingAward:true})
+    :next;
   });
  }
 
@@ -264,6 +270,17 @@ export default function Home(){
     <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 한 달의 영어 습관</div><div className="top-actions"><button type="button" className="secondary guardian-entry" onClick={()=>setSection('parent')}><LockKeyhole size={15} aria-hidden="true"/> 보호자</button><div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={()=>setPerson('')}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
     <div className="content">
       {saveError?<p className="message error" role="alert">{saveError}</p>:null}
+      {person?<section className="student-balance" aria-label="학생 적립금">
+       <div className="student-balance-amount">
+        <span><Wallet size={18} aria-hidden="true"/> 미지급 잔액</span>
+        <strong aria-live="polite">{money(balanceFor(store,person))}</strong>
+       </div>
+       <div className="student-balance-today">
+        <span>오늘 순적립 <b aria-live="polite">{money(todayAmount)}</b></span>
+        <small>{record.writingAward?'영작 500원 적립 완료':'오늘 단어로 5단어 이상 쓰고 500원에 도전해요.'}</small>
+       </div>
+       <button className="secondary" type="button" onClick={()=>setSection('wallet')}>내역 보기</button>
+      </section>:null}
       {person?<label className="student-theme">학생 테마<select value={theme} onChange={event=>{
        const value=event.target.value;
        if(isStudentTheme(value))void updateStore(previous=>({...previous,themes:{...previous.themes,[person]:value}}));
@@ -284,11 +301,11 @@ export default function Home(){
       </section>:null}
       {section==='packs'?<>
        <button type="button" className="secondary pack-entry-back" onClick={()=>setSection('learn')}><ArrowLeft size={16} aria-hidden="true"/> 과정 선택</button>
-       <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} earnsRewards={Boolean(person)}/>
+       <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} earnsRewards={Boolean(person)} writingAward={Boolean(record.writingAward)}/>
       </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 체험판 학습 내역은 이 브라우저에만 저장됩니다.</p></div></>:
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
       {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<WordCard word={lesson.word} meaning={lesson.meaning} tag={`수능 어휘 샘플 · ${lesson.rank}위`} pronunciation={lesson.pronunciation} related={lesson.derivations} onPlay={()=>playPronunciation('word')}/>
-        <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>오늘의 단어를 포함해 영어 5단어 이상 쓰고 교정을 받으면 하루 한 번 500원이 적립돼요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" aria-label="오늘의 영작" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>영어 {englishWords(writing).length} / 최소 5단어</span><button className="primary" disabled={!qualifiesForWriting(writing,lesson.word)||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
+        <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>오늘의 단어를 포함해 영어 5단어 이상 쓰고 교정을 받으면 하루 한 번 500원이 적립돼요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" aria-label="오늘의 영작" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>영어 {englishWords(writing).length}단어 · 적립 기준 5단어</span><button className="primary" disabled={!canRequestCorrection(writing)||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
         <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 카카오톡 공유용 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
       section==='memorize'?<><div className="section-heading"><span className="step-pill">STEP 04</span><h2>3문장 암기 도전</h2></div><div className="panel challenge"><div className="round-icon"><ClipboardCheck size={27}/></div><h2>이제 내 문장으로 만들어 볼까요?</h2><p>한국어 뜻을 보고 세 문장을 연습하세요. 읽기·암기 적립은 보호자가 직접 확인한 뒤 기록돼요.</p><div className="progress-line"><span>암기 미션</span><strong>{record.memory?'완료!':'도전 중'}</strong></div><div className="progress-track"><div style={{width:record.memory?'100%':'0%'}}/></div>{!testOpen&&!record.memory?<button className="primary wide" onClick={()=>{setTestOpen(true);setError('')}}>암기 테스트 시작 <ChevronRight size={17}/></button>:null}{record.memory?<div className="success"><CheckCircle2 size={19}/> 보호자가 세 문장 암기를 확인했어요. +1,500원 적립</div>:null}</div>
        {practiceMatched&&!record.memory?<p className="message" role="status">세 문장을 기준 문장과 맞게 썼어요. 소리 내어 외운 뒤 보호자에게 확인받으세요.</p>:null}

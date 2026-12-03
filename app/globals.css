@@ -118,3 +118,15 @@
 [data-student-theme]:not([data-student-theme="indigo"]) :is(.panel,.topbar,.mobile-nav,.pack-entry-card) { background: var(--theme-panel); }
 [data-student-theme]:not([data-student-theme="indigo"]) :is(.secondary,.selected,.pack-entry-card svg) { color: var(--theme-strong); }
 @media (max-width: 410px) { .top-actions { gap: 6px; } .topbar .user-chip { max-width: 105px; overflow: hidden; } .topbar .user-chip svg { display: none; } }
+
+.student-balance { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) auto; gap: 13px; align-items: center; margin-bottom: 12px; padding: 13px 15px; border-radius: 14px; border: 1px solid #cdd9f0; background: var(--theme-tint); color: #172445; }
+.student-balance-amount span { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.student-balance-amount strong { display: block; margin-top: 2px; font-size: 26px; color: var(--theme-strong); overflow-wrap: anywhere; }
+.student-balance-today { display: grid; gap: 3px; }
+.student-balance-today small { color: #40516d; line-height: 1.5; }
+.student-balance .secondary { min-height: 44px; padding-inline: 10px; white-space: nowrap; }
+@media (max-width: 510px) {
+ .student-balance { grid-template-columns: 1fr auto; gap: 6px 10px; }
+ .student-balance-today { grid-column: 1 / -1; grid-row: 2; }
+ .student-balance .secondary { grid-column: 2; grid-row: 1; }
+}

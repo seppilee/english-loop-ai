@@ -26,6 +26,11 @@ export function englishWords(value: string) {
   return value.toLowerCase().match(/[a-z]+(?:['’][a-z]+)*/g) ?? [];
 }
 
+export function canRequestCorrection(sentence: string) {
+  const draft = sentence.trim();
+  return draft.length <= 650 && englishWords(draft).length > 0;
+}
+
 export function qualifiesForWriting(sentence: string, targetWord: string) {
   const words = englishWords(sentence);
   const target = englishWords(targetWord);

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { lessons } from '@/lib/lesson';
-import { qualifiesForWriting } from '@/lib/study-rewards';
+import { canRequestCorrection } from '@/lib/study-rewards';
 import { findCourseLesson, isCourseId, type StudySentence } from '@/lib/course-learning';
 
 export const runtime = 'nodejs';
@@ -37,8 +37,8 @@ export async function POST(req: NextRequest) {
   const word = courseLesson?.word ?? (typeof body?.word === 'string' ? body.word : '');
   const sentence = typeof body?.sentence === 'string' ? body.sentence.trim() : '';
   const validLesson = course !== undefined ? Boolean(courseLesson) : lessons.some(lesson => lesson.word === word);
-  if (sentence.length > 650 || !validLesson || !qualifiesForWriting(sentence, word)) {
-    return NextResponse.json({ error: '오늘의 단어를 포함해 영어 단어 5개 이상을 써 주세요. (최대 650자)' }, { status: 400 });
+  if (!canRequestCorrection(sentence) || !validLesson) {
+    return NextResponse.json({ error: '교정받을 영어 문장을 입력해 주세요. (최대 650자)' }, { status: 400 });
   }
 
   const hasReview = Boolean(courseLesson?.reviewWords.length);
