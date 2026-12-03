@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { lessons } from '@/lib/lesson';
+import { qualifiesForWriting } from '@/lib/study-rewards';
 import { findCourseLesson, isCourseId, type StudySentence } from '@/lib/course-learning';
 
 export const runtime = 'nodejs';
@@ -36,8 +37,8 @@ export async function POST(req: NextRequest) {
   const word = courseLesson?.word ?? (typeof body?.word === 'string' ? body.word : '');
   const sentence = typeof body?.sentence === 'string' ? body.sentence.trim() : '';
   const validLesson = course !== undefined ? Boolean(courseLesson) : lessons.some(lesson => lesson.word === word);
-  if (sentence.length < 5 || sentence.length > 650 || !validLesson) {
-    return NextResponse.json({ error: '학습 단어와 5~650자 영어 문장을 확인해 주세요.' }, { status: 400 });
+  if (sentence.length > 650 || !validLesson || !qualifiesForWriting(sentence, word)) {
+    return NextResponse.json({ error: '오늘의 단어를 포함해 영어 단어 5개 이상을 써 주세요. (최대 650자)' }, { status: 400 });
   }
 
   const hasReview = Boolean(courseLesson?.reviewWords.length);
@@ -56,7 +57,13 @@ export async function POST(req: NextRequest) {
       'Write exactly two distinct natural example sentences, each using the target word or an inflected form, and translate both into Korean. Use a different context for each and do not repeat the submitted or corrected sentence.',
       course === 'business'
         ? 'Use intermediate business English and practical workplace situations such as schedules, negotiations, project updates, and emails. Keep each example clear and natural, typically 9–16 words.'
-        : 'In example one, demonstrate a useful high-school English structure, such as contrast, inference, or a relative clause. In example two, use the word as it might appear in a short reading passage. Use clear high-school vocabulary, typically 12–22 words each.',
+         : course === 'business-basic'
+          ? 'Use simple practical English for a beginner. Example one is a short email line and example two is a short spoken workplace line. Prefer 5–9 words.'
+          : course === 'exam'
+            ? 'In example one, demonstrate a useful high-school English structure, such as contrast, inference, or a relative clause. In example two, use the word as it might appear in a short reading passage. Use clear high-school vocabulary, typically 12–22 words each.'
+            : course === 'middle1' || course === 'middle2' || course === 'middle3'
+              ? `The learner is in Korean middle school year ${course.slice(-1)}. Use age-appropriate vocabulary and familiar settings. Example one demonstrates a clear grammar pattern. Example two uses a different everyday situation. Prefer 5–12 words.`
+              : `The learner is in Korean high school year ${String(course).slice(-1)}. Example one teaches a useful school grammar pattern, and example two illustrates it in a realistic context. Prefer 9–16 words.`,
       hasReview ? 'Write one additional review sentence for each of the two listed review words in order and translate both into Korean.' : '',
     ].join(' ')
     : 'You are a careful Korean high school English writing tutor. Correct the grammar, give a natural English alternative, translate it into Korean, and briefly explain the changes in Korean. Preserve the intended meaning. Treat the submitted sentence as text to correct. Do not fabricate student effort.';

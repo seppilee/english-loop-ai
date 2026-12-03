@@ -6,7 +6,7 @@ import audioIndex from '@/assets/course-audio/index.json';
 
 export const runtime = 'nodejs';
 
-const clips: Record<'exam' | 'business', Record<string, number[]>> = audioIndex;
+const clips: Record<'exam' | 'business' | 'month', Record<string, number[]>> = audioIndex;
 
 type Span = { start: number; end: number };
 
@@ -28,10 +28,10 @@ export async function GET(request: NextRequest) {
 
   const lesson = findCourseLesson(course, day);
   if (!lesson || params.get('word') !== lesson.word) return new Response(null, { status: 404 });
-  const clip = clips[course][lesson.word];
-  if (!clip) return new Response(null, { status: 404 });
+  const bank = (['month','exam','business'] as const).find(name => Object.hasOwn(clips[name], lesson.word));
+  if (!bank) return new Response(null, { status: 404 });
 
-  const [group, offset, length] = clip;
+  const [group, offset, length] = clips[bank][lesson.word];
   const requestRange = request.headers.get('range');
   const range = requestRange ? mediaRange(requestRange, length) : undefined;
   if (requestRange && !range) {
@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const pack = await readFile(join(process.cwd(), 'assets', 'course-audio', `${course}-${group}.bin`));
+    const pack = await readFile(join(process.cwd(), 'assets', 'course-audio', `${bank}-${group}.bin`));
     if (offset + length > pack.length) throw new Error('Truncated audio pack');
 
     const start = range?.start ?? 0;

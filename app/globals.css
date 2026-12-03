@@ -83,3 +83,38 @@
 .course-comparison > div + div mark { background: #d4f2df; }
 .course-comparison-hint { font-size: 12px; }
 @media (max-width: 510px) { .course-comparison { grid-template-columns: 1fr; } }
+.guardian-entry { min-height: 40px; padding: 7px 10px; white-space: nowrap; }
+.guardian-page { min-height: 100vh; background: #f4f7fb; color: #172445; }
+.guardian-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px clamp(14px,4vw,46px); border-bottom: 1px solid #dae3f2; background: #fff; }
+.guardian-brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 900; color: #304fa1; }
+.guardian-content { max-width: 780px; margin: auto; padding: 22px 14px 40px; }
+.guardian-content > p { line-height: 1.6; }
+.guardian-pin { max-width: 430px; display: grid; gap: 12px; }
+.guardian-pin h2 { margin: 0; font-size: 19px; }
+.guardian-pin label { display: grid; gap: 5px; }
+.guardian-pin input, .student-theme select { min-height: 44px; border: 1px solid #bdcbe4; border-radius: 8px; padding: 7px 10px; font: inherit; background: #fff; color: #172445; }
+.guardian-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.guardian-actions button { min-height: 44px; }
+.guardian-student { margin: 12px 0; }
+.guardian-student h3 { margin: 0; overflow-wrap: anywhere; }
+.guardian-answers { margin-top: 14px; }
+.guardian-answers ol { padding-left: 24px; }
+.guardian-answers p { margin: 4px 0 8px; }
+.student-theme { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; font-weight: 800; }
+[data-student-theme] { --theme-strong: #4f71e8; --theme-start: #536fe8; --theme-end: #8da2f4; --theme-paper: #f8faff; --theme-panel: #fff; --theme-tint: #eef2ff; background: var(--theme-paper); min-width: 0; }
+[data-student-theme="ocean"] { --theme-strong: #15608a; --theme-start: #124f81; --theme-end: #2b87a5; --theme-paper: #eaf8ff; --theme-tint: #d6effa; }
+[data-student-theme="forest"] { --theme-strong: #1b6646; --theme-start: #16573b; --theme-end: #46946c; --theme-paper: #f0faf2; --theme-tint: #daf1e0; }
+[data-student-theme="mint"] { --theme-strong: #006b66; --theme-start: #075c61; --theme-end: #278d7d; --theme-paper: #e9faf4; --theme-tint: #cbf5e6; }
+[data-student-theme="violet"] { --theme-strong: #6343ac; --theme-start: #56318f; --theme-end: #9270ce; --theme-paper: #f5efff; --theme-tint: #ece0fc; }
+[data-student-theme="berry"] { --theme-strong: #9b2b57; --theme-start: #842448; --theme-end: #c35980; --theme-paper: #fff1f6; --theme-tint: #fbdce9; }
+[data-student-theme="sunset"] { --theme-strong: #964226; --theme-start: #893a28; --theme-end: #c77647; --theme-paper: #fff3e9; --theme-tint: #ffdfcf; }
+[data-student-theme="gold"] { --theme-strong: #745407; --theme-start: #6c4e08; --theme-end: #a88424; --theme-paper: #fffbdf; --theme-tint: #faf0bf; }
+[data-student-theme="slate"] { --theme-strong: #3f5673; --theme-start: #374963; --theme-end: #708ca8; --theme-paper: #eef2f6; --theme-tint: #e0e9f2; }
+[data-student-theme="night"] { --theme-strong: #393e81; --theme-start: #232855; --theme-end: #52508f; --theme-paper: #e6e7f8; --theme-panel: #fcfbff; --theme-tint: #d8daf4; }
+[data-student-theme]:not([data-student-theme="indigo"]) :is(.primary,.brand-mark) { background: var(--theme-strong); border-color: var(--theme-strong); }
+[data-student-theme]:not([data-student-theme="indigo"]) .primary:not(:disabled):hover { filter: brightness(.91); }
+[data-student-theme]:not([data-student-theme="indigo"]) :is(.word-card,.wallet-hero) { background: linear-gradient(115deg,var(--theme-start),var(--theme-end)); }
+[data-student-theme]:not([data-student-theme="indigo"]) :is(.pack-entry,.step-pill,.course-recall,.nav-link.active,.sidebar-bottom) { background: var(--theme-tint); color: var(--theme-strong); }
+[data-student-theme]:not([data-student-theme="indigo"]) :is(.panel,.topbar,.mobile-nav,.pack-entry-card) { background: var(--theme-panel); }
+[data-student-theme]:not([data-student-theme="indigo"]) :is(.secondary,.selected,.pack-entry-card svg) { color: var(--theme-strong); }
+@media (max-width: 410px) { .top-actions { gap: 6px; } .topbar .user-chip { max-width: 105px; overflow: hidden; } .topbar .user-chip svg { display: none; } }

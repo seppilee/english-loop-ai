@@ -24,7 +24,7 @@ Framework: Next.js. Import into Vercel or deploy with its API/CLI. Configure `GR
 
 ## Security and product limitations
 
-**This is an MVP/demo, not a finished child-account service.** Progress is stored in the current browser's `localStorage`, not a database, and does not sync across devices. This is not suitable for storing a legally binding allowance balance or authenticating children. The parent overview has no access control; do not enter private student data until real authentication, parental consent, server-side ledger, and a database are implemented.
+**This is an MVP/demo, not a finished child-account service.** Progress is stored in the current browser's `localStorage`, not a database, and does not sync across devices. This is not suitable for storing a legally binding allowance balance or authenticating children. The parent screen uses a PIN stored on the current device; do not enter private student data until real authentication, parental consent, server-side ledger, and a database are implemented.
 
 The curriculum currently contains five demo ranked words, starting on Dec 2, 2026. The remaining 295 ranked items need to be reviewed and uploaded; this version repeats the fifth demo lesson afterward, so should not be used as a 300-day production curriculum yet.
 
@@ -32,10 +32,10 @@ Sample words and examples use bundled US English MP3s generated with the [Kokoro
 
 ## Reward rules
 
-- Read 3 sentences to guardian: 500 KRW (manual guardian-confirmed checkbox)
-- Memorize 3 sentences: 1,500 KRW (all answers correct)
-- Write tomorrow's vocabulary sentence: 500 KRW
-- Today-word writing is not rewarded
+- Guardian confirms three sentences read aloud: 500 KRW once per student/day.
+- Guardian confirms all three sentences recited from memory: 1,500 KRW once per student/day.
+- Write a sentence of at least five English words including the target word and receive correction: 500 KRW once per student/day.
+- The first opening of each distinct hint costs 100 KRW per student/day. After paying outside the app, a guardian may record the payout to clear the outstanding balance.
 - Demo profiles start at 0 KRW.
 
 ## Architecture upgrade backlog

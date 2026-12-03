@@ -1,3 +1,6 @@
+import { COURSE_LENGTH } from './course-catalog';
+import { monthWords } from './month-words';
+
 // Editorial demo order. Replace with the canonical ranking when it is supplied.
 const examWords = `
 significant|중요한, 상당한
@@ -624,13 +627,19 @@ strategic objective|전략적 목표
 `;
 
 function parseWords(source: string) {
-  return source.trim().split(/\n+/).map((line, index) => {
+  return source.trim().split(/\n+/).slice(0, COURSE_LENGTH).map((line, index) => {
     const [word, meaning] = line.split('|');
     return { day: index + 1, word, meaning };
   });
 }
 
 export const courseWords = {
+  middle1: parseWords(monthWords.middle1),
+  middle2: parseWords(monthWords.middle2),
+  middle3: parseWords(monthWords.middle3),
+  high1: parseWords(monthWords.high1),
+  high2: parseWords(monthWords.high2),
   exam: parseWords(examWords),
+  'business-basic': parseWords(monthWords['business-basic']),
   business: parseWords(businessWords),
 };
