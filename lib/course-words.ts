@@ -312,315 +312,315 @@ comprehensive|포괄적인
 `;
 
 const businessWords = `
-meeting|회의
-email|이메일
-schedule|일정
-team|팀
-office|사무실
-work|일, 일하다
-job|직업, 업무
-task|과제, 맡은 일
-time|시간
-today|오늘
-tomorrow|내일
-morning|아침
-afternoon|오후
-week|주
-day|날, 하루
-minute|분, 잠깐
-hour|시간, 한 시간
-lunch|점심
-break|휴식
-name|이름
-welcome|환영하다
-hello|안녕하세요
-thanks|감사
-please|부디, ~해 주세요
-help|도움, 돕다
-need|필요하다
-want|원하다
-ready|준비된
-busy|바쁜
-free|시간이 있는
+agenda|회의 안건
+deliverable|납품물, 프로젝트 산출물
+stakeholder|이해관계자
+follow up|후속 조치를 하다, 다시 연락하다
+coordinate|조율하다
+prioritize|우선순위를 정하다
+reschedule|일정을 다시 잡다
+availability|가능한 시간, 이용 가능 여부
+facilitate|진행을 돕다, 원활하게 하다
+summarize|요약하다
+clarify|명확히 하다
+discuss|논의하다
+address|문제를 다루다
+propose|제안하다
+confirm attendance|참석 여부를 확인하다
+circulate|돌려보내다, 회람하다
+minutes|회의록
+action item|실행할 후속 업무
+decision maker|의사 결정권자
+align|의견이나 방향을 맞추다
+consensus|합의
+recommendation|권고, 추천
+conclusion|결론
+takeaway|핵심 요점
+status update|진행 상황 공유
+one-on-one|일대일 면담
+time slot|배정된 시간대
+recurring meeting|정기 회의
+tentative|잠정적인
+wrap up|마무리하다
 
-call|전화, 전화하다
-message|메시지
-number|번호
-phone|전화기
-speak|말하다
-say|말하다
-tell|말해 주다
-ask|묻다, 부탁하다
-answer|답, 답하다
-question|질문
-repeat|반복하다
-listen|듣다
-hear|들리다
-wait|기다리다
-join|참여하다
-leave|떠나다, 남기다
-connect|연결하다
-screen|화면
-camera|카메라
-sound|소리
-microphone|마이크
-mute|음소거하다
-volume|음량
-video|영상, 화상
-online|온라인으로
-link|링크
-text|문자, 문자로 보내다
-contact|연락하다, 연락처
-reply|답장하다, 답장
-later|나중에
+milestone|주요 단계, 이정표
+timeline|전체 일정, 일정표
+deadline|마감 시한
+scope|업무, 프로젝트의 범위
+requirement|요구 사항
+specification|사양, 명세
+implement|실행하다, 구현하다
+track progress|진행 상황을 추적하다
+assign|배정하다
+delegate|위임하다
+ownership|업무를 책임지는 것
+workload|업무량
+capacity|처리 역량, 여력
+dependency|선행 작업과의 의존 관계
+blocker|진행을 막는 문제
+bottleneck|병목
+workaround|임시 해결책
+overdue|기한이 지난
+on track|계획대로 진행 중인
+ahead of schedule|일정보다 앞선
+behind schedule|일정보다 늦어진
+estimate|추정하다, 예상치
+allocate|배분하다
+resource|자원, 인력
+roll out|단계적으로 도입하다
+handover|인수인계
+pilot|시험 운영, 시험 운영하다
+completion|완료
+revision|수정, 개정
+contingency plan|비상 대응 계획
 
-send|보내다
-receive|받다
-check|확인하다
-open|열다, 영업 중인
-close|닫다
-file|파일
-folder|폴더
-document|문서
-form|양식
-note|메모
-report|보고서
-list|목록
-copy|사본, 복사하다
-print|인쇄하다
-save|저장하다
+acknowledge|수신 또는 사실을 확인하다, 인정하다
 attach|첨부하다
-share|공유하다
-download|다운로드하다
-upload|업로드하다
-update|업데이트, 갱신하다
-write|쓰다
-read|읽다
-forward|전달하다
-sign|서명하다
-fill|채우다
-complete|완료하다
-finish|끝내다
-start|시작하다
-end|끝, 끝나다
-review|검토하다
-
-plan|계획, 계획하다
-date|날짜
-month|달, 월
-year|해, 년
-Monday|월요일
-Friday|금요일
-weekend|주말
-late|늦은, 늦게
-early|이른, 일찍
-next|다음
-last|지난, 마지막
-first|첫 번째
-second|두 번째
-change|변경하다, 변화
-move|옮기다
-cancel|취소하다
-confirm|확인하다, 확정하다
-book|예약하다
-appointment|약속, 예약
-calendar|달력, 일정표
-invite|초대하다
-available|시간이 되는, 이용 가능한
-unavailable|시간이 안 되는
-delay|지연, 미루다
-deadline|마감
-due|기한이 된
-soon|곧
-advance|미리, 진전
-arrange|준비하다, 일정을 잡다
+attachment|첨부 파일
+forward|메일을 전달하다
+recipient|수신자
+subject line|이메일 제목
+draft|초안, 초안을 작성하다
+outline|개요, 개요를 설명하다
+concise|간결한
+relevant|관련 있는
+context|맥락, 배경
+reference|참고, 참조
+highlight|강조하다
+verify|검증하다, 확인하다
+proofread|교정하다
+distribute|배포하다
+respond|응답하다
+request|요청하다, 요청
+inquire|문의하다
+notify|알리다
 remind|상기시키다
-
-customer|고객
-client|고객, 의뢰인
-order|주문
-product|제품
-service|서비스
-item|품목
-price|가격
-cost|비용
-total|합계
-pay|지불하다
-cash|현금
-card|카드
-bill|청구서
-receipt|영수증
-invoice|송장, 청구서
-quote|견적, 견적을 내다
-offer|제안, 제안하다
-discount|할인
-sale|판매, 할인 행사
-refund|환불
-return|반품하다, 돌아오다
-replace|교체하다
-stock|재고
-delivery|배송
-address|주소
-ship|배송하다
-package|소포, 꾸러미
-size|크기
-color|색
-option|선택지
-
-problem|문제
-issue|문제, 쟁점
-mistake|실수
-error|오류
-sorry|미안한, 유감인
-apologize|사과하다
-fix|고치다, 해결하다
-solve|해결하다
-try|시도하다
-happen|일어나다
-wrong|잘못된
-right|맞는, 오른쪽
-correct|맞는, 바로잡다
-improve|개선하다
-support|지원, 지원하다
-explain|설명하다
-show|보여 주다
-understand|이해하다
-clear|명확한
-simple|간단한
-easy|쉬운
-difficult|어려운
-possible|가능한
-information|정보
-details|세부 사항
-example|예시
-idea|생각, 아이디어
-feedback|의견, 피드백
-suggest|제안하다
-agree|동의하다
-
-desk|책상
-room|방, 회의실의 실
-floor|층, 바닥
-building|건물
-door|문
-entrance|입구
-exit|출구
-lobby|로비
-elevator|엘리베이터
-stairs|계단
-left|왼쪽
-near|가까이
-far|멀리
-here|여기
-there|거기
-inside|안에
-outside|밖에
-visitor|방문객
-guest|손님
-badge|출입증, 배지
-reception|안내 데스크
-seat|자리, 좌석
-follow|따라가다
-bring|가져오다
-take|가져가다, 타다
-leave behind|두고 가다
-arrive|도착하다
-visit|방문하다
-map|지도
-parking|주차
-
-manager|관리자, 매니저
-colleague|동료
-employee|직원
-staff|직원들
-department|부서
-sales|영업
-training|교육, 훈련
-project|프로젝트
-partner|협력자
-supplier|공급업체
-leader|리더
-member|구성원
-assistant|보조원
-director|책임자, 이사
-interview|면접, 인터뷰
-position|직위, 자리
-experience|경험
-skill|기술, 능력
-role|역할
-responsibility|책임
-duty|직무, 의무
-request|요청
-approval|승인
-approve|승인하다
-budget|예산
-meeting room|회의실
-progress|진행 상황
-goal|목표
-result|결과
-success|성공
-
-buy|사다
-sell|팔다
-pick|고르다
-choose|선택하다
-use|사용하다
-make|만들다
-do|하다
-prepare|준비하다
-get|얻다, 받다
-give|주다
-put|놓다
-keep|보관하다, 유지하다
-find|찾다
-look|보다
-watch|지켜보다
-show up|나타나다, 참석하다
-pick up|찾아가다, 데리러 가다
-drop off|갖다 주다, 내려 주다
-hand in|제출하다
-hand out|나눠 주다
-look over|훑어보다, 검토하다
-come back|돌아오다
-get back|다시 연락하다, 돌아오다
-go ahead|진행하다, 먼저 하다
-take notes|메모하다
-find out|알아내다
-set up|준비하다, 설치하다
-turn on|켜다
-turn off|끄다
-try again|다시 시도하다
-
-important|중요한
+appreciate|감사하다, 가치를 알아보다
 urgent|긴급한
-helpful|도움이 되는
-useful|유용한
-quick|빠른
-slow|느린
-careful|조심하는, 주의 깊은
-friendly|친절한
-polite|공손한
-quiet|조용한
-safe|안전한
-local|지역의, 현지의
-public|공개의, 대중의
-private|비공개의, 사적인
-basic|기초의
-new|새로운
-old|오래된, 이전의
-better|더 나은
-different|다른
-same|같은
-enough|충분한
-extra|추가의
-full|가득 찬
-empty|빈
-small|작은
-large|큰
-short|짧은
-long|긴
-weekly|매주의
-monthly|매월의
+pending|아직 처리되지 않은
+available upon request|요청 시 제공되는
+for your reference|참고로
+in advance|미리
+at your convenience|편하실 때
+keep someone informed|누군가에게 계속 상황을 알리다
+get back to|~에게 다시 연락하다
+
+customer retention|고객 유지
+prospect|잠재 고객
+lead|고객 후보, 영업 단서
+pitch|판매 제안, 제안 설명
+value proposition|고객에게 제공하는 핵심 가치
+proposal|제안서, 제안
+quotation|견적서, 견적
+estimate cost|비용을 추산하다
+negotiate|협상하다
+negotiate terms|조건을 협상하다
+revised offer|수정 제안
+counteroffer|역제안
+concession|양보
+compromise|타협, 타협하다
+agreement|합의, 계약
+contract|계약, 계약서
+terms and conditions|거래 약관, 계약 조건
+renewal|갱신
+contract term|계약 기간
+volume discount|대량 구매 할인
+pricing|가격 책정
+price range|가격 범위
+purchase order|발주서
+billing cycle|청구 주기
+invoice|송장, 청구서
+payment terms|결제 조건
+deposit|계약금, 보증금
+installment|할부금, 분할 납부금
+refund policy|환불 정책
+upsell|상위 상품을 제안하다
+
+revenue|매출, 수입
+expense|비용
+margin|이윤율, 마진
+operating cost|운영 비용
+profitability|수익성
+budget|예산
+budget allocation|예산 배분
+financial forecast|재무 전망
+quarterly results|분기 실적
+growth rate|성장률
+sales target|매출 목표
+sales figures|판매 실적 수치
+cash flow|현금 흐름
+break even|손익분기점에 도달하다
+cost effective|비용 대비 효과가 좋은
+cost reduction|비용 절감
+funding|자금 조달, 자금 지원
+investment|투자
+return on investment|투자 수익률
+profit and loss|손익
+expenditure|지출
+overhead|간접비, 운영 경비
+account balance|계좌 잔액
+transaction|거래
+outstanding payment|미지급금
+reimburse|비용을 상환하다
+reimbursement|비용 상환
+expense report|경비 보고서
+budget approval|예산 승인
+write off|비용이나 손실로 처리하다
+
+onboard|신규 직원이나 고객의 적응을 돕다
+orientation|오리엔테이션, 안내 교육
+recruit|채용하다
+recruitment|채용
+candidate|후보자, 지원자
+applicant|지원자
+vacancy|공석, 채용 중인 자리
+qualifications|자격 요건
+job description|직무 기술서
+job posting|채용 공고
+conduct an interview|면접을 진행하다
+performance review|성과 평가
+constructive feedback|건설적인 피드백
+development plan|역량 개발 계획
+skill gap|필요 역량과 보유 역량의 차이
+mentorship|멘토링
+professional development|직무 역량 개발
+succession plan|후임자 육성 계획
+promotion|승진, 판촉
+compensation|보수, 보상
+benefits package|복리후생 구성
+paid leave|유급 휴가
+sick leave|병가
+remote work|원격 근무
+hybrid schedule|혼합 근무 일정
+working hours|근무 시간
+overtime|초과 근무
+handoff|업무를 넘겨주는 일
+teamwork|팀워크, 협동
+conflict resolution|갈등 해결
+
+support ticket|고객 지원 요청 건
+escalate|상위 담당자에게 이관하다
+resolve|해결하다
+troubleshoot|원인을 찾아 문제를 해결하다
+investigate|조사하다
+root cause|근본 원인
+recurring issue|반복되는 문제
+incident|장애, 사고
+service disruption|서비스 중단
+outage|서비스 장애
+maintenance|유지 보수
+replacement|교체품, 교체
+defective|결함이 있는
+warranty|품질 보증
+claim|청구, 클레임
+complaint|불만, 항의
+inconvenience|불편
+apologize for|~에 대해 사과하다
+miscommunication|의사소통 오류
+compensate|보상하다
+service recovery|서비스 실패 후 신뢰 회복
+customer satisfaction|고객 만족도
+response time|응답 시간
+service level|서비스 수준
+resolution time|해결 소요 시간
+alternative|대안
+temporary fix|임시 해결
+prevent recurrence|재발을 막다
+work order|작업 지시서
+confirm resolution|해결 여부를 확인하다
+
+shipment|배송 물량, 출하
+dispatch|발송하다
+logistics|물류
+inventory|재고, 재고 목록
+stock level|재고 수준
+distribution center|물류 센터
+warehouse|창고
+supplier|공급업체
+vendor|판매업체, 공급사
+procurement|조달
+place an order|주문하다
+backorder|재고 부족으로 대기 중인 주문
+lead time|주문부터 납품까지 걸리는 시간
+tracking number|운송장 번호
+shipping fee|배송비
+delivery window|예상 배송 시간대
+customs clearance|통관
+freight|화물, 운임
+fulfillment|주문 처리와 발송
+shortage|부족
+surplus|잉여분, 초과 재고
+replenish|보충하다
+product availability|상품 재고 여부
+packaging|포장
+inspection|검사
+quality control|품질 관리
+batch|생산 또는 처리 단위, 일괄 물량
+process an order|주문을 처리하다
+delivery confirmation|배송 확인
+supply chain|공급망
+
+market research|시장 조사
+target audience|목표 고객층
+segment|시장 세분 집단
+positioning|제품이나 브랜드의 시장 내 위치 설정
+brand awareness|브랜드 인지도
+branding|브랜드 구축
+campaign|캠페인
+launch|출시, 출시하다
+product launch|제품 출시
+competitive advantage|경쟁 우위
+competitor|경쟁사
+benchmark|비교 기준, 기준과 비교하다
+market share|시장 점유율
+customer journey|고객이 제품을 경험하는 과정
+survey|설문 조사
+user feedback|이용자 의견
+insight|통찰, 분석 결과
+measure impact|효과를 측정하다
+engagement|참여도
+reach|도달 범위, 도달하다
+conversion rate|전환율
+referral|추천, 소개
+testimonial|고객 추천 후기
+subscription|구독
+retention rate|유지율
+competitive pricing|경쟁력 있는 가격 책정
+distribution channel|유통 경로
+partnership|협력 관계
+product roadmap|제품 개발 계획
+demand forecast|수요 예측
+
+analyze|분석하다
+evaluate|평가하다
+assess risk|위험을 평가하다
+report findings|조사 결과를 보고하다
+interpret data|자료를 해석하다
+metric|측정 지표
+key performance indicator|핵심 성과 지표
+productivity|생산성
+efficiency|효율성
+trend|추세
+variance|편차, 차이
+baseline|기준선
+dataset|데이터 집합
+dashboard|현황판, 대시보드
+compare performance|성과를 비교하다
+product update|제품 업데이트
+access permission|접근 권한
+confidential|기밀의
+confidentiality|비밀 유지
+authorize|권한을 부여하다
+compliance|규정 준수
+audit|감사, 감사하다
+internal policy|내부 정책
+best practice|권장되는 모범 방식
+risk mitigation|위험 완화
+data breach|데이터 유출
+document a process|절차를 문서화하다
+process improvement|업무 절차 개선
+standard operating procedure|표준 업무 절차
+strategic objective|전략적 목표
 `;
 
 function parseWords(source: string) {

@@ -47,12 +47,10 @@
 .pack-entry > p { margin: 12px 0 0; color: #42546f; font-size: 12px; line-height: 1.7; }
 @media (min-width: 650px) { .pack-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.course-summary, .course-lesson { margin-top: 14px; }
+.course-summary { margin-top: 14px; }
 .course-summary p { color: #435473; line-height: 1.65; }
 .course-summary p:first-child { margin-top: 0; font-weight: 800; }
 .course-summary .course-status { padding: 10px; border-radius: 8px; background: #edf4ff; }
-.course-lesson > h3 { margin: 12px 0 4px; font-size: clamp(25px, 7vw, 38px); overflow-wrap: anywhere; }
-.course-lesson > p { margin: 0 0 16px; }
 .course-writing { display: grid; gap: 9px; }
 .course-writing .primary { justify-self: start; min-height: 44px; }
 .course-sentences h4 { margin: 21px 0 8px; font-size: 16px; }
@@ -61,3 +59,12 @@
 .course-sentences li span, .course-draft span:first-child { color: #405995; font-size: 12px; font-weight: 800; }
 .course-sentences li strong { display: block; margin-top: 4px; }
 .course-sentences li p { margin: 5px 0 0; color: #435473; }
+
+.word-info { min-width: 0; }
+.word-row { gap: clamp(9px, 3vw, 17px); }
+.word-row h3 { min-width: 0; overflow-wrap: anywhere; }
+.word-row .speak { flex: 0 0 44px; height: 44px; }
+.word-row .speak:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.word-row .speak[aria-busy="true"] svg { animation: word-audio-loading 1s linear infinite; }
+@keyframes word-audio-loading { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .word-row .speak[aria-busy="true"] svg { animation: none; } }

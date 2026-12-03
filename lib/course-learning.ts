@@ -13,7 +13,7 @@ export type CourseHistory = Record<number, CourseRecord>;
 
 export const courseTitles: Record<CourseId, string> = {
   exam: '수능 영어 1,000문장 도전',
-  business: '기초 비즈니스 1,000문장 도전',
+  business: '중급 비즈니스 1,000문장 도전',
 };
 
 export function isCourseId(value: unknown): value is CourseId {

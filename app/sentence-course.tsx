@@ -1,7 +1,18 @@
 'use client';
 
+import { PenLine } from 'lucide-react';
+import { WordCard } from './word-card';
+import { lessons } from '@/lib/lesson';
 import { useEffect, useRef, useState } from 'react';
 import { courseTitles, findCourseLesson, getCourseDay, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type StudySentence } from '@/lib/course-learning';
+
+const businessWordDetails: Record<string, { pronunciation: string; related: string }> = {
+  agenda: { pronunciation: '/əˈdʒendə/', related: 'set the agenda · agenda item' },
+  deliverable: { pronunciation: '/dɪˈlɪvərəbəl/', related: 'project deliverable · key deliverables' },
+  stakeholder: { pronunciation: '/ˈsteɪkˌhoʊldər/', related: 'key stakeholder · stakeholder meeting' },
+  'follow up': { pronunciation: '/ˈfɑːloʊ ʌp/', related: 'follow up on · follow-up email' },
+  coordinate: { pronunciation: '/koʊˈɔːrdəneɪt/', related: 'coordinate with · coordinate efforts' },
+};
 
 type Props = {
   course: CourseId;
@@ -22,6 +33,22 @@ export function SentenceCourse({ course, date, history, onSave }: Props) {
   return (
     <section className="sentence-pack" aria-labelledby="course-title">
       <div className="section-heading"><h2 id="course-title">{courseTitles[course]}</h2></div>
+      {lesson ? <>
+        <div className="section-heading">
+          <span className="step-pill">STEP 01</span>
+          <h2>{saved && reviewDay ? '복습 단어' : '오늘의 단어'}</h2>
+          <span className="subtle">하루 한 단어</span>
+        </div>
+        <CourseWord key={lesson.day} course={course} lesson={lesson} />
+        <div className="section-heading space-top">
+          <span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2>
+        </div>
+        {saved ? <div className="panel"><strong>내가 쓴 문장</strong><p lang="en" className="course-draft">{saved.draft}</p></div>
+          : canStart && activeDay === day
+            ? <CourseWriting key={day} course={course} day={day} word={lesson.word} date={date} onSave={onSave} />
+            : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
+        {saved ? <CourseSentences result={saved} /> : null}
+      </> : null}
       <div className="panel course-summary">
         <p>월~토 하루 한 단어 · 300회 학습 · 일요일 복습</p>
         <div className="progress-line"><span>교정 기록 {progress} / 300회</span><strong>{count.toLocaleString('ko-KR')} / 1,000문장</strong></div>
@@ -42,24 +69,57 @@ export function SentenceCourse({ course, date, history, onSave }: Props) {
           </label>
         ) : null}
       </div>
-      {lesson && (
-        <div className="panel course-lesson">
-          <div className="pack-practice-heading">
-            <strong>{lesson.day}회 학습</strong>
-            <span>{course === 'exam' ? `자체 데모 순위 ${lesson.day}위` : '기초 회화 단어'}</span>
-          </div>
-          <h3 lang="en">{lesson.word}</h3>
-          <p>{lesson.meaning}</p>
-
-          {saved ? <CourseSentences result={saved} /> : (
-            canStart && activeDay === day
-              ? <CourseWriting key={day} course={course} day={day} word={lesson.word} date={date} onSave={onSave} />
-              : <p>다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>
-          )}
-        </div>
-      )}
     </section>
   );
+}
+
+function CourseWord({ course, lesson }: {
+  course: CourseId;
+  lesson: NonNullable<ReturnType<typeof findCourseLesson>>;
+}) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const audio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => () => {
+    const current = audio.current;
+    audio.current = null;
+    current?.pause();
+  }, []);
+
+  const sample = course === 'exam' ? lessons.find(entry => entry.word === lesson.word) : undefined;
+  const businessDetails = course === 'business' ? businessWordDetails[lesson.word] : undefined;
+
+  function playWord() {
+    audio.current?.pause();
+    setLoading(true);
+    setError('');
+    const query = new URLSearchParams({ course, day: String(lesson.day), word: lesson.word });
+    const player = new Audio(sample ? `/audio/en-us/v1/${lesson.word}/word.mp3` : `/api/pronunciation?${query}`);
+    audio.current = player;
+    const fail = () => {
+      if (audio.current !== player) return;
+      setLoading(false);
+      setError('단어 발음을 재생하지 못했어요. 잠시 후 다시 눌러 주세요.');
+      audio.current = null;
+    };
+    player.addEventListener('error', fail, { once: true });
+    void player.play().then(() => {
+      if (audio.current === player) setLoading(false);
+    }).catch(fail);
+  }
+
+  return <>
+    <WordCard
+      word={lesson.word}
+      meaning={lesson.meaning}
+      tag={course === 'exam' ? `수능 대비 데모 순위 · ${lesson.day}위` : `중급 비즈니스 어휘 · ${lesson.day}회`}
+      pronunciation={sample?.pronunciation ?? businessDetails?.pronunciation}
+      related={sample?.derivations ?? businessDetails?.related}
+      loading={loading}
+      onPlay={playWord}
+    />
+    {error ? <p className="message error" role="alert">{error}</p> : null}
+  </>;
 }
 
 function CourseWriting({ course, day, word, date, onSave }: {
@@ -106,13 +166,19 @@ function CourseWriting({ course, day, word, date, onSave }: {
   }
 
   return (
-    <form className="course-writing" onSubmit={submit}>
-      <label htmlFor="course-draft"><strong>{word}</strong>를 사용해 나만의 영어 문장을 써 보세요.</label>
+    <form className="panel course-writing" onSubmit={submit}>
+      <div className="panel-top">
+        <div>
+          <label htmlFor="course-draft"><strong>{word}</strong>를 사용해 영어 문장을 만들어 보세요.</label>
+          <p>틀려도 괜찮아요. 직접 써 보고 교정 문장과 예문을 비교해 보세요.</p>
+        </div>
+        <PenLine size={23} className="muted-icon" aria-hidden="true" />
+      </div>
       <textarea
         id="course-draft"
         className="writing-input"
         lang="en"
-        placeholder="여기에 영어 문장을 입력하세요"
+        placeholder="영어 문장을 입력하세요"
         value={draft}
         onChange={event => setDraft(event.target.value)}
         maxLength={650}
@@ -137,8 +203,7 @@ function CourseSentences({ result }: { result: CourseRecord }) {
 
   return (
     <section className="course-sentences" aria-labelledby="course-result">
-      <h4 id="course-result">오늘의 3문장</h4>
-      <p className="course-draft"><span>내가 쓴 문장</span><br/><span lang="en">{result.draft}</span></p>
+      <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2 id="course-result">오늘의 3문장</h2></div>
       <ol>
         {card('1. 내 문장 교정', result.corrected)}
         {card('2. 추가 예문', result.examples[0])}
