@@ -7,7 +7,7 @@ import type {CourseHistory,CourseId,CourseRecord,RecallEvent} from '@/lib/course
 import {recordRecallEvent} from '@/lib/course-recall';
 import {WordCard} from './word-card';
 import {ParentDashboard,type AnswerSet,type ParentPin,type PayoutReceipt} from './parent-dashboard';
-import {courseCatalog,courseHistoryKey as historyKey,courseIds,isCourseId,COURSE_LENGTH} from '@/lib/course-catalog';
+import {courseCatalog,courseHistoryKey as historyKey,courseIds,isBusinessCourse,isCourseId,COURSE_LENGTH} from '@/lib/course-catalog';
 import {addHint,canRequestCorrection,earnedForDay,englishWords,hintCost,qualifiesForWriting,type MissionAward,type RewardDay} from '@/lib/study-rewards';
 import {isStudentTheme,studentThemes,type StudentTheme} from '@/lib/student-themes';
 
@@ -185,21 +185,26 @@ export default function Home(){
   setSection('packs');
  }
 
+ const selfStudy = section==='packs' && isBusinessCourse(selectedPack);
  const courseOwner=person?`profile:${person}`:'guest';
  const courseHistoryKey=historyKey(selectedPack);
  const history=store.courseHistory[courseOwner]?.[courseHistoryKey]??{};
 
  async function saveCourseLesson(day:number,result:CourseRecord){
-  const {findCourseLesson}=await import('@/lib/course-learning');
+  const {findCourseLesson,getCourseDay}=await import('@/lib/course-learning');
   const target=findCourseLesson(selectedPack,day);
   if(!target)return false;
   return updateStore(previous=>{
    const ownerHistory=previous.courseHistory[courseOwner]??{};
    const course=ownerHistory[courseHistoryKey]??{};
    const existing=course[day];
-   if(existing&&(existing.date!==result.date||!person||qualifiesForWriting(existing.draft,target.word)))return previous;
+   if(isBusinessCourse(selectedPack)){
+    const nextDay=getCourseDay(course,result.date);
+    if(!nextDay.canStart||nextDay.day!==day)return previous;
+   }
+   if(existing&&(isBusinessCourse(selectedPack)||existing.date!==result.date||!person||qualifiesForWriting(existing.draft,target.word)))return previous;
    const next={...previous,courseHistory:{...previous.courseHistory,[courseOwner]:{...ownerHistory,[courseHistoryKey]:{...course,[day]:result}}}};
-   return person&&qualifiesForWriting(result.draft,target.word)
+   return person&&!isBusinessCourse(selectedPack)&&qualifiesForWriting(result.draft,target.word)
     ?withMission(next,person,result.date,record=>record.writingAward?record:{...record,writingAward:true})
     :next;
   });
@@ -211,10 +216,23 @@ export default function Home(){
    const course=ownerHistory?.[courseHistoryKey];
    const lesson=course?.[day];
    if(!course||!lesson||lesson.date>=date||lesson.recall?.completedOn)return previous;
-   if(event.type==='help'&&!person)return previous;
+   if(event.type==='help'&&!person&&!isBusinessCourse(selectedPack))return previous;
    const recall=recordRecallEvent(lesson.recall,event,date);
    const next={...previous,courseHistory:{...previous.courseHistory,[courseOwner]:{...ownerHistory,[courseHistoryKey]:{...course,[day]:{...lesson,recall}}}}};
-   return event.type==='help'?withMission(next,person,date,record=>addHint(record,`course-${selectedPack}-${day}`)):next;
+   return event.type==='help'&&!isBusinessCourse(selectedPack)?withMission(next,person,date,record=>addHint(record,`course-${selectedPack}-${day}`)):next;
+  });
+ }
+
+ function checkCourseCompletion(day:number){
+  if(!isBusinessCourse(selectedPack))return Promise.resolve(false);
+  return updateStore(previous=>{
+   const owner=previous.courseHistory[courseOwner];
+   const course=owner?.[courseHistoryKey];
+   const result=course?.[day];
+   if(!owner||!course||!result||result.selfCheckedOn||result.date>date)return previous;
+   return {...previous,courseHistory:{...previous.courseHistory,[courseOwner]:{
+    ...owner,[courseHistoryKey]:{...course,[day]:{...result,selfCheckedOn:date}},
+   }}};
   });
  }
 
@@ -235,6 +253,7 @@ export default function Home(){
   const entries:AnswerSet[]=[{title:'오늘의 단어 · '+lesson.word,sentences:lesson.examples}];
   const courses=store.courseHistory[`profile:${name}`];
   for(const id of courseIds){
+   if(isBusinessCourse(id))continue;
    const history=courses?.[historyKey(id)];
    if(!history)continue;
    const results=Object.entries(history).filter(([day])=>Number(day)<=COURSE_LENGTH).sort((a,b)=>Number(b[0])-Number(a[0]));
@@ -248,7 +267,7 @@ export default function Home(){
   const txt=`English Loop AI | ${date}\n${person}\n영작 적립: ${record.writingAward?'완료':'미완료'}\n읽기: ${record.reading?'보호자 확인':'미확인'}\n암기: ${record.memory?'보호자 확인':'미확인'}\n힌트 차감: ${money(hintCost(record))}\n오늘 순적립: ${money(todayAmount)}\n미지급 잔액: ${money(balanceFor(store,person))}`;
   navigator.clipboard.writeText(txt).then(()=>setError('학습 기록을 복사했어요.')).catch(()=>setError('복사 권한을 확인해 주세요.'));
  }
- const nav=[{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'},{key:'wallet',icon:Wallet,label:'적립금'}] as const;
+ const nav=([{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'},{key:'wallet',icon:Wallet,label:'적립금'}] as const).filter(item=>!selfStudy||item.key==='packs');
 
  if(section==='parent')return <ParentDashboard
   pin={store.parentPin}
@@ -267,10 +286,10 @@ export default function Home(){
      <div className="sidebar-bottom"><div className="tiny-orb">✦</div><p>매일 한 단어,<br/><strong>영어 실력은 차곡차곡.</strong></p><span>One word. Three sentences.</span></div>
    </aside>
    <div className="workspace">
-    <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 한 달의 영어 습관</div><div className="top-actions"><button type="button" className="secondary guardian-entry" onClick={()=>setSection('parent')}><LockKeyhole size={15} aria-hidden="true"/> 보호자</button><div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={()=>setPerson('')}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
+    <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 한 달의 영어 습관</div><div className="top-actions">{!selfStudy?<button type="button" className="secondary guardian-entry" onClick={()=>setSection('parent')}><LockKeyhole size={15} aria-hidden="true"/> 보호자</button>:null}<div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={()=>setPerson('')}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
     <div className="content">
       {saveError?<p className="message error" role="alert">{saveError}</p>:null}
-      {person?<section className="student-balance" aria-label="학생 적립금">
+      {person&&!selfStudy?<section className="student-balance" aria-label="학생 적립금">
        <div className="student-balance-amount">
         <span><Wallet size={18} aria-hidden="true"/> 미지급 잔액</span>
         <strong aria-live="polite">{money(balanceFor(store,person))}</strong>
@@ -301,7 +320,7 @@ export default function Home(){
       </section>:null}
       {section==='packs'?<>
        <button type="button" className="secondary pack-entry-back" onClick={()=>setSection('learn')}><ArrowLeft size={16} aria-hidden="true"/> 과정 선택</button>
-       <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} earnsRewards={Boolean(person)} writingAward={Boolean(record.writingAward)}/>
+       <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} onComplete={checkCourseCompletion} earnsRewards={Boolean(person)&&!selfStudy} writingAward={Boolean(record.writingAward)}/>
       </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 체험판 학습 내역은 이 브라우저에만 저장됩니다.</p></div></>:
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
       {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<WordCard word={lesson.word} meaning={lesson.meaning} tag={`수능 어휘 샘플 · ${lesson.rank}위`} pronunciation={lesson.pronunciation} related={lesson.derivations} onPlay={()=>playPronunciation('word')}/>

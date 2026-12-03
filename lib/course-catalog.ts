@@ -7,6 +7,7 @@ export const courseCatalog = {
   exam: { title: '수능 영어', description: '수능 대비 자체 데모 우선순위 어휘' },
   'business-basic': { title: '비즈니스 초급', description: '인사, 일정, 요청에 쓰는 짧은 표현' },
   business: { title: '비즈니스 중급', description: '회의·협상·프로젝트에서 쓰는 표현' },
+  'business-advanced': { title: '비즈니스 고급', description: '계약·재무·프로젝트 리스크를 설명하는 표현' },
 } as const;
 
 export type CourseId = keyof typeof courseCatalog;
@@ -20,4 +21,8 @@ export function isCourseId(value: unknown): value is CourseId {
 
 export function courseHistoryKey(course: CourseId) {
   return course === 'business' ? 'business-intermediate' : course;
+}
+
+export function isBusinessCourse(course: CourseId) {
+  return course === 'business-basic' || course === 'business' || course === 'business-advanced';
 }

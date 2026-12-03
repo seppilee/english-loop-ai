@@ -17,7 +17,7 @@ export type CourseRecall = {
   completedOn?: string;
 };
 export type RecallEvent = { type: 'help' } | { type: 'check'; correct: boolean };
-export type CourseRecord = CourseFeedback & { date: string; draft: string; recall?: CourseRecall };
+export type CourseRecord = CourseFeedback & { date: string; draft: string; selfCheckedOn?: string; recall?: CourseRecall };
 export type CourseHistory = Record<number, CourseRecord>;
 
 export function findCourseLesson(course: CourseId, day: number) {

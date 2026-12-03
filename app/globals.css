@@ -130,3 +130,9 @@
  .student-balance-today { grid-column: 1 / -1; grid-row: 2; }
  .student-balance .secondary { grid-column: 2; grid-row: 1; }
 }
+
+.business-progress > strong { display: block; margin-bottom: 12px; }
+.business-progress .progress-line { flex-wrap: wrap; gap: 6px 12px; }
+.word-card .phonetics, .word-card .derivation { overflow-wrap: anywhere; line-height: 1.55; }
+.word-card .word-info { position: relative; z-index: 1; }
+.word-card .word-decor { pointer-events: none; }

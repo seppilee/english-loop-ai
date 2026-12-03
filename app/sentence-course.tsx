@@ -3,20 +3,13 @@
 import { PenLine } from 'lucide-react';
 import { WordCard } from './word-card';
 import { lessons, normalizeSentence } from '@/lib/lesson';
-import { courseCatalog, COURSE_LENGTH, COURSE_SENTENCES } from '@/lib/course-catalog';
+import { courseCatalog, COURSE_LENGTH, COURSE_SENTENCES, isBusinessCourse } from '@/lib/course-catalog';
+import { businessProgress, businessWordDetails } from '@/lib/business-study';
 import { canRequestCorrection, englishWords, qualifiesForWriting } from '@/lib/study-rewards';
 import { findRecallDay } from '@/lib/course-recall';
 import { compareSentences, type SentencePart } from '@/lib/sentence-diff';
 import { useEffect, useRef, useState } from 'react';
 import { findCourseLesson, getCourseDay, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type RecallEvent, type StudySentence } from '@/lib/course-learning';
-
-const businessWordDetails: Record<string, { pronunciation: string; related: string }> = {
-  agenda: { pronunciation: '/əˈdʒendə/', related: 'set the agenda · agenda item' },
-  deliverable: { pronunciation: '/dɪˈlɪvərəbəl/', related: 'project deliverable · key deliverables' },
-  stakeholder: { pronunciation: '/ˈsteɪkˌhoʊldər/', related: 'key stakeholder · stakeholder meeting' },
-  'follow up': { pronunciation: '/ˈfɑːloʊ ʌp/', related: 'follow up on · follow-up email' },
-  coordinate: { pronunciation: '/koʊˈɔːrdəneɪt/', related: 'coordinate with · coordinate efforts' },
-};
 
 type Props = {
   course: CourseId;
@@ -24,11 +17,13 @@ type Props = {
   history: CourseHistory;
   onSave: (day: number, result: CourseRecord) => Promise<boolean>;
   onRecall: (day: number, event: RecallEvent) => Promise<boolean>;
+  onComplete: (day: number) => Promise<boolean>;
   earnsRewards: boolean;
   writingAward: boolean;
 };
 
-export function SentenceCourse({ course, date, history: allHistory, onSave, onRecall, earnsRewards, writingAward }: Props) {
+export function SentenceCourse({ course, date, history: allHistory, onSave, onRecall, onComplete, earnsRewards, writingAward }: Props) {
+  const selfStudy = isBusinessCourse(course);
   const history = Object.fromEntries(Object.entries(allHistory).filter(([day]) => Number(day) <= COURSE_LENGTH));
   const [reviewDay, setReviewDay] = useState<number>();
   const [revisingDay, setRevisingDay] = useState<number>();
@@ -46,6 +41,7 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
   return (
     <section className="sentence-pack" aria-labelledby="course-title">
       <div className="section-heading"><h2 id="course-title">{courseCatalog[course].title} · 1개월</h2></div>
+      {selfStudy ? <BusinessProgress course={course} history={history} date={date} /> : null}
       {lesson ? <>
         <div className="section-heading">
           <span className="step-pill">STEP 01</span>
@@ -60,7 +56,8 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
           key={`${recallDay}-${date}`}
           word={findCourseLesson(course, recallDay)?.word}
           record={history[recallDay]}
-          canOpenHint={earnsRewards}
+          canOpenHint={earnsRewards || selfStudy}
+          selfStudy={selfStudy}
           onEvent={event => onRecall(recallDay, event)}
         /> : null}
         {saved && !revising ? <div className="panel">
@@ -80,9 +77,11 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
                 return savedResult;
               }}
               earnsRewards={earnsRewards}
+              selfStudy={selfStudy}
             />
           : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
         {saved ? <CourseSentences course={course} result={saved} /> : null}
+        {selfStudy && saved ? <SelfCheck key={activeDay} saved={saved} onComplete={() => onComplete(activeDay)} /> : null}
       </> : null}
       <div className="panel course-summary">
         <p>월~토 하루 한 단어 · 4주 24회 · 일요일 복습</p>
@@ -108,6 +107,56 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
   );
 }
 
+function BusinessProgress({ course, history, date }: { course: CourseId; history: CourseHistory; date: string }) {
+  const [shareStatus, setShareStatus] = useState('');
+  async function shareProgress() {
+    const text = `English Loop · ${courseCatalog[course].title} ${done}일 달성 (진행률 ${progress}%)`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+      } else {
+        await navigator.clipboard.writeText(text);
+        setShareStatus('진도 요약을 복사했어요. 카카오톡에 붙여넣을 수 있어요.');
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setShareStatus('지금은 공유할 수 없어요. 잠시 후 다시 시도해 주세요.');
+      }
+    }
+  }
+  const { done, planned, attendance, progress } = businessProgress(history, date);
+  const message = done >= COURSE_LENGTH ? '24회 완주를 축하드려요!'
+    : progress >= 75 ? `과정의 ${progress}%를 마쳤어요. 완주가 가까워요!`
+    : progress >= 50 ? `벌써 ${done}일 달성했어요. 과정의 절반을 달성했어요!`
+    : done === 2 ? '2일 달성했어요. 축하드려요!'
+    : done === 1 ? '첫날 완료! 오늘 익힌 표현을 업무에서 한 번 써 보세요.'
+    : done > 2 && attendance >= 90 ? `${done}일 달성했어요. 출석률 ${attendance}%, 꾸준히 이어가고 있어요!`
+    : done > 2 ? `${done}일 달성했어요. 다시 시작한 하루도 진도에 쌓여요!`
+    : '첫 영작을 교정받고 세 문장을 읽은 뒤 완료를 체크해 보세요.';
+  return <section className="panel course-summary business-progress" aria-label="비즈니스 학습 진도">
+    <strong role="status">{message}</strong>
+    <div className="progress-line"><span>출석률 {planned ? `${attendance}% (${done}/${planned}일)` : '첫 학습 전'}</span><span>진행률 {progress}% ({done}/{COURSE_LENGTH}회)</span></div>
+    <progress className="pack-meter" aria-label="본인 완료 진도" max={COURSE_LENGTH} value={done} />
+    <p>첫 영작일부터 월~토를 기준으로 계산해요. 완료 체크마다 학습 포인트 1점 · 총 {done}점</p>
+    {done > 0 ? <button type="button" className="secondary" onClick={() => void shareProgress()}>진도 요약 공유</button> : null}
+    {shareStatus ? <p role="status">{shareStatus}</p> : null}
+  </section>;
+}
+
+function SelfCheck({ saved, onComplete }: { saved: CourseRecord; onComplete: () => Promise<boolean> }) {
+  const [busy, setBusy] = useState(false);
+  return <div className="panel course-summary">
+    <strong>스스로 학습 확인</strong>
+    {saved.selfCheckedOn ? <p role="status">학습 완료 · {saved.selfCheckedOn}</p> : <>
+      <p>교정 문장과 예문 2개를 소리 내어 읽었다면 완료를 눌러 주세요.</p>
+      <button type="button" className="primary" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try { await onComplete(); } finally { setBusy(false); }
+      }}>읽고 학습 완료</button>
+    </>}
+  </div>;
+}
+
 function CourseWord({ course, lesson }: {
   course: CourseId;
   lesson: NonNullable<ReturnType<typeof findCourseLesson>>;
@@ -122,7 +171,7 @@ function CourseWord({ course, lesson }: {
   }, []);
 
   const sample = lessons.find(entry => entry.word === lesson.word);
-  const businessDetails = course === 'business' ? businessWordDetails[lesson.word] : undefined;
+  const businessDetails = isBusinessCourse(course) ? businessWordDetails[lesson.word] : undefined;
 
   function playWord() {
     audio.current?.pause();
@@ -148,8 +197,8 @@ function CourseWord({ course, lesson }: {
       word={lesson.word}
       meaning={lesson.meaning}
       tag={course === 'exam' ? `수능 대비 데모 순위 · ${lesson.day}위` : `${courseCatalog[course].title} · ${lesson.day}회`}
-      pronunciation={sample?.pronunciation ?? businessDetails?.pronunciation}
-      related={sample?.derivations ?? businessDetails?.related}
+      pronunciation={businessDetails?.pronunciation ?? sample?.pronunciation}
+      related={businessDetails?.related ?? sample?.derivations}
       loading={loading}
       onPlay={playWord}
     />
@@ -157,13 +206,14 @@ function CourseWord({ course, lesson }: {
   </>;
 }
 
-function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRewards }: {
+function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRewards, selfStudy }: {
   course: CourseId;
   day: number;
   word: string;
   date: string;
   initialDraft?: string;
   onSave: Props['onSave'];
+  selfStudy: boolean;
   earnsRewards: boolean;
 }) {
   const [draft, setDraft] = useState(initialDraft ?? '');
@@ -208,7 +258,7 @@ function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRew
       <div className="panel-top">
         <div>
           <label htmlFor="course-draft"><strong>{word}</strong>를 사용해 영어 문장을 만들어 보세요.</label>
-          <p>{earnsRewards ? '오늘의 단어를 포함한 영어 5단어 이상으로 교정을 받으면 하루 한 번 500원이 적립돼요.' : '짧은 영어 문장도 교정받을 수 있어요. 적립은 학생 별명으로 들어가면 할 수 있어요.'}</p>
+          <p>{selfStudy ? '짧은 문장도 교정받을 수 있어요. 예문을 소리 내어 읽고 직접 완료를 체크하세요.' : earnsRewards ? '오늘의 단어를 포함한 영어 5단어 이상으로 교정을 받으면 하루 한 번 500원이 적립돼요.' : '짧은 영어 문장도 교정받을 수 있어요. 적립은 학생 별명으로 들어가면 할 수 있어요.'}</p>
         </div>
         <PenLine size={23} className="muted-icon" aria-hidden="true" />
       </div>
@@ -222,7 +272,7 @@ function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRew
         maxLength={650}
         readOnly={working}
       />
-      <span>영어 {englishWords(draft).length}단어 · 적립 기준 5단어</span>
+      <span>영어 {englishWords(draft).length}단어 {selfStudy ? '' : ' · 적립 기준 5단어'}</span>
       <button className="primary" type="submit" disabled={working || !canRequestCorrection(draft)}>
         {working ? '교정과 예문을 만드는 중…' : 'AI 교정과 예문 받기'}
       </button>
@@ -231,13 +281,15 @@ function CourseWriting({ course, day, word, date, initialDraft, onSave, earnsRew
   );
 }
 
-function CourseRecallPractice({ word, record, canOpenHint, onEvent }: {
+function CourseRecallPractice({ word, record, canOpenHint, selfStudy, onEvent }: {
   word?: string;
   record: CourseRecord;
   canOpenHint: boolean;
+  selfStudy: boolean;
   onEvent: (event: RecallEvent) => Promise<boolean>;
 }) {
   const [answer, setAnswer] = useState('');
+  const [showAnswer, setShowAnswer] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [incorrect, setIncorrect] = useState(false);
   const completed = Boolean(record.recall?.completedOn);
@@ -271,7 +323,7 @@ function CourseRecallPractice({ word, record, canOpenHint, onEvent }: {
             }}
           />
           <div className="memory-actions">
-            {word && canOpenHint ? <button type="button" className="secondary" aria-expanded={showHint} aria-controls="recall-hint" onClick={() => void toggleHint()}>힌트 · 첫 열람 시 100원 차감</button> : null}
+            {word && canOpenHint ? <button type="button" className="secondary" aria-expanded={showHint} aria-controls="recall-hint" onClick={() => void toggleHint()}>{selfStudy ? '힌트' : '힌트 · 첫 열람 시 100원 차감'}</button> : null}
             <button type="button" className="primary" disabled={!normalizeSentence(answer)} onClick={() => {
               const correct = normalizeSentence(answer) === normalizeSentence(record.corrected.english);
               onEvent({ type: 'check', correct });
@@ -279,7 +331,10 @@ function CourseRecallPractice({ word, record, canOpenHint, onEvent }: {
             }}>복습 채점</button>
           </div>
           {word && canOpenHint ? <p id="recall-hint" className="memory-reveal" lang="en" hidden={!showHint}>{word}</p> : null}
-          <p className="course-comparison-hint">정답은 보호자 화면에서 확인할 수 있어요.</p>
+          {selfStudy ? <>
+            <button type="button" className="secondary" aria-expanded={showAnswer} onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? '정답 닫기' : '정답 보기'}</button>
+            {showAnswer ? <p className="memory-reveal" lang="en">{record.corrected.english}</p> : null}
+          </> : <p className="course-comparison-hint">정답은 보호자 화면에서 확인할 수 있어요.</p>}
           {incorrect ? <p className="message error" role="status">기준 문장과 달라요. 문장 순서를 확인하고 다시 써 보세요.</p> : null}
         </>}
       </div>
@@ -298,7 +353,7 @@ function CourseSentences({ course, result }: { course: CourseId; result: CourseR
   const hasChanges = before.some(part => part.changed) || after.some(part => part.changed);
   const labels = result.exampleFormat === 'course-context'
     ? course === 'exam' ? ['수능 구문 예문', '독해 문맥 예문']
-      : course === 'business' || course === 'business-basic' ? ['업무 이메일 예문', '회의에서 쓰는 예문']
+      : isBusinessCourse(course) ? ['업무 이메일 예문', '회의에서 쓰는 예문']
       : ['핵심 구문 예문', '상황에 맞춘 예문']
     : ['추가 예문', '추가 예문'];
   const card = (label: string, sentence: StudySentence) => (
@@ -326,7 +381,7 @@ function CourseSentences({ course, result }: { course: CourseId; result: CourseR
         {card(`3. ${labels[1]}`, result.examples[1])}
       </ol>
       <p className="note">{result.explanation}</p>
-      <p>세 문장을 보호자 앞에서 읽거나 외운 뒤 확인받으세요.</p>
+      <p>{isBusinessCourse(course) ? '세 문장을 소리 내어 한 번씩 읽어 보세요.' : '세 문장을 보호자 앞에서 읽거나 외운 뒤 확인받으세요.'}</p>
       {result.review.length > 0 ? <>
         <h4>이번 주 보너스 복습</h4>
         <ol>{result.review.map((sentence, index) => card(`복습 ${index + 1}`, sentence))}</ol>

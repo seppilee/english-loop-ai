@@ -1,4 +1,5 @@
 import { COURSE_LENGTH } from './course-catalog';
+import { advancedBusinessWords } from './business-study';
 import { monthWords } from './month-words';
 
 // Editorial demo order. Replace with the canonical ranking when it is supplied.
@@ -642,4 +643,5 @@ export const courseWords = {
   exam: parseWords(examWords),
   'business-basic': parseWords(monthWords['business-basic']),
   business: parseWords(businessWords),
+  'business-advanced': parseWords(advancedBusinessWords),
 };
