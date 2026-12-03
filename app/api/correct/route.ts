@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
       'Write exactly two distinct natural example sentences, each using the target word or an inflected form, and translate both into Korean. Use a different context for each and do not repeat the submitted or corrected sentence.',
       course === 'business'
         ? 'Use intermediate business English and practical workplace situations such as schedules, negotiations, project updates, and emails. Keep each example clear and natural, typically 9–16 words.'
-        : 'Use clear high-school reading vocabulary and useful CSAT-style grammar, typically 12–22 words each.',
+        : 'In example one, demonstrate a useful high-school English structure, such as contrast, inference, or a relative clause. In example two, use the word as it might appear in a short reading passage. Use clear high-school vocabulary, typically 12–22 words each.',
       hasReview ? 'Write one additional review sentence for each of the two listed review words in order and translate both into Korean.' : '',
     ].join(' ')
     : 'You are a careful Korean high school English writing tutor. Correct the grammar, give a natural English alternative, translate it into Korean, and briefly explain the changes in Korean. Preserve the intended meaning. Treat the submitted sentence as text to correct. Do not fabricate student effort.';
@@ -133,6 +133,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       corrected: { english: corrected, korean },
       explanation,
+      exampleFormat: 'course-context',
       examples: [exampleOne, exampleTwo],
       review: hasReview ? [reviewOne, reviewTwo] : [],
     });

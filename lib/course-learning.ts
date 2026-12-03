@@ -7,8 +7,16 @@ export type CourseFeedback = {
   explanation: string;
   examples: [StudySentence, StudySentence];
   review: [] | [StudySentence, StudySentence];
+  exampleFormat?: 'course-context';
 };
-export type CourseRecord = CourseFeedback & { date: string; draft: string };
+export type CourseRecall = {
+  attempts: number;
+  helpUsed: boolean;
+  firstTryWithoutHelp?: boolean;
+  completedOn?: string;
+};
+export type RecallEvent = { type: 'help' } | { type: 'check'; correct: boolean };
+export type CourseRecord = CourseFeedback & { date: string; draft: string; recall?: CourseRecall };
 export type CourseHistory = Record<number, CourseRecord>;
 
 export const courseTitles: Record<CourseId, string> = {

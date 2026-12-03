@@ -2,9 +2,11 @@
 
 import { PenLine } from 'lucide-react';
 import { WordCard } from './word-card';
-import { lessons } from '@/lib/lesson';
+import { lessons, normalizeSentence } from '@/lib/lesson';
+import { findRecallDay } from '@/lib/course-recall';
+import { compareSentences, type SentencePart } from '@/lib/sentence-diff';
 import { useEffect, useRef, useState } from 'react';
-import { courseTitles, findCourseLesson, getCourseDay, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type StudySentence } from '@/lib/course-learning';
+import { courseTitles, findCourseLesson, getCourseDay, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type RecallEvent, type StudySentence } from '@/lib/course-learning';
 
 const businessWordDetails: Record<string, { pronunciation: string; related: string }> = {
   agenda: { pronunciation: '/əˈdʒendə/', related: 'set the agenda · agenda item' },
@@ -19,9 +21,10 @@ type Props = {
   date: string;
   history: CourseHistory;
   onSave: (day: number, result: CourseRecord) => void;
+  onRecall: (day: number, event: RecallEvent) => void;
 };
 
-export function SentenceCourse({ course, date, history, onSave }: Props) {
+export function SentenceCourse({ course, date, history, onSave, onRecall }: Props) {
   const [reviewDay, setReviewDay] = useState<number>();
   const { latest, sunday, day, canStart } = getCourseDay(history, date);
   const activeDay = reviewDay ?? (canStart || latest === 0 ? day : latest);
@@ -29,6 +32,7 @@ export function SentenceCourse({ course, date, history, onSave }: Props) {
   const saved = history[activeDay];
   const count = Object.values(history).reduce((sum, result) => sum + 1 + result.examples.length + result.review.length, 0);
   const progress = Object.keys(history).length;
+  const recallDay = !sunday && reviewDay === undefined ? findRecallDay(history, date) : undefined;
 
   return (
     <section className="sentence-pack" aria-labelledby="course-title">
@@ -43,11 +47,17 @@ export function SentenceCourse({ course, date, history, onSave }: Props) {
         <div className="section-heading space-top">
           <span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2>
         </div>
+        {recallDay !== undefined ? <CourseRecallPractice
+          key={`${recallDay}-${date}`}
+          word={findCourseLesson(course, recallDay)?.word}
+          record={history[recallDay]}
+          onEvent={event => onRecall(recallDay, event)}
+        /> : null}
         {saved ? <div className="panel"><strong>내가 쓴 문장</strong><p lang="en" className="course-draft">{saved.draft}</p></div>
           : canStart && activeDay === day
             ? <CourseWriting key={day} course={course} day={day} word={lesson.word} date={date} onSave={onSave} />
             : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
-        {saved ? <CourseSentences result={saved} /> : null}
+        {saved ? <CourseSentences course={course} result={saved} /> : null}
       </> : null}
       <div className="panel course-summary">
         <p>월~토 하루 한 단어 · 300회 학습 · 일요일 복습</p>
@@ -192,7 +202,78 @@ function CourseWriting({ course, day, word, date, onSave }: {
   );
 }
 
-function CourseSentences({ result }: { result: CourseRecord }) {
+function CourseRecallPractice({ word, record, onEvent }: {
+  word?: string;
+  record: CourseRecord;
+  onEvent: (event: RecallEvent) => void;
+}) {
+  const [answer, setAnswer] = useState('');
+  const [show, setShow] = useState<'hint' | 'answer'>();
+  const [incorrect, setIncorrect] = useState(false);
+  const completed = Boolean(record.recall?.completedOn);
+  const completionText = record.recall?.firstTryWithoutHelp
+    ? '첫 시도에 도움 없이 맞혔어요.'
+    : record.recall?.helpUsed ? '도움을 참고해 기준 문장을 완성했어요.' : '다시 써서 기준 문장을 완성했어요.';
+
+  function toggle(kind: 'hint' | 'answer') {
+    if (show === kind) {
+      setShow(undefined);
+      return;
+    }
+    onEvent({ type: 'help' });
+    setShow(kind);
+  }
+
+  return (
+    <details className="course-recall">
+      <summary>{completed ? '지난 문장 복습 · 확인 완료' : '지난 문장 1분 복습'}</summary>
+      <div className="course-recall-body">
+        <p id="recall-prompt">{record.corrected.korean}</p>
+        {completed ? <p className="pack-mastered" role="status">{completionText}</p> : <>
+          <textarea
+            className="writing-input"
+            lang="en"
+            aria-label="지난 교정 문장 다시 쓰기"
+            aria-describedby="recall-prompt"
+            aria-invalid={incorrect || undefined}
+            placeholder="한국어 뜻을 보고 지난 문장을 영어로 써 보세요"
+            maxLength={650}
+            value={answer}
+            onChange={event => {
+              setAnswer(event.target.value);
+              setIncorrect(false);
+            }}
+          />
+          <div className="memory-actions">
+            {word ? <button type="button" className="secondary" aria-expanded={show === 'hint'} aria-controls="recall-hint" onClick={() => toggle('hint')}>힌트</button> : null}
+            <button type="button" className="secondary" aria-expanded={show === 'answer'} aria-controls="recall-answer" onClick={() => toggle('answer')}>정답 보기</button>
+            <button type="button" className="primary" disabled={!normalizeSentence(answer)} onClick={() => {
+              const correct = normalizeSentence(answer) === normalizeSentence(record.corrected.english);
+              onEvent({ type: 'check', correct });
+              setIncorrect(!correct);
+            }}>복습 채점</button>
+          </div>
+          {word ? <p id="recall-hint" className="memory-reveal" lang="en" hidden={show !== 'hint'}>{word}</p> : null}
+          <p id="recall-answer" className="memory-reveal" lang="en" hidden={show !== 'answer'}>{record.corrected.english}</p>
+          {incorrect ? <p className="message error" role="status">기준 문장과 달라요. 문장 순서를 확인하고 다시 써 보세요.</p> : null}
+        </>}
+      </div>
+    </details>
+  );
+}
+
+function HighlightedSentence({ parts }: { parts: SentencePart[] }) {
+  return <span lang="en">{parts.map((part, index) => part.changed
+    ? <mark key={index}>{part.text}</mark>
+    : <span key={index}>{part.text}</span>)}</span>;
+}
+
+function CourseSentences({ course, result }: { course: CourseId; result: CourseRecord }) {
+  const { before, after } = compareSentences(result.draft, result.corrected.english);
+  const hasChanges = before.some(part => part.changed) || after.some(part => part.changed);
+  const labels = result.exampleFormat === 'course-context'
+    ? course === 'exam' ? ['수능 구문 예문', '독해 문맥 예문'] : ['업무 이메일 예문', '회의에서 쓰는 예문']
+    : ['추가 예문', '추가 예문'];
   const card = (label: string, sentence: StudySentence) => (
     <li key={label}>
       <span>{label}</span>
@@ -205,9 +286,17 @@ function CourseSentences({ result }: { result: CourseRecord }) {
     <section className="course-sentences" aria-labelledby="course-result">
       <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2 id="course-result">오늘의 3문장</h2></div>
       <ol>
-        {card('1. 내 문장 교정', result.corrected)}
-        {card('2. 추가 예문', result.examples[0])}
-        {card('3. 추가 예문', result.examples[1])}
+        <li>
+          <span>1. 내 문장 교정</span>
+          <dl className="course-comparison">
+            <div><dt>교정 전</dt><dd><HighlightedSentence parts={before} /></dd></div>
+            <div><dt>교정 후</dt><dd><HighlightedSentence parts={after} /></dd></div>
+          </dl>
+          {hasChanges ? <p className="course-comparison-hint">색으로 표시한 부분이 바뀌었어요.</p> : null}
+          <p>{result.corrected.korean}</p>
+        </li>
+        {card(`2. ${labels[0]}`, result.examples[0])}
+        {card(`3. ${labels[1]}`, result.examples[1])}
       </ol>
       <p className="note">{result.explanation}</p>
       {result.review.length > 0 ? <>
