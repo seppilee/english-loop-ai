@@ -105,7 +105,7 @@ export async function PUT(request: NextRequest) {
 
   try {
     const sql = getDatabase(config.url);
-    const json = JSON.stringify(state);
+    const json = sql.json(state);
     const [row] = revision === 0
       ? await sql`
           INSERT INTO english_loop.guardian_device_snapshots (family_id, state)
