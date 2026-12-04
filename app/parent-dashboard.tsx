@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, GraduationCap, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { DeviceInvite } from './device-invite';
 import type { StudySentence } from '@/lib/course-learning';
 import { earnedForDay, hintCost, reward, type MissionAward, type RewardDay } from '@/lib/study-rewards';
 
@@ -14,14 +15,19 @@ export type ParentStudent = {
   today?: RewardDay;
   lastPayout?: PayoutReceipt;
   answers: AnswerSet[];
+  courses: { title: string; done: number; total: number; lastDate?: string; current: boolean }[];
 };
 
 type Props = {
   pin?: ParentPin;
   isSynced?: boolean;
+  syncedAt?: string;
+  syncError?: string;
+  onRefresh: () => Promise<void>;
   saveError?: string;
   students: ParentStudent[];
   onPin: (pin: ParentPin) => Promise<boolean>;
+  onChangePin: (pin: ParentPin) => Promise<boolean>;
   onApprove: (name: string, award: MissionAward) => Promise<boolean>;
   onPayout: (name: string, balance: number) => Promise<boolean>;
   onExit: () => void;
@@ -37,12 +43,25 @@ function won(amount: number) {
   return amount.toLocaleString('ko-KR') + '원';
 }
 
-export function ParentDashboard({ pin, isSynced, saveError, students, onPin, onApprove, onPayout, onExit }: Props) {
+export function ParentDashboard({ pin, isSynced, syncedAt, syncError, onRefresh, saveError, students, onPin, onChangePin, onApprove, onPayout, onExit }: Props) {
   const [unlocked, setUnlocked] = useState(false);
   const [code, setCode] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+
+  const [newPin, setNewPin] = useState('');
+  const [pinNotice, setPinNotice] = useState('');
+
+  async function changePin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(newPin)) { setPinNotice('숫자 6자리를 입력해 주세요.'); return; }
+    const salt = crypto.randomUUID();
+    if (await onChangePin({ salt, hash: await hashPin(newPin, salt) })) {
+      setNewPin('');
+      setPinNotice('PIN을 바꿨어요.');
+    } else setPinNotice('PIN을 바꾸지 못했어요. 다시 시도해 주세요.');
+  }
 
   async function enter(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,6 +98,9 @@ export function ParentDashboard({ pin, isSynced, saveError, students, onPin, onA
       <div className="guardian-content">
         <h1>학부모 관리자</h1>
         <p>{isSynced?'연결된 보호자 기기에서 같은 학습 기록을 확인할 수 있어요.':'같은 브라우저에 저장된 체험 기록을 확인할 수 있어요.'} 실제 학생 개인정보는 입력하지 마세요.</p>
+        {isSynced ? <p role="status">마지막 확인 {syncedAt || '-'} <button type="button" className="secondary" onClick={() => void onRefresh()}>지금 동기화</button></p>
+          : <p className="message">이 기기는 아직 연결되지 않았어요. 학생 화면의 ‘보호자 기기 동기화’에서 연결 코드를 입력해 주세요.</p>}
+        {syncError ? <p role="alert">{syncError}</p> : null}
         {saveError ? <p role="alert">{saveError}</p> : null}
         {unlocked ? <>
           <div className="guardian-actions">
@@ -88,6 +110,15 @@ export function ParentDashboard({ pin, isSynced, saveError, students, onPin, onA
           {students.length ? students.map(student => (
             <StudentApproval key={student.name} student={student} onApprove={onApprove} onPayout={onPayout} />
           )) : <p className="panel">학생 화면에서 체험용 별명으로 시작하면 여기에 표시돼요.</p>}
+          {isSynced ? <DeviceInvite /> : null}
+          <details className="panel">
+            <summary>PIN 변경</summary>
+            <form className="guardian-pin" onSubmit={changePin}>
+              <label>새 숫자 6자리 PIN<input type="password" inputMode="numeric" maxLength={6} autoComplete="new-password" value={newPin} onChange={event => setNewPin(event.target.value)} /></label>
+              <button type="submit" className="secondary">새 PIN 저장</button>
+              {pinNotice ? <p role="status">{pinNotice}</p> : null}
+            </form>
+          </details>
         </> : <form className="panel guardian-pin" onSubmit={enter}>
           <h2>{pin ? '보호자 PIN 입력' : '보호자 PIN 만들기'}</h2>
           <label>숫자 6자리 PIN<input type="password" inputMode="numeric" maxLength={6} autoComplete={pin ? 'current-password' : 'new-password'} value={code} onChange={event => setCode(event.target.value)} /></label>
@@ -126,6 +157,7 @@ function StudentApproval({ student, onApprove, onPayout }: {
   return (
     <article className="panel guardian-student">
       <div className="guardian-actions"><h3>{student.name}</h3><strong>미지급 잔액 {won(student.balance)}</strong></div>
+      {student.courses.length ? <ul>{student.courses.map(course => <li key={course.title}>{course.current ? <strong>현재 과정 · </strong> : null}{course.title} {course.done}/{course.total}회{course.lastDate ? ` · 최근 ${course.lastDate}` : ''}</li>)}</ul> : <p>아직 시작한 영작 과정이 없어요.</p>}
       <p>오늘 순적립 {won(earnedForDay(student.today))} · 힌트 차감 {won(hintCost(student.today))}</p>
       <p>영작 {student.today?.writingAward ? '500원 적립' : '확인된 영작 적립 없음'}</p>
       <div className="guardian-actions">

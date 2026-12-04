@@ -136,3 +136,7 @@
 .word-card .phonetics, .word-card .derivation { overflow-wrap: anywhere; line-height: 1.55; }
 .word-card .word-info { position: relative; z-index: 1; }
 .word-card .word-decor { pointer-events: none; }
+
+.sync-help { margin: 8px 0; padding-left: 20px; }
+.device-invite { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 12px 0; text-align: center; }
+.device-invite img { max-width: 100%; height: auto; }

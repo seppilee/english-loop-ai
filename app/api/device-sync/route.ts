@@ -1,9 +1,10 @@
 import postgres from 'postgres';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
 const cookieName = 'english_loop_device';
 const maxBytes = 2_000_000;
+const inviteMs = 5 * 60 * 1000;
 let database: ReturnType<typeof postgres> | undefined;
 
 function getDatabase(url: string) {
@@ -11,9 +12,15 @@ function getDatabase(url: string) {
   return database;
 }
 
+function normalize(value: string) {
+  return value.replace(/[\s-]/g, '').toUpperCase();
+}
+
 function settings() {
   const { DATABASE_URL: url, GUARDIAN_SYNC_CODE: code, GUARDIAN_SYNC_SUBJECT: subject } = process.env;
-  return url && code && /^[0-9a-f]{64}$/i.test(code) && subject ? { url, code, subject } : null;
+  // 12자리 이상(대시·공백 제외)이고 단순 반복이 아닌 코드만 허용한다.
+  const plain = normalize(code ?? '');
+  return url && code && /^[A-Z0-9]{12,64}$/.test(plain) && new Set(plain).size >= 6 && subject ? { url, code, subject } : null;
 }
 
 function digest(value: string) {
@@ -26,6 +33,18 @@ function matches(a: string, b: string) {
 
 function sessionToken(config: NonNullable<ReturnType<typeof settings>>) {
   return digest(JSON.stringify([config.subject, config.code])).toString('hex');
+}
+
+// QR에 담는 임시 연결권. 영구 연결 코드는 들어가지 않는다.
+function signInvite(config: NonNullable<ReturnType<typeof settings>>, expires: number) {
+  const key = JSON.stringify([config.subject, config.code]);
+  return `${expires}.${createHmac('sha256', key).update(`pair:${expires}`).digest('hex')}`;
+}
+
+function validInvite(config: NonNullable<ReturnType<typeof settings>>, token: string) {
+  const expires = Number(token.split('.')[0]);
+  const left = expires - Date.now();
+  return Number.isSafeInteger(expires) && left > 0 && left <= inviteMs && matches(token, signInvite(config, expires));
 }
 
 function reply(data: object, status = 200) {
@@ -41,6 +60,17 @@ function sameOrigin(request: NextRequest) {
   return !origin || origin === request.nextUrl.origin;
 }
 
+function remember(response: NextResponse, config: NonNullable<ReturnType<typeof settings>>) {
+  response.cookies.set(cookieName, sessionToken(config), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    path: '/',
+    maxAge: 30 * 24 * 60 * 60,
+  });
+  return response;
+}
+
 export async function GET(request: NextRequest) {
   const config = settings();
   if (!config) return reply({ available: false });
@@ -52,7 +82,8 @@ export async function GET(request: NextRequest) {
       JOIN english_loop.families f ON f.id = s.family_id
       WHERE f.guardian_subject = ${config.subject}
     `;
-    return reply({ available: true, connected: true, revision: row?.revision ?? 0, state: row?.state ?? null });
+    // 사용 중인 기기는 만료일을 다시 30일로 늘린다.
+    return remember(reply({ available: true, connected: true, revision: row?.revision ?? 0, state: row?.state ?? null }), config);
   } catch {
     return reply({ error: '동기화 기록을 불러오지 못했어요.' }, 503);
   }
@@ -63,7 +94,15 @@ export async function POST(request: NextRequest) {
   if (!config) return reply({ error: '동기화가 설정되지 않았어요.' }, 503);
   if (!sameOrigin(request)) return reply({}, 403);
   const body = await request.json().catch(() => null);
-  if (typeof body?.code !== 'string' || !matches(body.code, config.code)) {
+  if (body?.invite === true) {
+    if (!authorized(request, config)) return reply({ error: '먼저 이 기기를 연결해 주세요.' }, 401);
+    const expires = Date.now() + inviteMs;
+    return reply({ token: signInvite(config, expires), expires });
+  }
+  if (typeof body?.pair === 'string') {
+    if (!validInvite(config, body.pair)) return reply({ error: 'QR이 만료됐어요. 보호자 기기에서 새로 만들어 주세요.' }, 401);
+  } else if (typeof body?.code !== 'string' || !matches(normalize(body.code), normalize(config.code))) {
+    await new Promise(resolve => setTimeout(resolve, 1_000));
     return reply({ error: '보호자 연결 코드를 확인해 주세요.' }, 401);
   }
 
@@ -71,15 +110,7 @@ export async function POST(request: NextRequest) {
     const sql = getDatabase(config.url);
     await sql`INSERT INTO english_loop.families (guardian_subject) VALUES (${config.subject})
       ON CONFLICT (guardian_subject) DO NOTHING`;
-    const response = reply({ connected: true });
-    response.cookies.set(cookieName, sessionToken(config), {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      path: '/',
-      maxAge: 30 * 24 * 60 * 60,
-    });
-    return response;
+    return remember(reply({ connected: true }), config);
   } catch {
     return reply({ error: '보호자 기기를 연결하지 못했어요.' }, 503);
   }

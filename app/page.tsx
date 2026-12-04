@@ -18,12 +18,13 @@ const SentenceCourse=dynamic(()=>import('./sentence-course').then(module=>module
 type Missions=RewardDay&{writing:string;tomorrowText?:string;correction?:Correction};
 type Correction={corrected:string;natural:string;korean:string;explanation:string};
 type RecordMap=Record<string,Missions>;
-type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>; guestPackProgress:string[]; courseHistory:Record<string,Partial<Record<CourseId|'business-intermediate',CourseHistory>>>; parentPin?:ParentPin; themes:Record<string,StudentTheme>; payoutReceipts:Record<string,PayoutReceipt[]>};
-const initialStore:Store={people:[],records:{},payouts:{},packProgress:{},guestPackProgress:[],courseHistory:{},themes:{},payoutReceipts:{}};
+type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>; guestPackProgress:string[]; courseHistory:Record<string,Partial<Record<CourseId|'business-intermediate',CourseHistory>>>; parentPin?:ParentPin; themes:Record<string,StudentTheme>; activeCourse:Record<string,CourseId>; payoutReceipts:Record<string,PayoutReceipt[]>};
+const initialStore:Store={people:[],records:{},payouts:{},packProgress:{},guestPackProgress:[],courseHistory:{},themes:{},activeCourse:{},payoutReceipts:{}};
 const DEFAULT_RECORD:Missions={writing:''};
 function kstHuman(date:string){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
 function money(v:number){return v.toLocaleString('ko-KR')+'원'}
 const STORE_KEY='english-loop-ai-demo-v1';
+const PERSON_KEY='english-loop-device-person';
 function safeRead():Store{
  const data=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
  if(data&&Array.isArray(data.people)&&data.records)return {...initialStore,...data};
@@ -36,11 +37,21 @@ function withMission(store:Store,person:string,date:string,change:(day:Missions)
  if(next===current)return store;
  return {...store,records:{...store.records,[person]:{...days,[date]:next}}};
 }
+function readLocal():Store{
+ try{return safeRead()}catch{return initialStore}
+}
+function savedPerson(){
+ try{return localStorage.getItem(PERSON_KEY)??''}catch{return ''}
+}
+function keepPerson(name:string){
+ try{if(name)localStorage.setItem(PERSON_KEY,name);else localStorage.removeItem(PERSON_KEY)}catch{}
+}
 const TODAY=()=>todayKst();
 export default function Home(){
  const [store,setStore]=useState<Store>(initialStore);
- const sync = useDeviceSync(setStore, initialStore);
+ const sync = useDeviceSync(setStore, initialStore, readLocal);
  const [syncCode,setSyncCode]=useState('');
+ const [pairToken,setPairToken]=useState('');
  const [person,setPerson]=useState('');
  const [nameInput,setNameInput]=useState('');
  const [section,setSection]=useState<'learn'|'memorize'|'packs'|'wallet'|'parent'>('learn');
@@ -85,6 +96,28 @@ export default function Home(){
    window.removeEventListener('storage',syncLocalStorage);
   };
  },[sync.mode]);
+
+ // 이 기기에서 마지막으로 고른 학생과, 그 학생의 현재 과정을 다시 연다.
+ useEffect(()=>{
+  const name=savedPerson();
+  if(person||!name||sync.mode==='loading'||sync.mode==='empty'||!store.people.includes(name))return;
+  setPerson(name);
+  const course=store.activeCourse[`profile:${name}`];
+  if(isCourseId(course)&&!new URLSearchParams(window.location.search).get('pack'))setSelectedPack(course);
+ },[person,store,sync.mode]);
+
+ // QR로 들어온 임시 연결권은 주소창에서 바로 지우고, 확인을 받은 뒤 연결한다.
+ useEffect(()=>{
+  function readPair(){
+   const token=new URLSearchParams(window.location.hash.slice(1)).get('pair');
+   if(!token)return;
+   setPairToken(token);
+   window.history.replaceState(null,'',window.location.pathname+window.location.search);
+  }
+  readPair();
+  window.addEventListener('hashchange',readPair);
+  return ()=>window.removeEventListener('hashchange',readPair);
+ },[]);
 
  async function updateStore(change:(previous:Store)=>Store){
   if(sync.mode==='connected'){
@@ -162,8 +195,18 @@ export default function Home(){
    const saved=await updateStore(previous=>previous.people.includes(name)?{...previous}:{...previous,people:[...previous.people,name]});
    if(!saved)return;
   }
+  choosePerson(name);
+ }
+ function choosePerson(name:string){
+  keepPerson(name);
   setPerson(name);
-  setSection('learn');
+  const course=store.activeCourse[`profile:${name}`];
+  if(isCourseId(course))setSelectedPack(course);
+  if(section!=='packs')setSection('learn');
+ }
+ function leavePerson(){
+  keepPerson('');
+  setPerson('');
  }
 
  async function correct(){
@@ -206,6 +249,20 @@ export default function Home(){
  function openPack(pack:CourseId){
   setSelectedPack(pack);
   setSection('packs');
+  if(person)void updateStore(previous=>{
+   const owner=`profile:${person}`;
+   return previous.activeCourse[owner]===pack?previous:{...previous,activeCourse:{...previous.activeCourse,[owner]:pack}};
+  });
+ }
+ function courseSummaries(name:string){
+  const owner=`profile:${name}`;
+  return courseIds.flatMap(id=>{
+   const results=Object.entries(store.courseHistory[owner]?.[historyKey(id)]??{}).filter(([day])=>Number(day)<=COURSE_LENGTH);
+   const current=store.activeCourse[owner]===id;
+   if(!results.length&&!current)return [];
+   const lastDate=results.map(([,result])=>result.date).sort().at(-1);
+   return [{title:courseCatalog[id].title,done:results.length,total:COURSE_LENGTH,lastDate,current}];
+  }).sort((a,b)=>Number(b.current)-Number(a.current));
  }
 
  const selfStudy = section==='packs' && isBusinessCourse(selectedPack);
@@ -226,7 +283,7 @@ export default function Home(){
     if(!nextDay.canStart||nextDay.day!==day)return previous;
    }
    if(existing&&(isBusinessCourse(selectedPack)||existing.date!==result.date||!person||qualifiesForWriting(existing.draft,target.word)))return previous;
-   const next={...previous,courseHistory:{...previous.courseHistory,[courseOwner]:{...ownerHistory,[courseHistoryKey]:{...course,[day]:result}}}};
+   const next={...previous,activeCourse:person?{...previous.activeCourse,[courseOwner]:selectedPack}:previous.activeCourse,courseHistory:{...previous.courseHistory,[courseOwner]:{...ownerHistory,[courseHistoryKey]:{...course,[day]:result}}}};
    return person&&!isBusinessCourse(selectedPack)&&qualifiesForWriting(result.draft,target.word)
     ?withMission(next,person,result.date,record=>record.writingAward?record:{...record,writingAward:true})
     :next;
@@ -275,7 +332,8 @@ export default function Home(){
  function parentAnswers(name:string):AnswerSet[]{
   const entries:AnswerSet[]=[{title:'오늘의 단어 · '+lesson.word,sentences:lesson.examples}];
   const courses=store.courseHistory[`profile:${name}`];
-  for(const id of courseIds){
+  const active=store.activeCourse[`profile:${name}`];
+  for(const id of [...courseIds].sort((a,b)=>Number(b===active)-Number(a===active))){
    if(isBusinessCourse(id))continue;
    const history=courses?.[historyKey(id)];
    if(!history)continue;
@@ -297,10 +355,12 @@ export default function Home(){
   students={store.people.map(name=>({
    name,balance:balanceFor(store,name),today:store.records[name]?.[date],
    lastPayout:Object.hasOwn(store.payoutReceipts,name)?store.payoutReceipts[name].at(-1):undefined,
-   answers:parentAnswers(name),
+   answers:parentAnswers(name),courses:courseSummaries(name),
   }))}
   onPin={pin=>updateStore(previous=>previous.parentPin?previous:{...previous,parentPin:pin})}
+  onChangePin={pin=>updateStore(previous=>({...previous,parentPin:pin}))}
   isSynced={sync.mode==='connected'}
+  syncedAt={sync.syncedAt} syncError={sync.syncError} onRefresh={sync.refresh}
   saveError={saveError}
   onApprove={approveMission} onPayout={recordPayout} onExit={()=>setSection('learn')}
  />;
@@ -311,14 +371,25 @@ export default function Home(){
      <div className="sidebar-bottom"><div className="tiny-orb">✦</div><p>매일 한 단어,<br/><strong>영어 실력은 차곡차곡.</strong></p><span>One word. Three sentences.</span></div>
    </aside>
    <div className="workspace">
-    <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 한 달의 영어 습관</div><div className="top-actions">{!selfStudy?<button type="button" className="secondary guardian-entry" onClick={()=>setSection('parent')}><LockKeyhole size={15} aria-hidden="true"/> 보호자</button>:null}<div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={()=>setPerson('')}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
+    <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 한 달의 영어 습관</div><div className="top-actions">{!selfStudy?<button type="button" className="secondary guardian-entry" onClick={()=>setSection('parent')}><LockKeyhole size={15} aria-hidden="true"/> 보호자</button>:null}<div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={leavePerson}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
     <div className="content">
       {saveError?<p className="message error" role="alert">{saveError}</p>:null}
       {sync.syncError?<p className="message error" role="alert">{sync.syncError}</p>:null}
+      {pairToken&&sync.mode!=='loading'?<section className="panel device-invite" aria-label="기기 연결 확인">
+       <h2>이 기기를 보호자 기기와 연결할까요?</h2>
+       <button type="button" className="primary" disabled={sync.busy} onClick={()=>{setPerson('');void sync.connect({pair:pairToken});setPairToken('')}}>연결하기</button>
+       <button type="button" className="secondary" onClick={()=>setPairToken('')}>취소</button>
+      </section>:null}
       {!selfStudy&&(sync.mode==='available'||sync.mode==='empty'||sync.mode==='connected')?<details className="panel device-sync" open={sync.mode==='empty'||undefined}>
        <summary>{sync.mode==='connected'?'보호자 기기 동기화 중':'보호자 기기 동기화'}</summary>
+       <ol className="sync-help">
+        <li>보호자 기기와 학생 기기에서 각각 같은 연결 코드를 입력해요.</li>
+        <li>처음 한 번만, 기록이 있는 기기에서 ‘이 브라우저 기록으로 시작’을 눌러요.</li>
+        <li>학생 기기에서는 학생 이름을 골라야 보호자에게 기록이 보여요.</li>
+       </ol>
+       {sync.mode==='connected'?<p role="status">마지막 확인 {sync.syncedAt||'-'} <button className="secondary" type="button" onClick={()=>void sync.refresh()}>지금 동기화</button></p>:null}
        {sync.mode==='available'?<form onSubmit={event=>{event.preventDefault();setPerson('');void sync.connect(syncCode.trim());setSyncCode('')}}>
-        <label>보호자 연결 코드 <input type="password" autoComplete="off" value={syncCode} onChange={event=>setSyncCode(event.target.value)} required/></label>
+        <label>보호자 연결 코드 <input type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" value={syncCode} onChange={event=>setSyncCode(event.target.value)} required/></label>
         <button className="secondary" disabled={sync.busy}>이 기기 연결</button>
        </form>:null}
        {sync.mode==='empty'?<>
@@ -359,8 +430,9 @@ export default function Home(){
       </section>:null}
       {section==='packs'?<>
        <button type="button" className="secondary pack-entry-back" onClick={()=>setSection('learn')}><ArrowLeft size={16} aria-hidden="true"/> 과정 선택</button>
+       {!person&&sync.mode==='connected'?<div className="panel known-people" role="alert"><span>학생을 골라야 보호자에게 기록이 보여요.</span>{store.people.length?store.people.map(name=><button key={name} type="button" className="secondary" onClick={()=>{choosePerson(name);void updateStore(previous=>({...previous,activeCourse:{...previous.activeCourse,[`profile:${name}`]:selectedPack}}))}}>{name}</button>):<button type="button" className="secondary" onClick={()=>setSection('learn')}>학생 이름 만들기</button>}</div>:null}
        <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} onComplete={checkCourseCompletion} earnsRewards={Boolean(person)&&!selfStudy} writingAward={Boolean(record.writingAward)}/>
-      </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>{setPerson(p);setSection('learn')}}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> {sync.mode==='connected'?'학습 내역은 연결된 보호자 기기에 동기화됩니다.':'체험판 학습 내역은 이 브라우저에만 저장됩니다.'}</p></div></>:
+      </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>오늘은 누가 공부하나요?</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>이전에 학습한 학생</span>{store.people.map(p=><button key={p} onClick={()=>choosePerson(p)}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> {sync.mode==='connected'?'학습 내역은 연결된 보호자 기기에 동기화됩니다.':'체험판 학습 내역은 이 브라우저에만 저장됩니다.'}</p></div></>:
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
       {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<WordCard word={lesson.word} meaning={lesson.meaning} tag={`수능 어휘 샘플 · ${lesson.rank}위`} pronunciation={lesson.pronunciation} related={lesson.derivations} onPlay={()=>playPronunciation('word')}/>
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>오늘의 단어를 포함해 영어 5단어 이상 쓰고 교정을 받으면 하루 한 번 500원이 적립돼요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" aria-label="오늘의 영작" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>영어 {englishWords(writing).length}단어 · 적립 기준 5단어</span><button className="primary" disabled={!canRequestCorrection(writing)||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
