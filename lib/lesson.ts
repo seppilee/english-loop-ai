@@ -23,7 +23,7 @@ export const lessons:Lesson[] = [
 {english:'Trust can be established through honest communication.',memoryHints:["through honest communication", "trust", "can be established"],korean:'신뢰는 정직한 소통을 통해 쌓일 수 있다.'}]}
 ];
 export function todayKst(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-export function lessonFor(date:string){const baseline=new Date('2026-12-02T00:00:00Z').getTime();const current=new Date(date+'T00:00:00Z').getTime();const day=Math.floor((current-baseline)/86400000);return lessons[Math.max(0,Math.min(lessons.length-1,day))]}
+export function lessonFor(date:string){const baseline=new Date('2026-12-02T00:00:00Z').getTime();const current=new Date(date+'T00:00:00Z').getTime();const day=Math.floor((current-baseline)/86400000);return lessons[((day%lessons.length)+lessons.length)%lessons.length]}
 
 export function normalizeSentence(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
