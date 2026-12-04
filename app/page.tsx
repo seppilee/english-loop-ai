@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
+import {clipUrl,preloadClip} from '@/lib/audio-clips';
 import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
 import {lessonFor,todayKst,normalizeSentence} from '@/lib/lesson';
 import dynamic from 'next/dynamic';
@@ -128,10 +129,14 @@ export default function Home(){
   };
  },[person,date,section]);
 
+ useEffect(()=>{
+  ['word','1','2','3'].forEach(clip=>preloadClip(`/audio/en-us/v1/${lesson.word}/${clip}.mp3`));
+ },[lesson.word]);
+
  function playPronunciation(clip:string){
   activeAudio.current?.pause();
   setAudioError('');
-  const audio=new Audio(`/audio/en-us/v1/${lesson.word}/${clip}.mp3`);
+  const audio=new Audio(clipUrl(`/audio/en-us/v1/${lesson.word}/${clip}.mp3`));
   activeAudio.current=audio;
   const showAudioError=()=>{
    if(activeAudio.current===audio){

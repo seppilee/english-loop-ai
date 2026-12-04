@@ -2,6 +2,7 @@
 
 import { PenLine } from 'lucide-react';
 import { WordCard } from './word-card';
+import { clipUrl, preloadClip } from '@/lib/audio-clips';
 import { lessons, normalizeSentence } from '@/lib/lesson';
 import { courseCatalog, COURSE_LENGTH, COURSE_SENTENCES, isBusinessCourse } from '@/lib/course-catalog';
 import { businessProgress, businessWordDetails } from '@/lib/business-study';
@@ -173,12 +174,17 @@ function CourseWord({ course, lesson }: {
   const sample = lessons.find(entry => entry.word === lesson.word);
   const businessDetails = isBusinessCourse(course) ? businessWordDetails[lesson.word] : undefined;
 
+  const query = new URLSearchParams({ course, day: String(lesson.day), word: lesson.word });
+  const source = sample ? `/audio/en-us/v1/${lesson.word}/word.mp3` : `/api/pronunciation?${query}`;
+  useEffect(() => {
+    preloadClip(source);
+  }, [source]);
+
   function playWord() {
     audio.current?.pause();
     setLoading(true);
     setError('');
-    const query = new URLSearchParams({ course, day: String(lesson.day), word: lesson.word });
-    const player = new Audio(sample ? `/audio/en-us/v1/${lesson.word}/word.mp3` : `/api/pronunciation?${query}`);
+    const player = new Audio(clipUrl(source));
     audio.current = player;
     const fail = () => {
       if (audio.current !== player) return;
