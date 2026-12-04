@@ -7,7 +7,7 @@ export const siteInfo = {
   representative: '',   // 대표자 성명
   address: '',          // 영업소 주소
   phone: '',            // 전화번호
-  email: '',            // 문의 이메일
+  email: 'hello@englishloop.kr',            // 문의 이메일
   businessNumber: '',   // 사업자등록번호
   mailOrderNumber: '',  // 통신판매업 신고번호와 신고기관
   hosting: 'Vercel Inc.',
