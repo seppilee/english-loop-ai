@@ -23,6 +23,16 @@ function settings() {
   return url && code && /^[A-Z0-9]{12,64}$/.test(plain) && new Set(plain).size >= 6 && subject ? { url, code, subject } : null;
 }
 
+// 어떤 설정이 잘못됐는지만 알려 준다. 값은 내보내지 않는다.
+function problems() {
+  const found = ['DATABASE_URL', 'GUARDIAN_SYNC_SUBJECT', 'GUARDIAN_SYNC_CODE']
+    .filter(name => !process.env[name]).map(name => `${name} 없음`);
+  const plain = normalize(process.env.GUARDIAN_SYNC_CODE ?? '');
+  if (plain && !/^[A-Z0-9]{12,64}$/.test(plain)) found.push('GUARDIAN_SYNC_CODE 형식 오류: 영문·숫자 12~64자');
+  else if (plain && new Set(plain).size < 6) found.push('GUARDIAN_SYNC_CODE 형식 오류: 서로 다른 문자 6가지 이상');
+  return found;
+}
+
 function digest(value: string) {
   return createHash('sha256').update(value).digest();
 }
@@ -73,7 +83,7 @@ function remember(response: NextResponse, config: NonNullable<ReturnType<typeof 
 
 export async function GET(request: NextRequest) {
   const config = settings();
-  if (!config) return reply({ available: false });
+  if (!config) return reply({ available: false, problems: problems() });
   if (!authorized(request, config)) return reply({ available: true, connected: false });
   try {
     const sql = getDatabase(config.url);

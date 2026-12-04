@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { CheckCircle2, GraduationCap, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { DeviceInvite } from './device-invite';
 import type { StudySentence } from '@/lib/course-learning';
@@ -19,6 +19,7 @@ export type ParentStudent = {
 };
 
 type Props = {
+  syncPanel: ReactNode;
   pin?: ParentPin;
   isSynced?: boolean;
   syncedAt?: string;
@@ -43,7 +44,7 @@ function won(amount: number) {
   return amount.toLocaleString('ko-KR') + '원';
 }
 
-export function ParentDashboard({ pin, isSynced, syncedAt, syncError, onRefresh, saveError, students, onPin, onChangePin, onApprove, onPayout, onExit }: Props) {
+export function ParentDashboard({ syncPanel, pin, isSynced, syncedAt, syncError, onRefresh, saveError, students, onPin, onChangePin, onApprove, onPayout, onExit }: Props) {
   const [unlocked, setUnlocked] = useState(false);
   const [code, setCode] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
@@ -98,8 +99,7 @@ export function ParentDashboard({ pin, isSynced, syncedAt, syncError, onRefresh,
       <div className="guardian-content">
         <h1>학부모 관리자</h1>
         <p>{isSynced?'연결된 보호자 기기에서 같은 학습 기록을 확인할 수 있어요.':'같은 브라우저에 저장된 체험 기록을 확인할 수 있어요.'} 실제 학생 개인정보는 입력하지 마세요.</p>
-        {isSynced ? <p role="status">마지막 확인 {syncedAt || '-'} <button type="button" className="secondary" onClick={() => void onRefresh()}>지금 동기화</button></p>
-          : <p className="message">이 기기는 아직 연결되지 않았어요. 학생 화면의 ‘보호자 기기 동기화’에서 연결 코드를 입력해 주세요.</p>}
+        {syncPanel}
         {syncError ? <p role="alert">{syncError}</p> : null}
         {saveError ? <p role="alert">{saveError}</p> : null}
         {unlocked ? <>
@@ -107,10 +107,10 @@ export function ParentDashboard({ pin, isSynced, syncedAt, syncError, onRefresh,
             <h2>학생별 학습과 적립금</h2>
             <button className="secondary" onClick={() => setUnlocked(false)}><LockKeyhole size={16} aria-hidden="true" /> 잠그기</button>
           </div>
+          {isSynced ? <DeviceInvite /> : <p className="panel">위의 ‘보호자 기기 동기화’에서 연결하면 QR 만들기가 여기에 나와요.</p>}
           {students.length ? students.map(student => (
             <StudentApproval key={student.name} student={student} onApprove={onApprove} onPayout={onPayout} />
           )) : <p className="panel">학생 화면에서 체험용 별명으로 시작하면 여기에 표시돼요.</p>}
-          {isSynced ? <DeviceInvite /> : null}
           <details className="panel">
             <summary>PIN 변경</summary>
             <form className="guardian-pin" onSubmit={changePin}>

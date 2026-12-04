@@ -350,7 +350,30 @@ export default function Home(){
  }
  const nav=([{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'},{key:'wallet',icon:Wallet,label:'적립금'}] as const).filter(item=>!selfStudy||item.key==='packs');
 
+ function syncPanel(expand:boolean){
+  return <details className="panel device-sync" open={expand||sync.mode==='empty'||undefined}>
+       <summary>{sync.mode==='connected'?'보호자 기기 동기화 중':sync.mode==='loading'?'보호자 기기 동기화 · 상태 확인 중':sync.mode==='offline'?'보호자 기기 동기화 · 사용할 수 없음':'보호자 기기 동기화'}</summary>
+       <ol className="sync-help">
+        <li>보호자 기기와 학생 기기에서 각각 같은 연결 코드를 입력해요.</li>
+        <li>처음 한 번만, 기록이 있는 기기에서 ‘이 브라우저 기록으로 시작’을 눌러요.</li>
+        <li>학생 기기에서는 학생 이름을 골라야 보호자에게 기록이 보여요.</li>
+       </ol>
+       {sync.mode==='connected'?<p role="status">마지막 확인 {sync.syncedAt||'-'} <button className="secondary" type="button" onClick={()=>void sync.refresh()}>지금 동기화</button></p>:null}
+       {sync.mode==='loading'||sync.mode==='offline'?<p role="status">{sync.mode==='loading'?'서버 상태를 확인하고 있어요.':'서버의 동기화 설정을 확인해 주세요.'} <button className="secondary" type="button" onClick={()=>void sync.refresh()}>다시 시도</button></p>:null}
+       {sync.mode==='available'?<form onSubmit={event=>{event.preventDefault();setPerson('');void sync.connect(syncCode.trim());setSyncCode('')}}>
+        <label>보호자 연결 코드 <input type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" value={syncCode} onChange={event=>setSyncCode(event.target.value)} required/></label>
+        <button className="secondary" disabled={sync.busy}>이 기기 연결</button>
+       </form>:null}
+       {sync.mode==='empty'?<>
+        <p>기존 기록을 옮기려면 해당 기록이 있는 기기에서 시작해 주세요. 다른 기기에서는 연결만 해 두면 됩니다.</p>
+        <button className="secondary" type="button" disabled={sync.busy} onClick={()=>void sync.start(store)}>이 브라우저 기록으로 시작</button>
+        <button className="secondary" type="button" disabled={sync.busy} onClick={()=>void sync.start(initialStore)}>빈 기록으로 시작</button>
+       </>:null}
+       {sync.mode==='connected'||sync.mode==='empty'?<button className="secondary" type="button" disabled={sync.busy} onClick={()=>{setPerson('');void sync.disconnect(safeRead())}}>이 기기 연결 해제</button>:null}
+      </details>;
+ }
  if(section==='parent')return <ParentDashboard
+  syncPanel={<>{syncPanel(sync.mode!=='connected')}</>}
   pin={store.parentPin}
   students={store.people.map(name=>({
    name,balance:balanceFor(store,name),today:store.records[name]?.[date],
@@ -380,25 +403,7 @@ export default function Home(){
        <button type="button" className="primary" disabled={sync.busy} onClick={()=>{setPerson('');void sync.connect({pair:pairToken});setPairToken('')}}>연결하기</button>
        <button type="button" className="secondary" onClick={()=>setPairToken('')}>취소</button>
       </section>:null}
-      {!selfStudy&&(sync.mode==='available'||sync.mode==='empty'||sync.mode==='connected')?<details className="panel device-sync" open={sync.mode==='empty'||undefined}>
-       <summary>{sync.mode==='connected'?'보호자 기기 동기화 중':'보호자 기기 동기화'}</summary>
-       <ol className="sync-help">
-        <li>보호자 기기와 학생 기기에서 각각 같은 연결 코드를 입력해요.</li>
-        <li>처음 한 번만, 기록이 있는 기기에서 ‘이 브라우저 기록으로 시작’을 눌러요.</li>
-        <li>학생 기기에서는 학생 이름을 골라야 보호자에게 기록이 보여요.</li>
-       </ol>
-       {sync.mode==='connected'?<p role="status">마지막 확인 {sync.syncedAt||'-'} <button className="secondary" type="button" onClick={()=>void sync.refresh()}>지금 동기화</button></p>:null}
-       {sync.mode==='available'?<form onSubmit={event=>{event.preventDefault();setPerson('');void sync.connect(syncCode.trim());setSyncCode('')}}>
-        <label>보호자 연결 코드 <input type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXX-XXXX-XXXX" value={syncCode} onChange={event=>setSyncCode(event.target.value)} required/></label>
-        <button className="secondary" disabled={sync.busy}>이 기기 연결</button>
-       </form>:null}
-       {sync.mode==='empty'?<>
-        <p>기존 기록을 옮기려면 해당 기록이 있는 기기에서 시작해 주세요. 다른 기기에서는 연결만 해 두면 됩니다.</p>
-        <button className="secondary" type="button" disabled={sync.busy} onClick={()=>void sync.start(store)}>이 브라우저 기록으로 시작</button>
-        <button className="secondary" type="button" disabled={sync.busy} onClick={()=>void sync.start(initialStore)}>빈 기록으로 시작</button>
-       </>:null}
-       {sync.mode!=='available'?<button className="secondary" type="button" disabled={sync.busy} onClick={()=>{setPerson('');void sync.disconnect(safeRead())}}>이 기기 연결 해제</button>:null}
-      </details>:null}
+      {syncPanel(false)}
       {person&&!selfStudy?<section className="student-balance" aria-label="학생 적립금">
        <div className="student-balance-amount">
         <span><Wallet size={18} aria-hidden="true"/> 미지급 잔액</span>
