@@ -18,6 +18,8 @@ export type ParentStudent = {
 
 type Props = {
   pin?: ParentPin;
+  isSynced?: boolean;
+  saveError?: string;
   students: ParentStudent[];
   onPin: (pin: ParentPin) => Promise<boolean>;
   onApprove: (name: string, award: MissionAward) => Promise<boolean>;
@@ -35,7 +37,7 @@ function won(amount: number) {
   return amount.toLocaleString('ko-KR') + '원';
 }
 
-export function ParentDashboard({ pin, students, onPin, onApprove, onPayout, onExit }: Props) {
+export function ParentDashboard({ pin, isSynced, saveError, students, onPin, onApprove, onPayout, onExit }: Props) {
   const [unlocked, setUnlocked] = useState(false);
   const [code, setCode] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
@@ -76,7 +78,8 @@ export function ParentDashboard({ pin, students, onPin, onApprove, onPayout, onE
       </header>
       <div className="guardian-content">
         <h1>학부모 관리자</h1>
-        <p>같은 브라우저에 저장된 체험 기록을 확인할 수 있어요. 실제 학생 개인정보는 입력하지 마세요.</p>
+        <p>{isSynced?'연결된 보호자 기기에서 같은 학습 기록을 확인할 수 있어요.':'같은 브라우저에 저장된 체험 기록을 확인할 수 있어요.'} 실제 학생 개인정보는 입력하지 마세요.</p>
+        {saveError ? <p role="alert">{saveError}</p> : null}
         {unlocked ? <>
           <div className="guardian-actions">
             <h2>학생별 학습과 적립금</h2>
