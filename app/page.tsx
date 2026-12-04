@@ -1,4 +1,5 @@
 'use client';
+import { SiteFooter } from './site-footer';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {clipUrl,preloadClip} from '@/lib/audio-clips';
 import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
@@ -499,7 +500,7 @@ export default function Home(){
        <div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div>
       </>}
       </>}
-      <footer className="footer">© 2026 English Loop AI v2 <span>작은 습관이 큰 성장을 만들어요.</span></footer>
+      <SiteFooter/>
     </div>
     {person?<div className="mobile-nav">{nav.map(item=><button key={item.key} className={section===item.key?'selected':''} onClick={()=>setSection(item.key)}><item.icon size={20}/><small>{item.label}</small></button>)}</div>:null}
    </div>
