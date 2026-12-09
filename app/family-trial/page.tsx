@@ -1,13 +1,44 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { WordCard } from '../word-card';
 import { monthWords } from '@/lib/month-words';
+import { clipUrl } from '@/lib/audio-clips';
 
 const course = monthWords.middle2.trim().split(/\n+/).map((line, i) => {
   const [word, meaning] = line.split('|');
   return { word, meaning, courseDay: i + 1 };
 });
+// Fixed examples for the family trial. The two improve examples come from the original trial.
+const sentenceRows = `
+experience|I had a great experience at camp.|캠프에서 좋은 경험을 했어요.|She has experience with younger children.|그녀는 어린아이들을 돌본 경험이 있어요.
+promise|I promise to call you tonight.|오늘 밤에 전화하겠다고 약속해요.|Please keep your promise.|약속을 지켜 주세요.
+invite|I want to invite my friend to dinner.|친구를 저녁 식사에 초대하고 싶어요.|Did you invite Mina to the party?|미나를 파티에 초대했나요?
+journey|Our journey took three hours.|우리의 여행은 세 시간이 걸렸어요.|I wrote about the journey in my diary.|일기에 그 여행 이야기를 썼어요.
+decide|We need to decide where to eat.|우리는 어디서 먹을지 정해야 해요.|I decided to walk home.|집까지 걸어가기로 했어요.
+prepare|I prepare my bag before bed.|자기 전에 가방을 챙겨요.|We prepared a snack for the trip.|여행에 가져갈 간식을 준비했어요.
+improve|I want to improve my English.|영어 실력을 높이고 싶어요.|Reading helps me improve my vocabulary.|읽기를 하면 어휘력이 늘어요.
+health|Sleep is good for your health.|잠은 건강에 좋아요.|I walk every day for my health.|건강을 위해 매일 걸어요.
+exercise|I exercise after school.|방과 후에 운동해요.|Swimming is good exercise.|수영은 좋은 운동이에요.
+feel|I feel better after a short walk.|잠깐 걸으면 기분이 나아져요.|I felt nervous before the game.|경기 전에 긴장했어요.
+explain|Can you explain the rules to me?|규칙을 설명해 줄 수 있나요?|She explained why she was late.|그녀는 왜 늦었는지 설명했어요.
+plan|We plan to visit the library.|도서관에 갈 계획이에요.|That sounds like a good plan.|좋은 계획 같아요.
+learn|I want to learn a new song.|새 노래를 배우고 싶어요.|We learned how to make bread.|우리는 빵 만드는 법을 배웠어요.
+volunteer|I volunteer at the library on Saturdays.|토요일마다 도서관에서 봉사해요.|A volunteer helped us find our seats.|자원봉사자가 우리가 자리를 찾도록 도와줬어요.
+protect|A helmet can protect your head.|헬멧은 머리를 보호할 수 있어요.|We can protect birds by keeping the park clean.|공원을 깨끗하게 해서 새를 보호할 수 있어요.
+reuse|I reuse this bottle every day.|이 병을 매일 다시 써요.|We can reuse the old boxes.|오래된 상자를 다시 쓸 수 있어요.
+collect|I collect postcards from different cities.|여러 도시의 엽서를 모아요.|We collected leaves for our science class.|과학 수업에 쓸 나뭇잎을 모았어요.
+share|Can we share this umbrella?|이 우산을 같이 써도 될까요?|I shared my lunch with a friend.|친구와 점심을 나눠 먹었어요.
+different|We have different ideas about the game.|그 게임에 대해 우리는 생각이 달라요.|This soup tastes different today.|오늘은 이 국의 맛이 달라요.
+similar|These two bags look similar.|이 가방 두 개는 비슷해 보여요.|My idea is similar to yours.|내 생각은 네 생각과 비슷해요.
+careful|Be careful on the wet floor.|젖은 바닥에서 조심하세요.|He was careful not to wake the baby.|그는 아기가 깨지 않도록 조심했어요.
+surprise|We planned a surprise for our teacher.|선생님을 위한 깜짝 선물을 준비했어요.|The good news surprised me.|좋은 소식에 깜짝 놀랐어요.
+challenge|Finishing this puzzle was a challenge.|이 퍼즐을 완성하는 건 쉽지 않았어요.|I like a challenge that makes me think.|생각하게 만드는 도전을 좋아해요.
+remember|Remember to bring your notebook.|공책 가져오는 걸 잊지 마세요.|I remember my first day at school.|학교에 처음 간 날이 기억나요.`.trim().split(/\n+/);
+const examplePairs: Record<string, readonly { english: string; korean: string }[]> = Object.fromEntries(sentenceRows.map(line => {
+  const [word, first, firstKo, second, secondKo] = line.split('|');
+  return [word, [{ english: first, korean: firstKo }, { english: second, korean: secondKo }] as const] as const;
+}));
 const firstIndex = course.findIndex(item => item.word === 'improve');
 const lessons = [...course.slice(firstIndex), ...course.slice(0, firstIndex)];
 const reviewKey = 'english-loop:family-trial:next-review:v1';
@@ -93,6 +124,9 @@ export default function FamilyTrialPage() {
   const [reviewDone, setReviewDone] = useState(false);
   const [reviewHidden, setReviewHidden] = useState(false);
   const [reviewNote, setReviewNote] = useState('');
+  const [audioError, setAudioError] = useState('');
+  const activeAudio = useRef<HTMLAudioElement | null>(null);
+  const examples = examplePairs[lesson.word] ?? [];
   const due = step === 0 && review && !reviewHidden && Boolean(today) && review.due <= today;
 
   useEffect(() => {
@@ -133,12 +167,39 @@ export default function FamilyTrialPage() {
       setReviewNote('복습 문장을 지웠어요.');
     } catch { setReviewNote('저장한 문장을 지우지 못했어요. 브라우저의 사이트 데이터 설정에서 지울 수 있어요.'); }
   }
-  function speakWord() {
-    if (!window.speechSynthesis) return;
-    const utterance = new SpeechSynthesisUtterance(lesson.word);
+  useEffect(() => () => {
+    activeAudio.current?.pause();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }, []);
+  function playExample(english: string) {
+    activeAudio.current?.pause();
+    if (!window.speechSynthesis) {
+      setAudioError('이 브라우저에서는 예문 듣기를 쓸 수 없어요.');
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(english);
     utterance.lang = 'en-US';
+    utterance.rate = 0.85;
     window.speechSynthesis.cancel();
+    setAudioError('');
+    utterance.onerror = event => {
+      if (event.error !== 'interrupted' && event.error !== 'canceled') {
+        setAudioError('예문을 재생하지 못했어요. 잠시 후 다시 눌러 주세요.');
+      }
+    };
     window.speechSynthesis.speak(utterance);
+  }
+  function speakWord() {
+    activeAudio.current?.pause();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    setAudioError('');
+    const query = new URLSearchParams({ course: 'middle2', day: String(lesson.courseDay), word: lesson.word });
+    const player = new Audio(clipUrl(`/api/pronunciation?${query}`));
+    activeAudio.current = player;
+    // Reuse the same recorded word audio as the course screen.
+    const fail = () => { if (activeAudio.current === player) setAudioError('단어 음원을 재생하지 못했어요. 다시 눌러 주세요.'); };
+    player.addEventListener('error', fail, { once: true });
+    void player.play().catch(fail);
   }
   async function correct() {
     if (!adult || waiting) return;
@@ -222,7 +283,7 @@ export default function FamilyTrialPage() {
           <div className="mb-5 flex gap-2" aria-label={`${step + 1}단계, 전체 4단계`}>
             {[0,1,2,3].map(n => <div key={n} className={`h-2 flex-1 rounded-full ${n <= step ? 'bg-[#206548]' : 'bg-[#e6eee3]'}`} />)}
           </div>
-          <p className="mb-2 text-sm font-semibold text-[#205e45]">{['1 / 4 · 오늘의 단어','2 / 4 · 나의 영작','3 / 4 · 교정 보기','4 / 4 · 안 보고 기억하기'][step]}</p>
+          <p className="mb-2 text-sm font-semibold text-[#205e45]">{['1 / 4 · 오늘의 단어','2 / 4 · 나의 영작','3 / 4 · 오늘의 세 문장','4 / 4 · 안 보고 기억하기'][step]}</p>
           {step === 0 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">{lessonDone ? (todayIndex === lessons.length - 1 ? '24개 단어를 다 마쳤어요!' : '오늘 단어는 끝!') : '오늘 단어 하나'}</h1>
             <div className="mt-4"><WordCard word={lesson.word} meaning={lesson.meaning} tag={`${todayIndex + 1}번째 단어 / ${lessons.length}`} onPlay={speakWord} /></div>
@@ -238,8 +299,22 @@ export default function FamilyTrialPage() {
             <p className="mt-2 text-sm text-[#43564a]">먼저 단어를 썼는지 확인하고, 다음 화면에서 교정을 볼 수 있어요.</p>
           </>}
           {step === 2 && <>
-            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장 교정 보기</h1>
-            <p className="mt-4 break-words rounded-xl bg-[#eef4eb] p-3 text-lg font-semibold" lang="en">{sentence}</p>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">오늘의 세 문장</h1>
+            <p className="mt-2 text-sm">네가 쓰는 건 한 문장이면 충분해요. 나머지 두 문장은 듣고 따라 읽어 봐요.</p>
+            <ol className="mt-4 grid gap-3">
+              <li className="rounded-xl bg-[#eef4eb] p-3">
+                <p className="text-sm font-semibold">1. 내가 쓴 문장</p>
+                <p className="mt-1 break-words text-lg font-semibold" lang="en">{sentence}</p>
+              </li>
+              {examples.map((example, i) => <li key={example.english} className="rounded-xl border border-[#d9e4d6] p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold">{i + 2}. 추천 예문</p>
+                  <button type="button" aria-label={`${i + 2}번 예문 듣기`} onClick={() => playExample(example.english)} className="min-h-11 rounded-xl border border-[#bdcfbe] px-3 text-sm font-semibold">듣기</button>
+                </div>
+                <p className="mt-1 break-words text-lg font-semibold" lang="en">{example.english}</p>
+                <p className="mt-1 text-sm">{example.korean}</p>
+              </li>)}
+            </ol>
             <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
               <p className="text-sm">내일도 이 문장으로 복습할래요? 저장은 이 브라우저에서만 돼요. 이름이나 학교는 쓰지 마세요.</p>
               <button type="button" onClick={saveReview} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">내일 복습에 저장</button>
@@ -273,13 +348,14 @@ export default function FamilyTrialPage() {
             {!done && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 1 && !sentence.trim()) || (step === 3 && !recall.trim())}
               onClick={step === 1 ? checkWriting : step === 3 ? checkRecall : advance}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
-              {['단어로 영작하기','내 문장 교정 보기','한 번 더 기억하기','정답 확인'][step]}
+              {['단어로 영작하기','오늘의 세 문장 보기','내 문장으로 외우기','정답 확인'][step]}
             </button>}
             {done && <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
             {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); setAdult(false); setFeedback(null); setAiError(''); setShowTips(false); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
               className="min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{done ? '처음부터' : '뒤로'}</button>}
           </div>
           </>}
+          {audioError && <p className="mt-3 text-sm" role="status">{audioError}</p>}
           {reviewNote && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{reviewNote}</p>}
           {review && <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
             {!due && <span>{review.due}부터 이 브라우저에서 복습할 수 있어요.</span>}
