@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { WordCard } from '../word-card';
 import { monthWords } from '@/lib/month-words';
 import { clipUrl } from '@/lib/audio-clips';
+import { compareSentences, type SentencePart } from '@/lib/sentence-diff';
 
 const course = monthWords.middle2.trim().split(/\n+/).map((line, i) => {
   const [word, meaning] = line.split('|');
@@ -96,6 +97,14 @@ function readReview(): Review | null {
 }
 
 type Feedback = { corrected: { english: string; korean: string }; explanation: string };
+function CorrectionWords({ parts, original }: { parts: SentencePart[]; original: boolean }) {
+  return <span lang="en">{parts.map((part, i) => part.changed
+    ? <mark key={i} className={original
+      ? 'rounded bg-[#fee2e2] px-0.5 text-[#991b1b] underline decoration-2 underline-offset-2'
+      : 'rounded bg-[#dcfce7] px-0.5 text-[#14532d] underline decoration-2 underline-offset-2'}>{part.text}</mark>
+    : <span key={i}>{part.text}</span>)}</span>;
+}
+
 function localTips(sentence: string) {
   const tips: string[] = [];
   if (/^\s*[a-z]/.test(sentence)) tips.push('문장 첫 글자를 대문자로 써 봐요.');
@@ -132,6 +141,9 @@ export default function FamilyTrialPage() {
   const activeAudio = useRef<HTMLAudioElement | null>(null);
   const examples = examplePairs[lesson.word] ?? [];
   const corrected = feedback?.corrected.english.trim() ?? '';
+  const comparison = corrected ? compareSentences(sentence.trim(), corrected) : null;
+  const changedBefore = Boolean(comparison?.before.some(part => part.changed));
+  const changedAfter = comparison?.after.filter(part => part.changed).map(part => part.text) ?? [];
   const canPracticeCorrection = corrected.length > 0 && corrected.length <= 240 &&
     usesWord(corrected, lesson.word) && safeExample(corrected);
   const practice = canPracticeCorrection ? corrected : examples[0]?.english ?? '';
@@ -317,7 +329,16 @@ export default function FamilyTrialPage() {
             <ol className="mt-4 grid gap-3">
               <li className="rounded-xl bg-[#eef4eb] p-3">
                 <p className="text-sm font-semibold">1. 내가 쓴 문장</p>
-                <p className="mt-1 break-words text-lg font-semibold" lang="en">{sentence}</p>
+                <p className="mt-1 break-words text-lg font-semibold" lang="en">{comparison ? <CorrectionWords parts={comparison.before} original /> : sentence}</p>
+                {feedback && comparison && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3">
+                  {changedBefore && <p className="text-sm font-semibold text-[#991b1b]">△ 빨간색: 고칠 부분</p>}
+                  {!changedBefore && changedAfter.length > 0 && <p className="text-sm font-semibold text-[#991b1b]">△ 빠진 부분: <span lang="en">{changedAfter.join(' · ')}</span></p>}
+                  {!changedBefore && changedAfter.length === 0 && <p className="text-sm text-[#205e45]">○ 이번 교정에서 바뀐 부분이 없어요.</p>}
+                  <p className="mt-2 text-sm font-semibold text-[#205e45]">✓ 올바른 문장</p>
+                  <p className="mt-1 break-words text-lg"><CorrectionWords parts={comparison.after} original={false} /></p>
+                  <p className="mt-1 text-sm">{feedback.corrected.korean}</p>
+                  {feedback.explanation && <p className="mt-2 break-words text-sm"><strong>고친 이유:</strong> {feedback.explanation}</p>}
+                </div>}
               </li>
               {examples.map((example, i) => <li key={example.english} className="rounded-xl border border-[#d9e4d6] p-3">
                 <div className="flex items-center justify-between gap-3">
@@ -337,7 +358,6 @@ export default function FamilyTrialPage() {
               <button type="button" disabled={!adult || waiting} aria-busy={waiting} onClick={correct} className="mt-3 min-h-12 rounded-xl bg-[#206548] px-4 py-2 font-semibold text-white disabled:bg-[#e3eae1] disabled:text-[#425247]">{waiting ? '교정 중…' : 'AI로 교정받기'}</button>
               {aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
             </details>
-            {feedback && <div role="status" className="mt-4 break-words rounded-xl bg-[#eef4eb] p-3"><p className="font-semibold">내 문장 교정 결과</p><p className="mt-1 text-lg" lang="en">{feedback.corrected.english}</p><p className="mt-1">{feedback.corrected.korean}</p><p className="mt-2 text-sm">{feedback.explanation}</p></div>}
             <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
               <p className="text-sm">{canPracticeCorrection ? '교정된 내 문장으로 복습해요.' : '교정 결과가 없으면, 원문 대신 추천 예문으로 복습해요.'}</p>
               <button type="button" onClick={saveReview} disabled={!practice || waiting} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold disabled:opacity-50">내일 복습에 저장</button>
