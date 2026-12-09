@@ -75,6 +75,11 @@ function indexFor(progress: Progress | null, today: string) {
   return Math.min(progress.index + Number(progress.completedOn < today), lessons.length - 1);
 }
 
+function writingHints(text: string, word: string) {
+  const count = (text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? []).length;
+  return { count, short: count > 0 && count < 3, missing: text.trim().length > 0 && !usesWord(text, word) };
+}
+
 function hasSentenceContext(text: string, word: string) {
   return /[A-Za-z]/.test(maskedSentence(text, word));
 }
@@ -144,6 +149,7 @@ export default function FamilyTrialPage() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const todayIndex = adultMode ? 0 : indexFor(progress, today);
   const lesson = lessons[todayIndex];
+  const writing = writingHints(sentence, lesson.word);
   const lessonDone = !adultMode && Boolean(progress && (progress.completedOn === today || progress.index === lessons.length - 1));
   const reviewLesson = (word: string) => lessons.find(item => item.word === word) ?? lessons[0];
   const [review, setReview] = useState<Review | null>(null);
@@ -272,7 +278,8 @@ export default function FamilyTrialPage() {
   }
   function checkWriting() {
     if (!usesWord(sentence, lesson.word)) {
-      setNote(`오늘 단어 ${lesson.word}를 넣어 한 문장을 써 보세요.`);
+      setNote('오늘 단어가 들어가야 검수할 수 있어요.');
+      document.getElementById('family-sentence')?.focus();
       return;
     }
     if (!hasSentenceContext(sentence, lesson.word)) {
@@ -343,9 +350,14 @@ export default function FamilyTrialPage() {
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장을 한 줄 써요</h1>
             <p className="mt-3"><strong lang="en">{lesson.word}</strong>를 넣어 네 이야기 한 줄을 영어로 써 보세요.</p>
             <label htmlFor="family-sentence" className="mt-5 block font-semibold">내 영어 문장</label>
-            <textarea id="family-sentence" value={sentence} onChange={e => {setSentence(e.target.value); setNote('');}} maxLength={240} lang="en" rows={4} inputMode="text" autoComplete="off" autoCapitalize="sentences" placeholder={`오늘 단어: ${lesson.word}`}
+            <textarea id="family-sentence" aria-describedby="family-writing-guide" aria-invalid={writing.missing && Boolean(note)} value={sentence} onChange={e => {setSentence(e.target.value); setNote('');}} maxLength={240} lang="en" rows={4} inputMode="text" autoComplete="off" autoCapitalize="sentences" placeholder={`오늘 단어: ${lesson.word}`}
               className="mt-2 min-h-32 w-full resize-y rounded-xl border border-[#bdcfbe] p-3 text-lg leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
-            <p className="mt-2 text-sm text-[#43564a]">짧아도 괜찮아요. 맞는 문장도, 틀린 문장도 쓸 수 있어요.</p>
+            <div id="family-writing-guide" className="mt-2 space-y-1 text-sm leading-relaxed" aria-live="polite">
+              <p className="text-[#43564a]">영어 {writing.count}단어 · 3단어 이상을 추천해요.</p>
+              {writing.short && <p className="text-[#854d0e]">무엇을, 언제 했는지 한 단어 더 붙여볼까요? 이미 완성한 짧은 문장이면 그대로 검수해도 돼요.</p>}
+              {writing.missing && <p className="font-medium text-[#991b1b]">오늘 단어 <strong lang="en">{lesson.word}</strong>{lesson.word === 'improve' ? ' 또는 improves, improved, improving' : ' 또는 그 변형'}를 넣어 보세요.</p>}
+              {note && !(writing.missing && note === '오늘 단어가 들어가야 검수할 수 있어요.') && <p className="font-semibold text-[#991b1b]">{note}</p>}
+            </div>
             <button type="button" disabled={!sentence.trim() || (adultMode && !adult)} onClick={checkWriting}
               className="mt-4 min-h-12 w-full rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
               {adultMode ? 'AI로 문장 검수하기' : '문장 검수하기'}
@@ -405,7 +417,7 @@ export default function FamilyTrialPage() {
               {hint && <p className="mt-2">뜻: {lesson.meaning} · 첫 글자: <strong lang="en">{lesson.word[0]}</strong></p>}
               <details className="mt-5 rounded-xl border border-[#d9e4d6] p-3"><summary className="cursor-pointer font-semibold">복습 문장 보기</summary><p className="mt-2 break-words" lang="en">{practice}</p></details></>}
           </>}
-          {note && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
+          {note && step !== 1 && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
             {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 0 && adultMode && !adult) || (step === 3 && !recall.trim())}
               onClick={step === 3 ? checkRecall : advance}
