@@ -121,16 +121,16 @@ export default function FamilyTrialPage() {
   const [hint, setHint] = useState(false);
   const [note, setNote] = useState('');
   const [done, setDone] = useState(false);
-  const [showTips, setShowTips] = useState(false);
+  const [adultMode, setAdultMode] = useState(false);
   const [adult, setAdult] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [aiError, setAiError] = useState('');
   const [today, setToday] = useState('');
   const [progress, setProgress] = useState<Progress | null>(null);
-  const todayIndex = indexFor(progress, today);
+  const todayIndex = adultMode ? 0 : indexFor(progress, today);
   const lesson = lessons[todayIndex];
-  const lessonDone = Boolean(progress && (progress.completedOn === today || progress.index === lessons.length - 1));
+  const lessonDone = !adultMode && Boolean(progress && (progress.completedOn === today || progress.index === lessons.length - 1));
   const reviewLesson = (word: string) => lessons.find(item => item.word === word) ?? lessons[0];
   const [review, setReview] = useState<Review | null>(null);
   const [reviewAnswer, setReviewAnswer] = useState('');
@@ -148,9 +148,10 @@ export default function FamilyTrialPage() {
     usesWord(corrected, lesson.word) && safeExample(corrected);
   const practice = canPracticeCorrection ? corrected : examples[0]?.english ?? '';
   const practiceSource = canPracticeCorrection ? 'correction' : 'example';
-  const due = step === 0 && review && !reviewHidden && Boolean(today) && review.due <= today;
+  const due = !adultMode && step === 0 && review && !reviewHidden && Boolean(today) && review.due <= today;
 
   useEffect(() => {
+    setAdultMode(new URLSearchParams(window.location.search).get('mode') === 'adult-test');
     function refresh() {
       setToday(koreaDay());
       try { setReview(readReview()); setProgress(readProgress()); } catch { /* Storage can be unavailable in private contexts. */ }
@@ -222,8 +223,8 @@ export default function FamilyTrialPage() {
     void player.play().catch(fail);
   }
   async function correct() {
-    if (!adult || waiting) return;
-    if (/@|https?:\/\/|\d{3}[- .]?\d{3,4}[- .]?\d{4}/i.test(sentence)) {
+    if (!adultMode || !adult || waiting) return;
+    if (!safeExample(sentence)) {
       setAiError('이메일, 링크, 전화번호를 지우고 다시 시도해 주세요.');
       return;
     }
@@ -245,7 +246,7 @@ export default function FamilyTrialPage() {
       }
       setFeedback(data as Feedback);
     } catch {
-      setAiError('교정 연결이 늦어지고 있어요. 다시 시도하거나 복습으로 넘어갈 수 있어요.');
+      setAiError('교정 연결이 늦어지고 있어요. 뒤로 가서 다시 시도하거나 복습으로 넘어갈 수 있어요.');
     } finally { setWaiting(false); }
   }
   function advance() {
@@ -262,12 +263,22 @@ export default function FamilyTrialPage() {
       setNote('단어만 쓰기보다 짧은 문장으로 써 보세요. 문법이 틀려도 괜찮아요.');
       return;
     }
+    if (adultMode && !adult) {
+      setNote('첫 화면에서 성인 테스트 안내를 확인해 주세요.');
+      return;
+    }
+    if (adultMode && !safeExample(sentence)) {
+      setNote('이메일, 링크, 전화번호를 지운 예문만 쓸 수 있어요.');
+      return;
+    }
     advance();
+    if (adultMode) void correct();
   }
   function checkRecall() {
     if (!answerFor(recall, lesson.word)) { setNote('아직 아니에요. 아래 힌트를 눌러 다시 생각해 보세요.'); return; }
     setNote('');
     setDone(true);
+    if (adultMode) return;
     const completed = { index: todayIndex, completedOn: koreaDay() };
     setProgress(completed);
     try { window.localStorage.setItem(progressKey, JSON.stringify(completed)); }
@@ -279,7 +290,7 @@ export default function FamilyTrialPage() {
       <div className="mx-auto max-w-xl">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <a href="/" className="font-bold tracking-tight underline-offset-4 hover:underline">English Loop</a>
-          <span className="rounded-full bg-[#e2edd7] px-3 py-1 text-sm font-medium">중2 겨울방학 · 하루 한 단어</span>
+          <span className="rounded-full bg-[#e2edd7] px-3 py-1 text-sm font-medium">{adultMode ? '성인 예문 테스트' : '중2 겨울방학 · 하루 한 단어'}</span>
         </header>
         <section className="rounded-3xl border border-[#d9e4d6] bg-white p-5 shadow-sm sm:p-8" aria-labelledby="trial-title">
           {due && review ? <>
@@ -310,17 +321,18 @@ export default function FamilyTrialPage() {
             <div className="mt-4"><WordCard word={lesson.word} meaning={lesson.meaning} tag={`${todayIndex + 1}번째 단어 / ${lessons.length}`} onPlay={speakWord} /></div>
             <p className="mt-4 leading-relaxed">{lessonDone ? (todayIndex === lessons.length - 1 ? '저장한 문장으로 복습을 이어갈 수 있어요.' : '내일은 이 브라우저에서 다음 단어가 열려요.') : '뜻을 보고, 이 단어로 네 이야기를 한 문장 써 봐요.'}</p>
             {!lessonDone && lesson.word === 'improve' && <p className="mt-3 text-sm" lang="en">예시: I want to improve my English.</p>}
+            {adultMode && <label className="mt-5 flex items-start gap-2 rounded-xl border border-[#d9e4d6] p-3 text-sm"><input type="checkbox" checked={adult} onChange={e => setAdult(e.target.checked)} className="mt-1" /> 성인이며, 개인정보 없는 테스트 문장만 Groq로 보내는 데 동의해요.</label>}
           </>}
           {step === 1 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장을 한 줄 써요</h1>
-            <p className="mt-3"><strong lang="en">{lesson.word}</strong>를 넣어, 네가 네 이야기 한 줄을 영어로 써 보세요.</p>
+            <p className="mt-3"><strong lang="en">{lesson.word}</strong>를 넣어 네 이야기 한 줄을 영어로 써 보세요.</p>
             <label htmlFor="family-sentence" className="mt-5 block font-semibold">내 영어 문장</label>
             <textarea id="family-sentence" value={sentence} onChange={e => {setSentence(e.target.value); setNote('');}} maxLength={240} lang="en" rows={4} inputMode="text" autoComplete="off" autoCapitalize="sentences" placeholder={`오늘 단어: ${lesson.word}`}
               className="mt-2 min-h-32 w-full resize-y rounded-xl border border-[#bdcfbe] p-3 text-lg leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
             <p className="mt-2 text-sm text-[#43564a]">짧아도 괜찮아요. 맞는 문장도, 틀린 문장도 쓸 수 있어요.</p>
-            <button type="button" disabled={!sentence.trim()} onClick={checkWriting}
+            <button type="button" disabled={!sentence.trim() || (adultMode && !adult)} onClick={checkWriting}
               className="mt-4 min-h-12 w-full rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
-              영작 완료 · 오늘의 세 문장 보기
+              {adultMode ? 'AI로 문장 검수하기' : '문장 검수하기'}
             </button>
           </>}
           {step === 2 && <>
@@ -349,19 +361,13 @@ export default function FamilyTrialPage() {
                 <p className="mt-1 text-sm">{example.korean}</p>
               </li>)}
             </ol>
-            <button type="button" onClick={() => setShowTips(v => !v)} aria-expanded={showTips} className="mt-3 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">기본 교정 보기</button>
-            {showTips && <div className="mt-2 text-sm leading-relaxed"><p className="font-semibold">기기 내 규칙 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
-            <details className="mt-5 rounded-xl border border-[#d9e4d6] p-3">
-              <summary className="cursor-pointer font-semibold">성인 검토용 · AI로 교정받기</summary>
-              <p className="mt-2 text-sm leading-relaxed">버튼을 누르면 이 문장만 기존 Groq 교정 서비스로 전송돼요. 학생은 위의 기본 교정을 써 주세요. 이름과 학교, 연락처는 쓰지 마세요.</p>
-              <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)} disabled={waiting} className="mt-1" /> 성인이며 개인정보 없는 예문임을 확인했어요.</label>
-              <button type="button" disabled={!adult || waiting} aria-busy={waiting} onClick={correct} className="mt-3 min-h-12 rounded-xl bg-[#206548] px-4 py-2 font-semibold text-white disabled:bg-[#e3eae1] disabled:text-[#425247]">{waiting ? '교정 중…' : 'AI로 교정받기'}</button>
-              {aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
-            </details>
-            <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
-              <p className="text-sm">{canPracticeCorrection ? '교정된 내 문장으로 복습해요.' : '교정 결과가 없으면, 원문 대신 추천 예문으로 복습해요.'}</p>
-              <button type="button" onClick={saveReview} disabled={!practice || waiting} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold disabled:opacity-50">내일 복습에 저장</button>
-            </div>
+            {adultMode && waiting && <p role="status" className="mt-3 text-sm">AI가 문장을 확인하고 있어요…</p>}
+            {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
+            {!feedback && <div className="mt-3 text-sm leading-relaxed"><p className="font-semibold">기본 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
+            {!adultMode && <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
+              <p className="text-sm">교정되지 않은 원문 대신 첫 번째 추천 문장으로 복습해요.</p>
+              <button type="button" onClick={saveReview} disabled={!practice} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold disabled:opacity-50">내일 복습에 저장</button>
+            </div>}
           </>}
           {step === 3 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">{done ? '오늘 단어를 기억했어요!' : '영어 단어를 기억해요'}</h1>
@@ -378,24 +384,24 @@ export default function FamilyTrialPage() {
           </>}
           {note && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
-            {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 3 && !recall.trim())}
+            {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 0 && adultMode && !adult) || (step === 3 && !recall.trim())}
               onClick={step === 3 ? checkRecall : advance}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
-              {['단어로 영작하기','오늘의 세 문장 보기','빈칸으로 외우기','정답 확인'][step]}
+              {['한 문장 쓰기','','빈칸으로 외우기','정답 확인'][step]}
             </button>}
             {done && <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
-            {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); setAdult(false); setFeedback(null); setAiError(''); setShowTips(false); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
+            {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); if (done || step === 1) setAdult(false); setFeedback(null); setAiError(''); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
               className="min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{done ? '처음부터' : '뒤로'}</button>}
           </div>
           </>}
           {audioError && <p className="mt-3 text-sm" role="status">{audioError}</p>}
           {reviewNote && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{reviewNote}</p>}
-          {review && <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+          {!adultMode && review && <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
             {!due && <span>{review.due}부터 이 브라우저에서 복습할 수 있어요.</span>}
             <button type="button" onClick={clearReview} className="min-h-10 underline">저장한 복습 문장 지우기</button>
           </div>}
         </section>
-        <p className="mt-4 text-sm leading-relaxed text-[#43564a]">학생 문장은 외부로 보내지 않아요. 오늘 학습 진행은 이 브라우저에 남아요. 복습에 저장한 문장 한 개는 7일 뒤 다시 열 때 지워져요.</p>
+        <p className="mt-4 text-sm leading-relaxed text-[#43564a]">{adultMode ? '성인 예문 테스트는 이 브라우저의 학생 학습 기록을 바꾸지 않아요.' : '학생 문장은 외부로 보내지 않아요. 오늘 학습 진행은 이 브라우저에 남아요.'}</p>
       </div>
     </main>
   );
