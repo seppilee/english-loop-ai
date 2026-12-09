@@ -112,6 +112,9 @@ function CorrectionWords({ parts, original }: { parts: SentencePart[]; original:
 
 function localFix(sentence: string) {
   const original = sentence.trim();
+  if (/^I\s+have\s+improve\.?$/i.test(original)) {
+    return { english: 'I have improved.', reason: '현재완료는 have 뒤에 과거분사를 써요. improve의 과거분사는 improved예요.' };
+  }
   const infinitive = /^(I\s+(?:want|need|hope|plan)\s+)(improve\b)([^.?!]*(?:[.?!])?)$/i;
   const modal = /^(I\s+(?:can|will|should|must)\s+)improv(?:es|ed|ing)\b([^.!?]*(?:[.?!])?)$/i;
   if (infinitive.test(original)) {
@@ -141,7 +144,6 @@ export default function FamilyTrialPage() {
   const [note, setNote] = useState('');
   const [done, setDone] = useState(false);
   const [adultMode, setAdultMode] = useState(false);
-  const [adult, setAdult] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [aiError, setAiError] = useState('');
@@ -161,7 +163,7 @@ export default function FamilyTrialPage() {
   const activeAudio = useRef<HTMLAudioElement | null>(null);
   const examples = examplePairs[lesson.word] ?? [];
   const corrected = feedback?.corrected.english.trim() ?? '';
-  const localResult = feedback ? null : localFix(sentence);
+  const localResult = feedback || waiting ? null : localFix(sentence);
   const reviewedEnglish = corrected || localResult?.english || '';
   const comparison = reviewedEnglish ? compareSentences(sentence.trim(), reviewedEnglish) : null;
   const changedBefore = Boolean(comparison?.before.some(part => part.changed));
@@ -245,7 +247,7 @@ export default function FamilyTrialPage() {
     void player.play().catch(fail);
   }
   async function correct() {
-    if (!adultMode || !adult || waiting) return;
+    if (!adultMode || waiting) return;
     if (!safeExample(sentence)) {
       setAiError('이메일, 링크, 전화번호를 지우고 다시 시도해 주세요.');
       return;
@@ -261,7 +263,10 @@ export default function FamilyTrialPage() {
         signal: AbortSignal.timeout(20000),
       });
       const data = await response.json();
-      if (data?.code === 'AI_NOT_CONFIGURED') {setAiError('이 미리보기에는 Groq 교정 설정이 아직 없어요. 아래 기본 점검은 쓸 수 있어요.'); return;}
+      if (response.status === 503 && data?.code === 'AI_NOT_CONFIGURED') {
+        setAiError('이 미리보기에서 AI 교정을 사용할 수 없어요. 아래 기기 내 점검 결과를 확인해 주세요.');
+        return;
+      }
       if (!response.ok || typeof data?.corrected?.english !== 'string' || typeof data?.corrected?.korean !== 'string' || typeof data?.explanation !== 'string') {
         setAiError('교정을 불러오지 못했어요. 문장은 그대로 있고, 복습으로 넘어갈 수 있어요.');
         return;
@@ -284,10 +289,6 @@ export default function FamilyTrialPage() {
     }
     if (!hasSentenceContext(sentence, lesson.word)) {
       setNote('단어만 쓰기보다 짧은 문장으로 써 보세요. 문법이 틀려도 괜찮아요.');
-      return;
-    }
-    if (adultMode && !adult) {
-      setNote('첫 화면에서 성인 테스트 안내를 확인해 주세요.');
       return;
     }
     if (adultMode && !safeExample(sentence)) {
@@ -344,7 +345,6 @@ export default function FamilyTrialPage() {
             <div className="mt-4"><WordCard word={lesson.word} meaning={lesson.meaning} tag={`${todayIndex + 1}번째 단어 / ${lessons.length}`} onPlay={speakWord} /></div>
             <p className="mt-4 leading-relaxed">{lessonDone ? (todayIndex === lessons.length - 1 ? '저장한 문장으로 복습을 이어갈 수 있어요.' : '내일은 이 브라우저에서 다음 단어가 열려요.') : '뜻을 보고, 이 단어로 네 이야기를 한 문장 써 봐요.'}</p>
             {!lessonDone && lesson.word === 'improve' && <p className="mt-3 text-sm" lang="en">예시: I want to improve my English.</p>}
-            {adultMode && <label className="mt-5 flex items-start gap-2 rounded-xl border border-[#d9e4d6] p-3 text-sm"><input type="checkbox" checked={adult} onChange={e => setAdult(e.target.checked)} className="mt-1" /> 성인이며, 개인정보 없는 테스트 문장만 Groq로 보내는 데 동의해요.</label>}
           </>}
           {step === 1 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장을 한 줄 써요</h1>
@@ -358,7 +358,8 @@ export default function FamilyTrialPage() {
               {writing.missing && <p className="font-medium text-[#991b1b]">오늘 단어 <strong lang="en">{lesson.word}</strong>{lesson.word === 'improve' ? ' 또는 improves, improved, improving' : ' 또는 그 변형'}를 넣어 보세요.</p>}
               {note && !(writing.missing && note === '오늘 단어가 들어가야 검수할 수 있어요.') && <p className="font-semibold text-[#991b1b]">{note}</p>}
             </div>
-            <button type="button" disabled={!sentence.trim() || (adultMode && !adult)} onClick={checkWriting}
+            {adultMode && <p id="family-ai-notice" className="mt-3 text-sm leading-relaxed text-[#43564a]">검수 버튼을 누르면 테스트 문장이 Groq로 전송돼요. 이름, 학교, 연락처 등 개인정보가 없는 예문만 입력해 주세요.</p>}
+            <button type="button" aria-describedby={adultMode ? 'family-ai-notice' : undefined} disabled={!sentence.trim()} onClick={checkWriting}
               className="mt-4 min-h-12 w-full rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
               {adultMode ? 'AI로 문장 검수하기' : '문장 검수하기'}
             </button>
@@ -368,17 +369,17 @@ export default function FamilyTrialPage() {
             <div className="mt-4 rounded-xl bg-[#eef4eb] p-3">
                 <p className="text-sm font-semibold">내가 쓴 문장</p>
                 <p className="mt-1 break-words text-lg font-semibold" lang="en">{comparison ? <CorrectionWords parts={comparison.before} original /> : sentence}</p>
+                {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
                 {comparison && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3">
                   {changedBefore && <p className="text-sm font-semibold text-[#991b1b]">△ 빨간색: 고칠 부분</p>}
                   {!changedBefore && changedAfter.length > 0 && <p className="text-sm font-semibold text-[#991b1b]">△ 빠진 부분: <span lang="en">{changedAfter.join(' · ')}</span></p>}
                   {!changedBefore && changedAfter.length === 0 && <p className="text-sm text-[#205e45]">○ 이번 교정에서 바뀐 부분이 없어요.</p>}
-                  <p className="mt-2 text-sm font-semibold text-[#205e45]">{feedback ? '✓ 올바른 문장' : '✓ 이 규칙을 반영한 문장'}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#205e45]">{feedback ? '✓ 올바른 문장' : '✓ 기기 내 규칙을 반영한 문장'}</p>
                   <p className="mt-1 break-words text-lg"><CorrectionWords parts={comparison.after} original={false} /></p>
                   {feedback && <p className="mt-1 text-sm">{feedback.corrected.korean}</p>}
                   {(feedback?.explanation || localResult?.reason) && <p className="mt-2 break-words text-sm"><strong>고친 이유:</strong> {feedback?.explanation || localResult?.reason}</p>}
                 </div>}
             {adultMode && waiting && <p role="status" className="mt-3 text-sm">AI가 문장을 확인하고 있어요…</p>}
-            {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
             {!feedback && !localResult && !waiting && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3 text-sm leading-relaxed">
               <p className="font-semibold">기본 검수 결과 · 기기 내 규칙</p>
               <ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul>
@@ -419,13 +420,13 @@ export default function FamilyTrialPage() {
           </>}
           {note && step !== 1 && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
-            {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 0 && adultMode && !adult) || (step === 3 && !recall.trim())}
+            {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 3 && !recall.trim())}
               onClick={step === 3 ? checkRecall : advance}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
               {['한 문장 쓰기','','빈칸으로 외우기','정답 확인'][step]}
             </button>}
             {done && <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
-            {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); if (done || step === 1) setAdult(false); setFeedback(null); setAiError(''); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
+            {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); setFeedback(null); setAiError(''); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
               className="min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{done ? '처음부터' : '뒤로'}</button>}
           </div>
           </>}
