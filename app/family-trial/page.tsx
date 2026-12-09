@@ -315,7 +315,7 @@ export default function FamilyTrialPage() {
           <div className="mb-5 flex gap-2" aria-label={`${step + 1}단계, 전체 4단계`}>
             {[0,1,2,3].map(n => <div key={n} className={`h-2 flex-1 rounded-full ${n <= step ? 'bg-[#206548]' : 'bg-[#e6eee3]'}`} />)}
           </div>
-          <p className="mb-2 text-sm font-semibold text-[#205e45]">{['1 / 4 · 오늘의 단어','2 / 4 · 나의 영작','3 / 4 · 오늘의 세 문장','4 / 4 · 안 보고 기억하기'][step]}</p>
+          <p className="mb-2 text-sm font-semibold text-[#205e45]">{['1 / 4 · 오늘의 단어','2 / 4 · 나의 영작','3 / 4 · 내 문장 검수 결과','4 / 4 · 안 보고 기억하기'][step]}</p>
           {step === 0 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">{lessonDone ? (todayIndex === lessons.length - 1 ? '24개 단어를 다 마쳤어요!' : '오늘 단어는 끝!') : '오늘 단어 하나'}</h1>
             <div className="mt-4"><WordCard word={lesson.word} meaning={lesson.meaning} tag={`${todayIndex + 1}번째 단어 / ${lessons.length}`} onPlay={speakWord} /></div>
@@ -336,11 +336,9 @@ export default function FamilyTrialPage() {
             </button>
           </>}
           {step === 2 && <>
-            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">오늘의 세 문장</h1>
-            <p className="mt-2 text-sm">네가 쓰는 건 한 문장이면 충분해요. 나머지 두 문장은 듣고 따라 읽어 봐요.</p>
-            <ol className="mt-4 grid gap-3">
-              <li className="rounded-xl bg-[#eef4eb] p-3">
-                <p className="text-sm font-semibold">1. 내가 쓴 문장</p>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장 검수 결과</h1>
+            <div className="mt-4 rounded-xl bg-[#eef4eb] p-3">
+                <p className="text-sm font-semibold">내가 쓴 문장</p>
                 <p className="mt-1 break-words text-lg font-semibold" lang="en">{comparison ? <CorrectionWords parts={comparison.before} original /> : sentence}</p>
                 {feedback && comparison && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3">
                   {changedBefore && <p className="text-sm font-semibold text-[#991b1b]">△ 빨간색: 고칠 부분</p>}
@@ -351,19 +349,24 @@ export default function FamilyTrialPage() {
                   <p className="mt-1 text-sm">{feedback.corrected.korean}</p>
                   {feedback.explanation && <p className="mt-2 break-words text-sm"><strong>고친 이유:</strong> {feedback.explanation}</p>}
                 </div>}
-              </li>
+            {adultMode && waiting && <p role="status" className="mt-3 text-sm">AI가 문장을 확인하고 있어요…</p>}
+            {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
+            {!feedback && !waiting && <div className="mt-3 text-sm leading-relaxed"><p className="font-semibold">기본 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
+            </div>
+            <section aria-labelledby="trial-extra-examples" className="mt-6 border-t border-[#d9e4d6] pt-4">
+              <h2 id="trial-extra-examples" className="text-lg font-bold">추가 예문 두 개</h2>
+              <p className="mt-1 text-sm">참고로 듣고 읽어 봐요. 여기에 더 쓸 필요는 없어요.</p>
+              <ul className="mt-3 grid gap-3">
               {examples.map((example, i) => <li key={example.english} className="rounded-xl border border-[#d9e4d6] p-3">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-semibold">{i + 2}. 추천 예문</p>
-                  <button type="button" aria-label={`${i + 2}번 예문 듣기`} onClick={() => playExample(example.english)} className="min-h-11 rounded-xl border border-[#bdcfbe] px-3 text-sm font-semibold">듣기</button>
+                  <p className="text-sm font-semibold">예문 {i + 1}</p>
+                  <button type="button" aria-label={`${i + 1}번 추가 예문 듣기`} onClick={() => playExample(example.english)} className="min-h-11 rounded-xl border border-[#bdcfbe] px-3 text-sm font-semibold">듣기</button>
                 </div>
                 <p className="mt-1 break-words text-lg font-semibold" lang="en">{example.english}</p>
                 <p className="mt-1 text-sm">{example.korean}</p>
               </li>)}
-            </ol>
-            {adultMode && waiting && <p role="status" className="mt-3 text-sm">AI가 문장을 확인하고 있어요…</p>}
-            {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
-            {!feedback && <div className="mt-3 text-sm leading-relaxed"><p className="font-semibold">기본 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
+              </ul>
+            </section>
             {!adultMode && <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
               <p className="text-sm">교정되지 않은 원문 대신 첫 번째 추천 문장으로 복습해요.</p>
               <button type="button" onClick={saveReview} disabled={!practice} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold disabled:opacity-50">내일 복습에 저장</button>
