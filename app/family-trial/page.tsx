@@ -2,17 +2,44 @@
 
 import { useState } from 'react';
 
-const endings = [
-  { word: 'apples', ko: '사과', sample: 'I like apples.' },
-  { word: 'cats', ko: '고양이', sample: 'I like cats.' },
-  { word: 'soccer', ko: '축구', sample: 'I like soccer.' },
-] as const;
+const lesson = {
+  word: 'help',
+  meaning: '돕다, 도와주다',
+  examples: ['I help my mom.', 'Can you help me?'],
+  cue: 'I help …',
+};
+const usesWord = (sentence: string) => /\bhelp(?:s|ed|ing)?\b/i.test(sentence);
+const answerFor = (text: string) => text.trim().toLowerCase() === lesson.word;
 
 export default function FamilyTrialPage() {
   const [step, setStep] = useState(0);
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [review, setReview] = useState(false);
-  const picked = chosen === null ? null : endings[chosen];
+  const [sentence, setSentence] = useState('');
+  const [recall, setRecall] = useState('');
+  const [hint, setHint] = useState(false);
+  const [note, setNote] = useState('');
+  const [done, setDone] = useState(false);
+  function advance() {
+    setNote('');
+    setHint(false);
+    setStep(n => n + 1);
+  }
+  function checkWriting() {
+    if (!usesWord(sentence)) {
+      setNote('오늘 단어 help를 넣어 한 문장을 써 보세요.');
+      return;
+    }
+    if ((sentence.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? []).length < 3) {
+      setNote('누가 누구를 돕는지 넣어 영어 단어 세 개 이상으로 써 보세요.');
+      return;
+    }
+    advance();
+  }
+  function checkRecall() {
+    if (!answerFor(recall)) { setNote('아직 아니에요. 예문이 필요하면 아래 힌트를 눌러요.'); return; }
+    setNote('');
+    setDone(true);
+  }
+
   return (
     <main className="min-h-screen bg-[#f4f6ef] px-4 py-8 text-[#182620] sm:py-14">
       <div className="mx-auto max-w-xl">
@@ -22,54 +49,49 @@ export default function FamilyTrialPage() {
         </header>
         <section className="rounded-3xl border border-[#d9e4d6] bg-white p-5 shadow-sm sm:p-8" aria-labelledby="trial-title">
           <div className="mb-5 flex gap-2" aria-label={`${step + 1}단계, 전체 3단계`}>
-            {[0,1,2].map((n) => <div key={n} className={`h-2 flex-1 rounded-full ${n <= step ? 'bg-[#206548]' : 'bg-[#e6eee3]'}`} />)}
+            {[0,1,2].map(n => <div key={n} className={`h-2 flex-1 rounded-full ${n <= step ? 'bg-[#206548]' : 'bg-[#e6eee3]'}`} />)}
           </div>
-          <div aria-live="polite">
-            {step === 0 && <>
-              <p className="mb-2 text-sm font-semibold text-[#205e45]">1 / 3 · 부모님 먼저</p>
-              <h1 id="trial-title" className="text-3xl font-bold tracking-tight">부모님이 한 줄 읽어요</h1>
-              <p className="mt-3 text-base leading-relaxed">아이에게 먼저 읽어 주세요. 잘 읽는 것보다 같이 시작하는 게 중요해요.</p>
-              <p className="mb-1 mt-6 text-3xl font-bold" lang="en">I like apples.</p>
-              <p>나는 사과를 좋아해요.</p>
-            </>}
-            {step === 1 && <>
-              <p className="mb-2 text-sm font-semibold text-[#205e45]">2 / 3 · 아이 차례</p>
-              <h1 id="trial-title" className="text-3xl font-bold tracking-tight">좋아하는 걸 말해요</h1>
-              <p className="mb-4 mt-3 text-base">하나를 골라 문장을 완성하고 소리 내어 말해 보세요.</p>
-              <div className="flex flex-wrap gap-2" aria-label="내가 좋아하는 것">
-                {endings.map((option, n) => (
-                  <button key={option.word} type="button" aria-pressed={chosen === n}
-                    onClick={() => setChosen(n)}
-                    className={`min-h-12 rounded-xl border px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] ${chosen === n ? 'border-[#206548] bg-[#e2edd7]' : 'border-[#bdcfbe] bg-white'}`}>
-                    {option.ko}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-5 text-3xl font-bold" lang="en">{picked?.sample ?? 'I like …'}</p>
-              {picked && <p className="mt-1">‘I like’ 뒤에 좋아하는 걸 붙이면 돼요.</p>}
-            </>}
-            {step === 2 && <>
-              <p className="mb-2 text-sm font-semibold text-[#205e45]">3 / 3 · 첫 연습 끝</p>
-              <h1 id="trial-title" className="text-3xl font-bold tracking-tight">한 문장을 같이 말했어요</h1>
-              <p className="mt-4 text-2xl font-bold" lang="en">{picked?.sample}</p>
-              <p className="mt-3 leading-relaxed">내일 부모님이 “뭘 좋아해?”라고 물으면, 화면을 보지 않고 영어로 말해 봐요.</p>
-              <button type="button" onClick={() => setReview(v => !v)} aria-expanded={review}
-                className="mt-5 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]">
-                {review ? '힌트 가리기' : '내일 복습 힌트 보기'}
-              </button>
-              {review && <p className="mt-2" lang="en">I like {picked?.word}.</p>}
-            </>}
-          </div>
+          <p className="mb-2 text-sm font-semibold text-[#205e45]">{['1 / 3 · 부모님 먼저','2 / 3 · 아이의 영작','3 / 3 · 안 보고 기억하기'][step]}</p>
+          {step === 0 && <>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">오늘의 중요 단어</h1>
+            <p className="mb-1 mt-5 text-4xl font-bold" lang="en">{lesson.word}</p>
+            <p className="mt-2">{lesson.meaning}</p>
+            <p className="mt-4 leading-relaxed">부모님이 예문을 한 번 읽어 주세요. 아이에게 누구를 도와주고 싶은지 물어봐도 좋아요.</p>
+            <p className="mt-3 text-xl font-semibold" lang="en">{lesson.examples[0]}</p>
+            <p className="mt-1 text-sm">나는 엄마를 도와요.</p>
+          </>}
+          {step === 1 && <>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내 문장을 한 줄 써요</h1>
+            <p className="mt-3"><strong lang="en">{lesson.word}</strong>를 넣어, 누가 누구를 돕는지 영어로 써 보세요.</p>
+            <label htmlFor="family-sentence" className="mt-5 block font-semibold">내 영어 문장</label>
+            <textarea id="family-sentence" value={sentence} onChange={e => {setSentence(e.target.value); setNote('');}} maxLength={160} lang="en" rows={2} autoComplete="off" placeholder={lesson.cue}
+              className="mt-2 w-full rounded-xl border border-[#bdcfbe] p-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
+            <p className="mt-2 text-sm text-[#43564a]">이 단계에서는 단어를 썼는지만 확인해요. 문법 교정은 하지 않아요.</p>
+          </>}
+          {step === 2 && <>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">{done ? '오늘 단어를 기억했어요!' : '영어 단어를 기억해요'}</h1>
+            {done ? <><p className="mt-4 leading-relaxed">내일 부모님이 ‘도와주다’를 영어로 물어보면, 단어와 내가 쓴 문장을 다시 말해 봐요.</p>
+              <p className="mt-4 break-words text-xl font-semibold" lang="en">{sentence}</p></> :
+              <><p className="mt-3">내가 쓴 문장에 있었던 ‘도와주다’는 영어로 뭐였나요?</p>
+              <label htmlFor="family-word" className="mt-5 block font-semibold">기억나는 영어 단어</label>
+              <input id="family-word" value={recall} onChange={e => {setRecall(e.target.value); setNote('');}} maxLength={30} autoComplete="off" autoCapitalize="none" spellCheck={false} lang="en"
+               className="mt-2 w-full rounded-xl border border-[#bdcfbe] p-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
+              <button type="button" onClick={() => setHint(v => !v)} aria-expanded={hint} className="mt-3 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{hint ? '힌트 가리기' : '힌트 보기'}</button>
+              {hint && <p className="mt-2" lang="en">{lesson.examples[1].replace('help','h___')}</p>}</>}
+          </>}
+          {note && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
-            {step < 2 ? <button type="button" disabled={step === 1 && !picked} onClick={() => setStep(n => n + 1)}
+            {!done && <button type="button" disabled={(step === 1 && !sentence.trim()) || (step === 2 && !recall.trim())}
+              onClick={step === 0 ? advance : step === 1 ? checkWriting : checkRecall}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
-              {step === 0 ? '아이 차례로' : '말했어요'}
-            </button> : <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
-            {step > 0 && <button type="button" onClick={() => {setReview(false); if (step === 2) {setChosen(null); setStep(0);} else {setStep(0);}}}
-              className="min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{step === 2 ? '처음부터' : '뒤로'}</button>}
+              {['단어로 영작하기','한 번 더 기억하기','정답 확인'][step]}
+            </button>}
+            {done && <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
+            {step > 0 && <button type="button" onClick={() => {setHint(false); setNote(''); setRecall(''); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
+              className="min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{done ? '처음부터' : '뒤로'}</button>}
           </div>
         </section>
-        <p className="mt-4 text-sm leading-relaxed text-[#43564a]">고정 예문으로 진행하는 시안이에요. 로그인, 이름 입력, 녹음, 학습 기록 저장은 하지 않아요.</p>
+        <p className="mt-4 text-sm leading-relaxed text-[#43564a]">고정 예문으로 진행하는 시안이에요. 이름이나 학교를 쓰지 마세요. 입력한 글은 이 화면에서만 쓰고 전송하거나 저장하지 않아요.</p>
       </div>
     </main>
   );
