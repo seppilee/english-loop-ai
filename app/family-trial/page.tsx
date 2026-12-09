@@ -41,7 +41,7 @@ const examplePairs: Record<string, readonly { english: string; korean: string }[
 }));
 const firstIndex = course.findIndex(item => item.word === 'improve');
 const lessons = [...course.slice(firstIndex), ...course.slice(0, firstIndex)];
-const reviewKey = 'english-loop:family-trial:next-review:v1';
+const reviewKey = 'english-loop:family-trial:next-review:v2';
 const progressKey = 'english-loop:family-trial:daily-progress:v1';
 const dayMs = 86_400_000;
 const koreaDay = (now = Date.now()) => new Date(now + 9 * 3_600_000).toISOString().slice(0, 10);
@@ -56,7 +56,7 @@ const usesWord = (sentence: string, word: string) => wordForms(word).test(senten
 const answerFor = (text: string, word: string) => text.trim().toLowerCase() === word;
 const maskedSentence = (text: string, word: string) => text.replace(wordForms(word), '_____');
 const safeExample = (text: string) => !/@|https?:\/\/|\d{3}[- .]?\d{3,4}[- .]?\d{4}/i.test(text);
-type Review = { sentence: string; word: string; due: string; expires: string };
+type Review = { sentence: string; word: string; due: string; expires: string; source: 'correction' | 'example' };
 type Progress = { index: number; completedOn: string };
 const isDay = (day: unknown): day is string => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day);
 
@@ -83,8 +83,8 @@ function readReview(): Review | null {
   if (!stored) return null;
   let review: Review | null;
   try { review = JSON.parse(stored) as Review | null; } catch { review = null; }
-  const word = review?.word ?? 'improve';
-  if (!review || !lessons.some(item => item.word === word) || typeof review.sentence !== 'string' || review.sentence.length > 240 ||
+  const word = review?.word ?? '';
+  if (!review || (review.source !== 'correction' && review.source !== 'example') || !lessons.some(item => item.word === word) || typeof review.sentence !== 'string' || review.sentence.length > 240 ||
       !usesWord(review.sentence, word) || !safeExample(review.sentence) ||
       typeof review.due !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(review.due) ||
       typeof review.expires !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(review.expires) ||
@@ -131,6 +131,11 @@ export default function FamilyTrialPage() {
   const [audioError, setAudioError] = useState('');
   const activeAudio = useRef<HTMLAudioElement | null>(null);
   const examples = examplePairs[lesson.word] ?? [];
+  const corrected = feedback?.corrected.english.trim() ?? '';
+  const canPracticeCorrection = corrected.length > 0 && corrected.length <= 240 &&
+    usesWord(corrected, lesson.word) && safeExample(corrected);
+  const practice = canPracticeCorrection ? corrected : examples[0]?.english ?? '';
+  const practiceSource = canPracticeCorrection ? 'correction' : 'example';
   const due = step === 0 && review && !reviewHidden && Boolean(today) && review.due <= today;
 
   useEffect(() => {
@@ -144,13 +149,12 @@ export default function FamilyTrialPage() {
   }, []);
 
   function saveReview() {
-    const original = sentence.trim();
-    if (!usesWord(original, lesson.word) || !safeExample(original)) {
-      setReviewNote('이메일, 연락처, 링크가 없는 예문만 저장해 주세요.');
+    if (!practice || !usesWord(practice, lesson.word) || !safeExample(practice)) {
+      setReviewNote('아직 저장할 복습 문장이 없어요.');
       return;
     }
     const now = Date.now();
-    const card = { sentence: original, word: lesson.word, due: koreaDay(now + dayMs), expires: koreaDay(now + 7 * dayMs) };
+    const card: Review = { sentence: practice, word: lesson.word, due: koreaDay(now + dayMs), expires: koreaDay(now + 7 * dayMs), source: practiceSource };
     try {
       window.localStorage.setItem(reviewKey, JSON.stringify(card));
       setReview(card);
@@ -268,9 +272,10 @@ export default function FamilyTrialPage() {
         <section className="rounded-3xl border border-[#d9e4d6] bg-white p-5 shadow-sm sm:p-8" aria-labelledby="trial-title">
           {due && review ? <>
             <p className="mb-2 text-sm font-semibold text-[#205e45]">저장한 문장 · 다시 기억하기</p>
-            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">내가 쓴 문장으로 복습해요</h1>
-            <p className="mt-3">{reviewDone ? '밑줄 자리에 들어갈 단어와 내가 쓴 문장을 확인했어요.' : '내가 쓴 문장에서 오늘 다시 떠올릴 단어를 가렸어요. 단어의 기본형을 써 보세요.'}</p>
-            <p lang="en" className="mt-4 break-words rounded-xl bg-[#eef4eb] p-3 text-xl font-semibold">{reviewDone ? review.sentence : maskedSentence(review.sentence, review.word)}</p>
+            <h1 id="trial-title" className="text-3xl font-bold tracking-tight">저장한 문장으로 복습해요</h1>
+            <p className="mt-3">{reviewDone ? '밑줄 자리에 들어갈 단어와 문장을 확인했어요.' : '어제 저장한 문장에 들어갈 단어를 기본형으로 써 보세요.'}</p>
+            <p className="mt-3 text-sm">{review.source === 'correction' ? '교정된 내 문장' : '추천 예문'}</p>
+            <p lang="en" className="mt-2 break-words rounded-xl bg-[#eef4eb] p-3 text-xl font-semibold">{reviewDone ? review.sentence : maskedSentence(review.sentence, review.word)}</p>
             {!reviewDone && <form className="mt-4" onSubmit={e => {
               e.preventDefault();
               if (answerFor(reviewAnswer, review.word)) { setReviewDone(true); setReviewNote(''); }
@@ -323,10 +328,6 @@ export default function FamilyTrialPage() {
                 <p className="mt-1 text-sm">{example.korean}</p>
               </li>)}
             </ol>
-            <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
-              <p className="text-sm">내일도 이 문장으로 복습할래요? 저장은 이 브라우저에서만 돼요. 이름이나 학교는 쓰지 마세요.</p>
-              <button type="button" onClick={saveReview} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">내일 복습에 저장</button>
-            </div>
             <button type="button" onClick={() => setShowTips(v => !v)} aria-expanded={showTips} className="mt-3 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">기본 교정 보기</button>
             {showTips && <div className="mt-2 text-sm leading-relaxed"><p className="font-semibold">기기 내 규칙 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
             <details className="mt-5 rounded-xl border border-[#d9e4d6] p-3">
@@ -335,28 +336,32 @@ export default function FamilyTrialPage() {
               <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)} disabled={waiting} className="mt-1" /> 성인이며 개인정보 없는 예문임을 확인했어요.</label>
               <button type="button" disabled={!adult || waiting} aria-busy={waiting} onClick={correct} className="mt-3 min-h-12 rounded-xl bg-[#206548] px-4 py-2 font-semibold text-white disabled:bg-[#e3eae1] disabled:text-[#425247]">{waiting ? '교정 중…' : 'AI로 교정받기'}</button>
               {aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
-              {feedback && <div role="status" className="mt-4 break-words rounded-xl bg-[#eef4eb] p-3"><p className="font-semibold">AI 교정 결과</p><p className="mt-1 text-lg" lang="en">{feedback.corrected.english}</p><p className="mt-1">{feedback.corrected.korean}</p><p className="mt-2 text-sm">{feedback.explanation}</p></div>}
             </details>
+            {feedback && <div role="status" className="mt-4 break-words rounded-xl bg-[#eef4eb] p-3"><p className="font-semibold">내 문장 교정 결과</p><p className="mt-1 text-lg" lang="en">{feedback.corrected.english}</p><p className="mt-1">{feedback.corrected.korean}</p><p className="mt-2 text-sm">{feedback.explanation}</p></div>}
+            <div className="mt-4 rounded-xl border border-[#d9e4d6] p-3">
+              <p className="text-sm">{canPracticeCorrection ? '교정된 내 문장으로 복습해요.' : '교정 결과가 없으면, 원문 대신 추천 예문으로 복습해요.'}</p>
+              <button type="button" onClick={saveReview} disabled={!practice || waiting} className="mt-2 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold disabled:opacity-50">내일 복습에 저장</button>
+            </div>
           </>}
           {step === 3 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">{done ? '오늘 단어를 기억했어요!' : '영어 단어를 기억해요'}</h1>
             {done ? <><p className="mt-4 leading-relaxed">내일은 이 브라우저에서 다음 단어를 만나요.</p>
-              <p className="mt-4 break-words text-xl font-semibold" lang="en">{sentence}</p></> :
-              <><p className="mt-3">내가 쓴 문장의 빈칸에 들어갈 영어 단어를 떠올려 봐요. 기본형으로 써 보세요.</p>
-              <p className="mt-3 break-words rounded-xl bg-[#eef4eb] p-3 text-lg font-semibold" lang="en">{maskedSentence(sentence, lesson.word)}</p>
+              <p className="mt-4 break-words text-xl font-semibold" lang="en">{practice}</p></> :
+              <><p className="mt-3">복습 문장의 빈칸에 들어갈 영어 단어를 기본형으로 써 보세요.</p>
+              <p className="mt-3 break-words rounded-xl bg-[#eef4eb] p-3 text-lg font-semibold" lang="en">{maskedSentence(practice, lesson.word)}</p>
               <label htmlFor="family-word" className="mt-5 block font-semibold">기억나는 영어 단어</label>
               <input id="family-word" value={recall} onChange={e => {setRecall(e.target.value); setNote('');}} maxLength={30} autoComplete="off" autoCapitalize="none" spellCheck={false} lang="en"
                className="mt-2 w-full rounded-xl border border-[#bdcfbe] p-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
               <button type="button" onClick={() => setHint(v => !v)} aria-expanded={hint} className="mt-3 min-h-12 rounded-xl border border-[#bdcfbe] px-4 py-2 font-semibold">{hint ? '힌트 가리기' : '힌트 보기'}</button>
               {hint && <p className="mt-2">뜻: {lesson.meaning} · 첫 글자: <strong lang="en">{lesson.word[0]}</strong></p>}
-              <details className="mt-5 rounded-xl border border-[#d9e4d6] p-3"><summary className="cursor-pointer font-semibold">내가 쓴 첫 문장 보기</summary><p className="mt-2 break-words" lang="en">{sentence}</p></details></>}
+              <details className="mt-5 rounded-xl border border-[#d9e4d6] p-3"><summary className="cursor-pointer font-semibold">복습 문장 보기</summary><p className="mt-2 break-words" lang="en">{practice}</p></details></>}
           </>}
           {note && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
             {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 3 && !recall.trim())}
               onClick={step === 3 ? checkRecall : advance}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
-              {['단어로 영작하기','오늘의 세 문장 보기','내 문장으로 외우기','정답 확인'][step]}
+              {['단어로 영작하기','오늘의 세 문장 보기','빈칸으로 외우기','정답 확인'][step]}
             </button>}
             {done && <a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white">English Loop 둘러보기</a>}
             {step > 0 && <button type="button" disabled={waiting} onClick={() => {setHint(false); setNote(''); setRecall(''); setAdult(false); setFeedback(null); setAiError(''); setShowTips(false); if(done){setDone(false);setSentence('');setStep(0);}else{setStep(n => n - 1);}}}
