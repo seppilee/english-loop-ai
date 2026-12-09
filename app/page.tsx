@@ -57,6 +57,7 @@ export default function Home(){
  const [nameInput,setNameInput]=useState('');
  const [section,setSection]=useState<'learn'|'memorize'|'packs'|'wallet'|'parent'>('learn');
  const [selectedPack,setSelectedPack]=useState<CourseId>('exam');
+ const [pendingPack,setPendingPack]=useState<CourseId|''>('');
  const [date,setDate]=useState('2026-12-03');
  const [writing,setWriting]=useState('');
  const [feedback,setFeedback]=useState<Correction|null>(null);
@@ -425,13 +426,25 @@ export default function Home(){
         <h2 id="pack-entry-title">1개월 영어 영작 과정</h2>
         <span>무료 데모</span>
        </div>
-       <div className="pack-entry-grid">
-        {courseIds.map(id=><button key={id} type="button" className="pack-entry-card" onClick={()=>openPack(id)}>
-         <BookOpen size={20} aria-hidden="true"/>
-         <span><strong>{courseCatalog[id].title}</strong><small>{courseCatalog[id].description}</small></span>
-         <ChevronRight size={18} aria-hidden="true"/>
-        </button>)}
-       </div>
+       <form className="pack-entry-form" onSubmit={event=>{
+        event.preventDefault();
+        if(!pendingPack)return;
+        openPack(pendingPack);
+        setPendingPack('');
+       }}>
+        <label htmlFor="pack-entry-select">영작 과정 선택</label>
+        <div className="pack-entry-controls">
+         <select id="pack-entry-select" value={pendingPack} aria-describedby={pendingPack?'pack-entry-description':undefined} onChange={event=>{
+          const value=event.target.value;
+          setPendingPack(isCourseId(value)?value:'');
+         }}>
+          <option value="" disabled>과정을 선택하세요</option>
+          {courseIds.map(id=><option key={id} value={id}>{courseCatalog[id].title}</option>)}
+         </select>
+         <button type="submit" className="primary" disabled={!pendingPack}>과정 열기</button>
+        </div>
+        {pendingPack?<p id="pack-entry-description">{courseCatalog[pendingPack].description}</p>:null}
+       </form>
        {!person?<p>단어 하나로 영작하면 AI가 교정 문장과 예문 두 개를 만들어 줘요.</p>:null}
       </section>:null}
       {section==='packs'?<>
