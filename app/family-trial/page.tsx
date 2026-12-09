@@ -74,6 +74,10 @@ function indexFor(progress: Progress | null, today: string) {
   return Math.min(progress.index + Number(progress.completedOn < today), lessons.length - 1);
 }
 
+function hasSentenceContext(text: string, word: string) {
+  return /[A-Za-z]/.test(maskedSentence(text, word));
+}
+
 function readReview(): Review | null {
   const stored = window.localStorage.getItem(reviewKey);
   if (!stored) return null;
@@ -238,8 +242,8 @@ export default function FamilyTrialPage() {
       setNote(`오늘 단어 ${lesson.word}를 넣어 한 문장을 써 보세요.`);
       return;
     }
-    if ((sentence.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? []).length < 3) {
-      setNote('무엇을 향상시키고 싶은지 넣어 영어 단어 세 개 이상으로 써 보세요.');
+    if (!hasSentenceContext(sentence, lesson.word)) {
+      setNote('단어만 쓰기보다 짧은 문장으로 써 보세요. 문법이 틀려도 괜찮아요.');
       return;
     }
     advance();
@@ -296,7 +300,11 @@ export default function FamilyTrialPage() {
             <label htmlFor="family-sentence" className="mt-5 block font-semibold">내 영어 문장</label>
             <textarea id="family-sentence" value={sentence} onChange={e => {setSentence(e.target.value); setNote('');}} maxLength={240} lang="en" rows={4} inputMode="text" autoComplete="off" autoCapitalize="sentences" placeholder={`오늘 단어: ${lesson.word}`}
               className="mt-2 min-h-32 w-full resize-y rounded-xl border border-[#bdcfbe] p-3 text-lg leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548]" />
-            <p className="mt-2 text-sm text-[#43564a]">먼저 단어를 썼는지 확인하고, 다음 화면에서 교정을 볼 수 있어요.</p>
+            <p className="mt-2 text-sm text-[#43564a]">짧아도 괜찮아요. 맞는 문장도, 틀린 문장도 쓸 수 있어요.</p>
+            <button type="button" disabled={!sentence.trim()} onClick={checkWriting}
+              className="mt-4 min-h-12 w-full rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
+              영작 완료 · 오늘의 세 문장 보기
+            </button>
           </>}
           {step === 2 && <>
             <h1 id="trial-title" className="text-3xl font-bold tracking-tight">오늘의 세 문장</h1>
@@ -345,8 +353,8 @@ export default function FamilyTrialPage() {
           </>}
           {note && <p className="mt-3 text-sm font-semibold text-[#315745]" role="status">{note}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
-            {!done && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 1 && !sentence.trim()) || (step === 3 && !recall.trim())}
-              onClick={step === 1 ? checkWriting : step === 3 ? checkRecall : advance}
+            {!done && step !== 1 && !(step === 0 && (!today || lessonDone)) && <button type="button" disabled={waiting || (step === 3 && !recall.trim())}
+              onClick={step === 3 ? checkRecall : advance}
               className="min-h-12 rounded-xl bg-[#206548] px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#206548] disabled:bg-[#e3eae1] disabled:text-[#425247]">
               {['단어로 영작하기','오늘의 세 문장 보기','내 문장으로 외우기','정답 확인'][step]}
             </button>}
