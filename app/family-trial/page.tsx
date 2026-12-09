@@ -105,8 +105,22 @@ function CorrectionWords({ parts, original }: { parts: SentencePart[]; original:
     : <span key={i}>{part.text}</span>)}</span>;
 }
 
+function localFix(sentence: string) {
+  const original = sentence.trim();
+  const infinitive = /^(I\s+(?:want|need|hope|plan)\s+)(improve\b)([^.?!]*(?:[.?!])?)$/i;
+  const modal = /^(I\s+(?:can|will|should|must)\s+)improv(?:es|ed|ing)\b([^.!?]*(?:[.?!])?)$/i;
+  if (infinitive.test(original)) {
+    return { english: original.replace(infinitive, '$1to $2$3'), reason: 'want, need, hope, plan 뒤에 이 동작을 붙일 때는 to improve로 씁니다.' };
+  }
+  if (modal.test(original)) {
+    return { english: original.replace(modal, '$1improve$2'), reason: 'can, will, should, must 뒤에는 동사 원형 improve를 씁니다.' };
+  }
+  return null;
+}
+
 function localTips(sentence: string) {
   const tips: string[] = [];
+  if (/\bthe\s+improve\b/i.test(sentence)) tips.push('improve는 ‘나아지다, 향상시키다’라는 동사예요. the improve 대신 아래 예문에서 improve가 어디에 들어가는지 봐요.');
   if (/^\s*[a-z]/.test(sentence)) tips.push('문장 첫 글자를 대문자로 써 봐요.');
   if (!/[.!?]$/.test(sentence.trim())) tips.push('문장 끝에 마침표나 물음표를 붙여 봐요.');
   if (/\b(?:want|need|hope|plan)s?\s+improve\b/i.test(sentence)) tips.push('want, need, hope, plan 뒤에서 동작을 잇는 자리라면 to improve 형태를 확인해 봐요.');
@@ -141,7 +155,9 @@ export default function FamilyTrialPage() {
   const activeAudio = useRef<HTMLAudioElement | null>(null);
   const examples = examplePairs[lesson.word] ?? [];
   const corrected = feedback?.corrected.english.trim() ?? '';
-  const comparison = corrected ? compareSentences(sentence.trim(), corrected) : null;
+  const localResult = feedback ? null : localFix(sentence);
+  const reviewedEnglish = corrected || localResult?.english || '';
+  const comparison = reviewedEnglish ? compareSentences(sentence.trim(), reviewedEnglish) : null;
   const changedBefore = Boolean(comparison?.before.some(part => part.changed));
   const changedAfter = comparison?.after.filter(part => part.changed).map(part => part.text) ?? [];
   const canPracticeCorrection = corrected.length > 0 && corrected.length <= 240 &&
@@ -340,18 +356,22 @@ export default function FamilyTrialPage() {
             <div className="mt-4 rounded-xl bg-[#eef4eb] p-3">
                 <p className="text-sm font-semibold">내가 쓴 문장</p>
                 <p className="mt-1 break-words text-lg font-semibold" lang="en">{comparison ? <CorrectionWords parts={comparison.before} original /> : sentence}</p>
-                {feedback && comparison && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3">
+                {comparison && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3">
                   {changedBefore && <p className="text-sm font-semibold text-[#991b1b]">△ 빨간색: 고칠 부분</p>}
                   {!changedBefore && changedAfter.length > 0 && <p className="text-sm font-semibold text-[#991b1b]">△ 빠진 부분: <span lang="en">{changedAfter.join(' · ')}</span></p>}
                   {!changedBefore && changedAfter.length === 0 && <p className="text-sm text-[#205e45]">○ 이번 교정에서 바뀐 부분이 없어요.</p>}
-                  <p className="mt-2 text-sm font-semibold text-[#205e45]">✓ 올바른 문장</p>
+                  <p className="mt-2 text-sm font-semibold text-[#205e45]">{feedback ? '✓ 올바른 문장' : '✓ 이 규칙을 반영한 문장'}</p>
                   <p className="mt-1 break-words text-lg"><CorrectionWords parts={comparison.after} original={false} /></p>
-                  <p className="mt-1 text-sm">{feedback.corrected.korean}</p>
-                  {feedback.explanation && <p className="mt-2 break-words text-sm"><strong>고친 이유:</strong> {feedback.explanation}</p>}
+                  {feedback && <p className="mt-1 text-sm">{feedback.corrected.korean}</p>}
+                  {(feedback?.explanation || localResult?.reason) && <p className="mt-2 break-words text-sm"><strong>고친 이유:</strong> {feedback?.explanation || localResult?.reason}</p>}
                 </div>}
             {adultMode && waiting && <p role="status" className="mt-3 text-sm">AI가 문장을 확인하고 있어요…</p>}
             {adultMode && aiError && <p role="status" className="mt-3 text-sm">{aiError}</p>}
-            {!feedback && !waiting && <div className="mt-3 text-sm leading-relaxed"><p className="font-semibold">기본 점검 · AI 아님</p><ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
+            {!feedback && !localResult && !waiting && <div role="status" className="mt-3 border-t border-[#d9e4d6] pt-3 text-sm leading-relaxed">
+              <p className="font-semibold">기본 검수 결과 · 기기 내 규칙</p>
+              <ul className="ml-5 list-disc">{localTips(sentence).map(tip => <li key={tip}>{tip}</li>)}</ul>
+              {examples[0] && <p className="mt-2"><strong>참고할 문장:</strong> <span className="break-words" lang="en">{examples[0].english}</span></p>}
+            </div>}
             </div>
             <section aria-labelledby="trial-extra-examples" className="mt-6 border-t border-[#d9e4d6] pt-4">
               <h2 id="trial-extra-examples" className="text-lg font-bold">추가 예문 두 개</h2>
