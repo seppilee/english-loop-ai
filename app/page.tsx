@@ -5,7 +5,7 @@ import {clipUrl,preloadClip} from '@/lib/audio-clips';
 import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
 import {lessonFor,todayKst,normalizeSentence} from '@/lib/lesson';
 import dynamic from 'next/dynamic';
-import type {CourseHistory,CourseId,CourseRecord,RecallEvent} from '@/lib/course-learning';
+import type {CourseHistory,CourseId,CourseRecord,RecallEvent,StudySentence} from '@/lib/course-learning';
 import {recordRecallEvent} from '@/lib/course-recall';
 import {useDeviceSync} from './use-device-sync';
 import {WordCard} from './word-card';
@@ -17,7 +17,7 @@ import {isStudentTheme,studentThemes,type StudentTheme} from '@/lib/student-them
 const SentenceCourse=dynamic(()=>import('./sentence-course').then(module=>module.SentenceCourse),{loading:()=> <p role="status">영작 과정을 불러오는 중이에요.</p>});
 
 type Missions=RewardDay&{writing:string;tomorrowText?:string;correction?:Correction};
-type Correction={corrected:string;natural:string;korean:string;explanation:string};
+type Correction={corrected:string;natural:string;korean:string;explanation:string;storyExamples?:StudySentence[]};
 type RecordMap=Record<string,Missions>;
 type Store={people:string[]; records:Record<string,RecordMap>; payouts:Record<string,number>; packProgress:Record<string,string[]>; guestPackProgress:string[]; courseHistory:Record<string,Partial<Record<CourseId|'business-intermediate',CourseHistory>>>; parentPin?:ParentPin; themes:Record<string,StudentTheme>; activeCourse:Record<string,CourseId>; payoutReceipts:Record<string,PayoutReceipt[]>};
 const initialStore:Store={people:[],records:{},payouts:{},packProgress:{},guestPackProgress:[],courseHistory:{},themes:{},activeCourse:{},payoutReceipts:{}};
@@ -181,6 +181,19 @@ export default function Home(){
   audio.addEventListener('error',showAudioError,{once:true});
   void audio.play().catch(showAudioError);
  }
+ function playStorySentence(english:string){
+  activeAudio.current?.pause();
+  setAudioError('');
+  if(!('speechSynthesis' in window)){setAudioError('이 기기에서는 예문 읽어주기를 사용할 수 없어요.');return}
+  const voice=window.speechSynthesis.getVoices().find(v=>v.localService&&/^en(?:-|_)/i.test(v.lang));
+  if(!voice){setAudioError('기기에서 영어 읽어주기 음성을 켜면 예문을 들을 수 있어요.');return}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(english);
+  utterance.voice=voice;
+  utterance.lang=voice.lang;
+  utterance.rate=0.9;
+  window.speechSynthesis.speak(utterance);
+ }
  function balanceFor(previous:Store,person:string){
   const days=Object.hasOwn(previous.records,person)?previous.records[person]:{};
   const total=Object.values(days).reduce((sum,item)=>sum+earnedForDay(item),0);
@@ -217,7 +230,7 @@ export default function Home(){
   setError('');
   setWorking(true);
   try{
-   const response=await fetch('/api/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({word:lesson.word,sentence:draft})});
+   const response=await fetch('/api/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({word:lesson.word,sentence:draft,storyExamples:true})});
    const data=await response.json();
    if(!response.ok){setError(data.error||'교정이 실패했습니다.');return}
    const saved=await updateStore(previous=>withMission(previous,person,date,day=>({...day,writing:draft,correction:data,writingAward:day.writingAward||qualifiesForWriting(draft,lesson.word)})));
@@ -455,6 +468,11 @@ export default function Home(){
       <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
       {section==='learn'?<><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<WordCard word={lesson.word} meaning={lesson.meaning} tag={`수능 어휘 샘플 · ${lesson.rank}위`} pronunciation={lesson.pronunciation} related={lesson.derivations} onPlay={()=>playPronunciation('word')}/>
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>오늘의 단어를 포함해 영어 5단어 이상 쓰고 교정을 받으면 하루 한 번 500원이 적립돼요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" aria-label="오늘의 영작" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>영어 {englishWords(writing).length}단어 · 적립 기준 5단어</span><button className="primary" disabled={!canRequestCorrection(writing)||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
+        {feedback?.storyExamples?.length===2?<section className="panel space-top" aria-label="내 문장으로 이어지는 연습">
+         <div className="panel-top"><div><strong>내 문장으로 이어지는 예문 2개</strong><p>같은 장면을 떠올리며 소리 내어 읽어 보세요.</p></div></div>
+         <div className="examples">{feedback.storyExamples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button type="button" aria-label={`이어지는 예문 ${i+1} 듣기`} className="listen" onClick={()=>playStorySentence(ex.english)}><Headphones size={19}/></button></div>)}</div>
+         <details className="space-top"><summary>내 문장 다시 떠올리기</summary><p>{feedback.korean}</p><p>오늘의 단어를 넣어 내 문장을 말한 뒤, 정답을 확인해 보세요.</p><details><summary>교정문 보기</summary><p>{feedback.corrected}</p></details></details>
+        </section>:feedback?.storyExamples?.length===0?<p role="status">이어지는 예문을 만들지 못했어요. 교정문은 저장됐고, 아래 기본 예문으로 계속 연습할 수 있어요.</p>:null}
         <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 카카오톡 공유용 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
       section==='memorize'?<><div className="section-heading"><span className="step-pill">STEP 04</span><h2>3문장 암기 도전</h2></div><div className="panel challenge"><div className="round-icon"><ClipboardCheck size={27}/></div><h2>이제 내 문장으로 만들어 볼까요?</h2><p>한국어 뜻을 보고 세 문장을 연습하세요. 읽기·암기 적립은 보호자가 직접 확인한 뒤 기록돼요.</p><div className="progress-line"><span>암기 미션</span><strong>{record.memory?'완료!':'도전 중'}</strong></div><div className="progress-track"><div style={{width:record.memory?'100%':'0%'}}/></div>{!testOpen&&!record.memory?<button className="primary wide" onClick={()=>{setTestOpen(true);setError('')}}>암기 테스트 시작 <ChevronRight size={17}/></button>:null}{record.memory?<div className="success"><CheckCircle2 size={19}/> 보호자가 세 문장 암기를 확인했어요. +1,500원 적립</div>:null}</div>
        {practiceMatched&&!record.memory?<p className="message" role="status">세 문장을 기준 문장과 맞게 썼어요. 소리 내어 외운 뒤 보호자에게 확인받으세요.</p>:null}
