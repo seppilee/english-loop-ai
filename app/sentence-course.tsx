@@ -1,6 +1,7 @@
 'use client';
 
 import { PenLine } from 'lucide-react';
+import { buildFollowupPrompt } from '@/lib/ai-followup';
 import { WordCard } from './word-card';
 import { clipUrl, preloadClip } from '@/lib/audio-clips';
 import { lessons, normalizeSentence } from '@/lib/lesson';
@@ -153,7 +154,34 @@ function BusinessProgress({ course, history, date }: { course: CourseId; history
     <p>첫 영작일부터 월~토를 기준으로 계산해요. 완료 체크마다 학습 포인트 1점 · 총 {done}점</p>
     {done > 0 ? <button type="button" className="secondary" onClick={() => void shareProgress()}>진도 요약 공유</button> : null}
     {shareStatus ? <p role="status">{shareStatus}</p> : null}
+    <AiFollowup key={course} course={course} history={history} date={date} />
   </section>;
+}
+
+function AiFollowup({ course, history, date }: { course: CourseId; history: CourseHistory; date: string }) {
+  const prompt = buildFollowupPrompt(course, history, date);
+  const [edit, setEdit] = useState<string>();
+  const [status, setStatus] = useState('');
+  const draft = edit ?? prompt;
+  if (!prompt) return null;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setStatus('복사했어요. 선택한 AI 채팅에 붙여넣어 복습을 시작하세요.');
+    } catch {
+      setStatus('자동 복사가 어려워요. 아래 글을 선택해 직접 복사해 주세요.');
+    }
+  }
+  return <details className="panel course-summary ai-followup">
+    <summary><strong>AI 복습 이어가기 · ChatGPT / Claude</strong></summary>
+    <p>최근 6회 영작과 교정 기록을 살펴보고 다음 학습을 이어가요. 다른 AI에 자동 전송하지 않아요.</p>
+    <label htmlFor="ai-followup-draft">공유할 복습 기록 (필요하면 개인정보나 업무 내용을 지우세요)</label>
+    <textarea id="ai-followup-draft" className="writing-input" rows={8} value={draft} onChange={event => { setEdit(event.target.value); setStatus(''); }} />
+    <button type="button" className="secondary" disabled={!draft.trim()} onClick={() => void copy()}>AI 복습 요청 복사</button>
+    {edit !== undefined ? <button type="button" className="secondary" onClick={() => { setEdit(undefined); setStatus(''); }}>최신 기록으로 다시 만들기</button> : null}
+    {status ? <p role="status">{status}</p> : null}
+    <p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기</a> · <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude 열기</a></p>
+  </details>;
 }
 
 function SelfCheck({ saved, onComplete }: { saved: CourseRecord; onComplete: () => Promise<boolean> }) {
