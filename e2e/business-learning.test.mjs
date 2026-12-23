@@ -1,0 +1,113 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+
+const port = 3816;
+const base = `http://127.0.0.1:${port}`;
+const day = new Date('2026-12-23T03:00:00Z');
+const nextDay = new Date('2026-12-24T03:00:00Z');
+const storeKey = 'english-loop-ai-demo-v1';
+let server, browser;
+
+before(async () => {
+  server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { stdio: 'inherit', env: { ...process.env, GROQ_API_KEY: '', DATABASE_URL: '' } });
+  for (let i = 0; i < 60; i++) {
+    if (server.exitCode !== null) throw new Error('Test server exited');
+    try { if ((await fetch(base)).ok) break; } catch {}
+    if (i === 59) throw new Error('Test server did not start');
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  // Linux CI and Vercel use the locked, packaged browser; no external browser download.
+  const packaged = !process.env.E2E_CHROMIUM_PATH && process.platform === 'linux'
+    ? (await import('@sparticuz/chromium')).default : undefined;
+  const executablePath = process.env.E2E_CHROMIUM_PATH || await packaged?.executablePath();
+  browser = await chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : {}),
+  });
+});
+
+after(async () => {
+  await browser?.close();
+  server?.kill();
+});
+
+async function makePage() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Seoul' });
+  await context.route('**/api/device-sync', route => route.fulfill({ json: { available: false } }));
+  const page = await context.newPage();
+  await page.clock.setFixedTime(day);
+  return { context, page };
+}
+
+test('비즈니스 고급: 과정 선택 → 교정 → 완료 → 미리보기 → 새로고침 → 다음 날', { timeout: 60000 }, async () => {
+  const { context, page } = await makePage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  let corrections = 0;
+  await page.route('**/api/correct', async route => {
+    corrections++;
+    const data = route.request().postDataJSON();
+    assert.equal(data.course, 'business-advanced');
+    assert.equal(data.day, 1);
+    assert.match(data.sentence, /counteroffer/);
+    await route.fulfill({ json: {
+      corrected: { english: 'We made a counteroffer to the supplier.', korean: '공급업체에 역제안을 했습니다.' },
+      explanation: '관사를 확인하세요.',
+      examples: [
+        { english: 'The counteroffer addressed our delivery timeline.', korean: '역제안은 배송 일정을 다뤘습니다.' },
+        { english: 'Could you review our counteroffer by Friday?', korean: '금요일까지 역제안을 검토해 주시겠어요?' }
+      ],
+      review: [], exampleFormat: 'course-context'
+    } });
+  });
+  try {
+    await page.goto(base);
+    await page.getByLabel('영작 과정 선택').selectOption('business-advanced');
+    await page.getByRole('button', { name: '과정 열기', exact: true }).click();
+    await page.locator('#course-draft').fill('We made a counteroffer to the supplier.');
+    await page.getByRole('button', { name: 'AI 교정과 예문 받기' }).click();
+    await page.getByRole('button', { name: '읽고 학습 완료' }).click();
+    await page.getByText('학습 완료 · 2026-12-23', { exact: true }).waitFor();
+    const preview = page.getByText('다음 일주일 단어 미리보기 (6개)', { exact: true });
+    await preview.click();
+    const words = await page.locator('.course-preview-list li strong').allTextContents();
+    assert.deepEqual(words, ['concession', 'value proposition', 'payment terms', 'contract term', 'renewal', 'volume discount']);
+    const stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), storeKey);
+    assert.equal(stored.courseHistory.guest['business-advanced'][1].selfCheckedOn, '2026-12-23');
+    assert.deepEqual(Object.keys(stored.courseHistory.guest['business-advanced']), ['1']);
+    assert.deepEqual(stored.records, {});
+    assert.equal(corrections, 1);
+    await page.goto(base + '/?pack=business-advanced');
+    await page.getByText('학습 완료 · 2026-12-23', { exact: true }).waitFor();
+    assert.equal(await page.locator('#course-draft').count(), 0);
+    assert.equal(await page.getByRole('button', { name: '읽고 학습 완료' }).count(), 0);
+    await page.clock.setFixedTime(nextDay);
+    await page.reload();
+    await page.locator('#course-draft').waitFor();
+    await page.getByLabel('학습 기록 보기').selectOption('1');
+    await page.getByText('학습 완료 · 2026-12-23', { exact: true }).waitFor();
+    assert.equal(await page.locator('#course-draft').count(), 0);
+    await page.getByLabel('학습 기록 보기').selectOption('');
+    await page.locator('#course-draft').waitFor();
+    assert.match(await page.locator('label[for="course-draft"]').textContent(), /concession/);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('AI 교정 오류는 완료·저장하지 않으며 학생 과정에는 미리보기가 없음', { timeout: 60000 }, async () => {
+  const { context, page } = await makePage();
+  await page.route('**/api/correct', route => route.fulfill({ status: 429, json: { error: 'AI 교정 사용 한도에 도달했어요.' } }));
+  try {
+    await page.goto(base + '/?pack=business-advanced');
+    await page.locator('#course-draft').fill('We made a counteroffer.');
+    await page.getByRole('button', { name: 'AI 교정과 예문 받기' }).click();
+    await page.getByText('AI 교정 사용 한도에 도달했어요.', { exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: '읽고 학습 완료' }).count(), 0);
+    assert.equal(await page.evaluate(key => Object.keys(JSON.parse(localStorage.getItem(key) || '{}').courseHistory || {}).length, storeKey), 0);
+    await page.goto(base + '/?pack=middle1');
+    await page.locator('#course-draft').waitFor();
+    assert.equal(await page.locator('.course-preview-list').count(), 0);
+  } finally { await context.close(); }
+});

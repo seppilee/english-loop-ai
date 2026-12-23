@@ -46,3 +46,11 @@ Sample words and examples use bundled US English MP3s generated with the [Kokoro
 4. Speech recognition for pronunciation/reading verification, accessibility review.
 5. Secure KakaoShare SDK (or official message APIs with approved permissions).
 6. Rate limits, content moderation, test suite, account deletion/export, consent/privacy policy.
+
+## Verification and delivery
+
+- `npm test`: deterministic unit tests for study, review, vocabulary, audio and rewards.
+- `npm run build`: runs the unit tests before the Next.js production build and the browser tests afterward; any failure stops the build/deployment.
+- `npm run test:e2e` (on macOS first run `npx playwright install chromium`): mobile Chromium tests against the locally built site. Uses synthetic, intercepted correction and sync responses; makes no external AI calls and writes no production data.
+- GitHub Actions runs build + browser tests on pull requests and main pushes. Open a PR and wait for **English Loop quality / test** to pass before merging to main. Vercel then automatically builds and deploys, again running both test suites in its build. Linux CI and Vercel use the locked bundled headless browser, without a separate browser download.
+- For local Chromium already installed, use `E2E_CHROMIUM_PATH=/path/to/chromium npm run test:e2e`.
