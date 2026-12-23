@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { buildFollowupPrompt } from '../lib/ai-followup';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { addHint, canRequestCorrection, earnedForDay, englishWords, hintCost, qualifiesForWriting } from '../lib/study-rewards';
@@ -116,4 +117,22 @@ test('비즈니스 과정 다음 일주일 미리보기는 6회, 끝에서 잘�
   assert.deepEqual(upcomingCourseLessons(course, 24), []);
   assert.equal(JSON.stringify(history), before);
   assert.equal(getCourseDay(history, '2026-12-23').canStart, false);
+});
+
+test('AI 팔로업은 성인 비즈니스 최근 기록만, 완료 상태와 날짜를 구분하며 기록을 바꾸지 않는다', () => {
+  const history: CourseHistory = {};
+  for (let day = 1; day <= 8; day++) history[day] = rec('2026-12-' + String(10 + day), { draft: 'Draft ' + day, ...(day === 7 ? { selfCheckedOn: '2026-12-17' } : {}) });
+  history[9] = rec('2026-12-30');
+  const snapshot = JSON.stringify(history);
+  const result = buildFollowupPrompt('business-advanced', history, '2026-12-23');
+  assert.ok(result.includes('내 영작: Draft 3'));
+  assert.ok(result.includes('내 영작: Draft 8'));
+  assert.ok(!result.includes('내 영작: Draft 1'));
+  assert.ok(!result.includes('2026-12-30'));
+  assert.ok(result.includes('읽기 확인 전'));
+  assert.ok(result.includes('완료 (2026-12-17)'));
+  assert.ok(result.includes('margin'));
+  assert.equal(buildFollowupPrompt('high2', history, '2026-12-23'), '');
+  assert.equal(buildFollowupPrompt('business-advanced', {}, '2026-12-23'), '');
+  assert.equal(JSON.stringify(history), snapshot);
 });
