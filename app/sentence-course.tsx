@@ -10,7 +10,7 @@ import { canRequestCorrection, englishWords, qualifiesForWriting } from '@/lib/s
 import { findRecallDay } from '@/lib/course-recall';
 import { compareSentences, type SentencePart } from '@/lib/sentence-diff';
 import { useEffect, useRef, useState } from 'react';
-import { findCourseLesson, getCourseDay, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type RecallEvent, type StudySentence } from '@/lib/course-learning';
+import { findCourseLesson, getCourseDay, upcomingCourseLessons, type CourseFeedback, type CourseHistory, type CourseId, type CourseRecord, type RecallEvent, type StudySentence } from '@/lib/course-learning';
 
 type Props = {
   course: CourseId;
@@ -29,7 +29,9 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
   const [reviewDay, setReviewDay] = useState<number>();
   const [revisingDay, setRevisingDay] = useState<number>();
   const { latest, sunday, day, canStart } = getCourseDay(history, date);
-  const activeDay = reviewDay ?? (canStart || latest === 0 ? day : latest);
+  const todayDay = canStart || latest === 0 ? day : latest;
+  const activeDay = reviewDay ?? todayDay;
+  const upcoming = selfStudy ? upcomingCourseLessons(course, todayDay) : [];
   const lesson = findCourseLesson(course, activeDay);
   const saved = history[activeDay];
   const canRevise = Boolean(earnsRewards && !writingAward && lesson && saved && saved.date === date &&
@@ -50,6 +52,16 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
           <span className="subtle">하루 한 단어</span>
         </div>
         <CourseWord key={lesson.day} course={course} lesson={lesson} />
+        {upcoming.length > 0 ? <details className="panel course-summary" key={course}>
+          <summary><strong>다음 일주일 단어 미리보기 ({upcoming.length}개)</strong></summary>
+          <p>월~토 기준 다음 학습 단어예요. 미리 봐도 학습 진도와 완료 기록은 바뀌지 않아요.</p>
+          <ol className="course-preview-list">
+            {upcoming.map(entry => <li key={entry.day}>
+              <span className="subtle">{entry.day}회 </span><strong lang="en">{entry.word}</strong><br />
+              <span>{entry.meaning}</span>
+            </li>)}
+          </ol>
+        </details> : null}
         <div className="section-heading space-top">
           <span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2>
         </div>

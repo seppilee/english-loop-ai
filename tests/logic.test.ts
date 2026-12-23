@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { addHint, canRequestCorrection, earnedForDay, englishWords, hintCost, qualifiesForWriting } from '../lib/study-rewards';
 import { lessonFor, lessons, normalizeSentence, todayKst } from '../lib/lesson';
-import { findCourseLesson, getCourseDay, type CourseHistory } from '../lib/course-learning';
+import { findCourseLesson, getCourseDay, upcomingCourseLessons, type CourseHistory } from '../lib/course-learning';
 import { COURSE_LENGTH, courseHistoryKey, courseIds, isBusinessCourse, isCourseId } from '../lib/course-catalog';
 import { findRecallDay, recordRecallEvent } from '../lib/course-recall';
 import { businessProgress } from '../lib/business-study';
@@ -105,4 +105,15 @@ test('샘플 단어 음원 20개 존재', () => {
 test('오늘의 단어는 날짜가 바뀌면 바뀌어야 함', () => {
   assert.match(todayKst(), /^\d{4}-\d{2}-\d{2}$/);
   assert.notEqual(lessonFor('2026-12-07').word, lessonFor('2026-12-08').word);
+});
+
+test('비즈니스 과정 다음 일주일 미리보기는 6회, 끝에서 잘리고 학습 잠금을 변경하지 않음', () => {
+  const history: CourseHistory = { 1: rec('2026-12-23', { selfCheckedOn: '2026-12-23' }) };
+  const before = JSON.stringify(history);
+  const course = 'business-advanced';
+  assert.deepEqual(upcomingCourseLessons(course, 1).map(x => x.day), [2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(upcomingCourseLessons(course, 22).map(x => x.day), [23, 24]);
+  assert.deepEqual(upcomingCourseLessons(course, 24), []);
+  assert.equal(JSON.stringify(history), before);
+  assert.equal(getCourseDay(history, '2026-12-23').canStart, false);
 });

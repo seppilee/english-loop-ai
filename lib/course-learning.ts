@@ -36,3 +36,13 @@ export function getCourseDay(history: CourseHistory, date: string) {
   const doneToday = latest > 0 && history[latest].date === date;
   return { latest, sunday, day: latest + 1, canStart: !sunday && !doneToday && latest < COURSE_LENGTH };
 }
+
+// 월~토 6회 분량의 미리보기. 학습 기록이나 보상에는 영향을 주지 않는다.
+export function upcomingCourseLessons(course: CourseId, currentDay: number) {
+  const upcoming = [];
+  for (let day = currentDay + 1; day <= Math.min(currentDay + 6, COURSE_LENGTH); day++) {
+    const lesson = findCourseLesson(course, day);
+    if (lesson) upcoming.push(lesson);
+  }
+  return upcoming;
+}
