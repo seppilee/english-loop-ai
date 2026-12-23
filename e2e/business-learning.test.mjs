@@ -18,9 +18,13 @@ before(async () => {
     if (i === 59) throw new Error('Test server did not start');
     await new Promise(resolve => setTimeout(resolve, 500));
   }
+  // Linux CI and Vercel use the locked, packaged browser; no external browser download.
+  const packaged = !process.env.E2E_CHROMIUM_PATH && process.platform === 'linux'
+    ? (await import('@sparticuz/chromium')).default : undefined;
+  const executablePath = process.env.E2E_CHROMIUM_PATH || await packaged?.executablePath();
   browser = await chromium.launch({
     headless: true,
-    ...(process.env.E2E_CHROMIUM_PATH ? { executablePath: process.env.E2E_CHROMIUM_PATH } : {}),
+    ...(executablePath ? { executablePath } : {}),
   });
 });
 

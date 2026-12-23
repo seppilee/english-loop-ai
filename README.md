@@ -50,7 +50,7 @@ Sample words and examples use bundled US English MP3s generated with the [Kokoro
 ## Verification and delivery
 
 - `npm test`: deterministic unit tests for study, review, vocabulary, audio and rewards.
-- `npm run build`: runs the unit tests before the Next.js production build.
-- `npx playwright install --with-deps chromium` then `npm run test:e2e`: mobile Chromium tests against the locally built site. Uses synthetic, intercepted correction and sync responses; makes no external AI calls and writes no production data.
-- GitHub Actions runs build + browser tests on pull requests and main pushes. Open a PR and wait for **English Loop quality / test** to pass before merging to main. Vercel then automatically deploys; the build's unit tests are a separate gate. Without a required GitHub check rule, direct pushes can bypass the PR browser test gate.
+- `npm run build`: runs the unit tests before the Next.js production build and the browser tests afterward; any failure stops the build/deployment.
+- `npm run test:e2e` (on macOS first run `npx playwright install chromium`): mobile Chromium tests against the locally built site. Uses synthetic, intercepted correction and sync responses; makes no external AI calls and writes no production data.
+- GitHub Actions runs build + browser tests on pull requests and main pushes. Open a PR and wait for **English Loop quality / test** to pass before merging to main. Vercel then automatically builds and deploys, again running both test suites in its build. Linux CI and Vercel use the locked bundled headless browser, without a separate browser download.
 - For local Chromium already installed, use `E2E_CHROMIUM_PATH=/path/to/chromium npm run test:e2e`.
