@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { lessons } from '@/lib/lesson';
 import { canRequestCorrection } from '@/lib/study-rewards';
+import { safeExplanation } from '@/lib/explanation';
+import { allowRequest } from '@/lib/rate-limit';
 import { findCourseLesson, isCourseId, type StudySentence } from '@/lib/course-learning';
 
 export const runtime = 'nodejs';
@@ -78,6 +80,11 @@ export async function POST(req: NextRequest) {
     }, { status: 503 });
   }
 
+  const client = req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  if (!allowRequest(client)) {
+    return NextResponse.json({ error: '교정 요청이 많아요. 잠시 후 다시 시도해 주세요.' }, { status: 429 });
+  }
+
   const timeout = AbortSignal.timeout(18_000);
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -96,7 +103,7 @@ export async function POST(req: NextRequest) {
         messages: [
           {
             role: 'system',
-            content: systemPrompt,
+            content: `${systemPrompt} Write the explanation field in Korean (Hangul). Mention only changes that actually appear in the corrected sentence; if nothing changed, say so.`,
           },
           {
             role: 'user',
@@ -126,7 +133,8 @@ export async function POST(req: NextRequest) {
       throw new Error('Invalid correction response');
     }
 
-    const { corrected, natural, korean, explanation } = parsed;
+    const { corrected, natural, korean } = parsed;
+    const explanation = safeExplanation(sentence, corrected, parsed.explanation);
     if (!courseLesson) return NextResponse.json({ corrected, natural, korean, explanation });
 
     const { exampleOne, exampleTwo, reviewOne, reviewTwo } = parsed;

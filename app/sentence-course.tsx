@@ -3,6 +3,7 @@
 import { PenLine } from 'lucide-react';
 import { buildFollowupPrompt } from '@/lib/ai-followup';
 import { WordCard } from './word-card';
+import { AiTutor } from './ai-tutor';
 import { clipUrl, preloadClip } from '@/lib/audio-clips';
 import { lessons, normalizeSentence } from '@/lib/lesson';
 import { courseCatalog, COURSE_LENGTH, COURSE_SENTENCES, isBusinessCourse } from '@/lib/course-catalog';
@@ -95,6 +96,7 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
             />
           : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
         {saved ? <CourseSentences course={course} result={saved} /> : null}
+        {saved && !revising ? <AiTutor key={`${course}-${activeDay}-${saved.draft}`} course={course} day={activeDay} sentence={saved.draft} corrected={saved.corrected.english} /> : null}
         {selfStudy && saved ? <SelfCheck key={activeDay} saved={saved} onComplete={() => onComplete(activeDay)} /> : null}
       </> : null}
       <div className="panel course-summary">
