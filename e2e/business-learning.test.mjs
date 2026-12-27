@@ -68,6 +68,14 @@ test('비즈니스 고급: 과정 선택 → 교정 → 완료 → 미리보기 
     await page.getByRole('button', { name: '과정 열기', exact: true }).click();
     await page.locator('#course-draft').fill('We made a counteroffer to the supplier.');
     await page.getByRole('button', { name: 'AI 교정과 예문 받기' }).click();
+    await page.route('**/api/tutor', async route => {
+      const data = route.request().postDataJSON();
+      assert.equal(data.corrected, 'We made a counteroffer to the supplier.');
+      assert.equal(data.messages.length, 1);
+      await route.fulfill({ json: { reply: '관사 a가 필요해요.' } });
+    });
+    await page.getByRole('button', { name: '왜 이렇게 고쳤어요?' }).click();
+    await page.getByText('관사 a가 필요해요.').waitFor();
     await page.getByRole('button', { name: '읽고 학습 완료' }).click();
     await page.getByText('학습 완료 · 2026-12-23', { exact: true }).waitFor();
     await page.getByText('AI 복습 이어가기 · ChatGPT / Claude', { exact: true }).click();
