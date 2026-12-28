@@ -214,3 +214,71 @@ test('단어 레슨 02~11: 홈 링크 → 15개 음성 → 채점 → 모바일 
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('이야기 레슨: 홈 링크 → 방 4개 → 암호 → 결말 → 새로고침 후 유지', { timeout: 90000 }, async () => {
+  const { context, page } = await makePage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  // Every play button on screen has a real, decodable MP3 behind it.
+  const checkClips = async count => {
+    const lengths = await page.evaluate(async () => {
+      const ctx = new AudioContext();
+      try {
+        return await Promise.all([...document.querySelectorAll('[data-clip]')].map(async button => {
+          const response = await fetch(`/audio/story/v1/escape/${button.dataset.clip}.mp3`);
+          return response.ok ? (await ctx.decodeAudioData(await response.arrayBuffer())).duration : 0;
+        }));
+      } finally { await ctx.close(); }
+    });
+    assert.equal(lengths.length, count);
+    assert.ok(lengths.every(s => s > 0.4 && s < 30), String(lengths));
+  };
+  await page.goto(base);
+  await page.getByRole('link', { name: /한밤의 학교 탈출/ }).click();
+  await page.waitForURL('**/story/escape');
+  await page.getByRole('button', { name: 'notice 듣기' }).click();
+  await page.waitForFunction(() => document.querySelector('audio').currentTime > 0);
+  assert.equal(await page.getByRole('button', { name: /정문/ }).isDisabled(), true);
+  const answers = [
+    ['a clock', ['I found', 'a key', 'behind', 'the clock.'], '음악실로 가기'],
+    ['a piano', ['When I pressed', 'the lowest key,', 'a drawer', 'slid open.'], '과학실로 가기'],
+    ['a hole', ['There was', 'a small hole', 'in the wall', 'behind the poster.'], '미술실로 가기'],
+    ['a candle', ['When I lit', 'the candle,', 'a number appeared', 'on the wall.'], '정문으로 가기'],
+  ];
+  await page.getByRole('button', { name: 'a mirror' }).click();
+  await page.getByText('아니에요.').waitFor();
+  assert.equal(await page.getByText('문장을 완성하면').count(), 0);
+  for (const [thing, tiles, next] of answers) {
+    await page.getByRole('button', { name: thing }).click();
+    // A wrong order does not open the room.
+    if (thing === 'a clock') {
+      for (const tile of [...tiles].reverse()) await page.getByRole('button', { name: tile, exact: true }).click();
+      await page.getByText('순서가 달라요').waitFor();
+      assert.equal(await page.getByRole('button', { name: next }).count(), 0);
+      for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '하나 지우기' }).click();
+    }
+    for (const tile of tiles) await page.getByRole('button', { name: tile, exact: true }).click();
+    await page.getByRole('button', { name: next }).waitFor();
+    await checkClips(12);
+    assert.equal(await fits(), true, thing);
+    await page.getByRole('button', { name: next }).click();
+  }
+  for (const digit of '3719') await page.getByRole('button', { name: digit, exact: true }).click();
+  await page.getByText('문이 열리지 않아요').waitFor();
+  await page.getByRole('button', { name: '지우기', exact: true }).click();
+  for (const digit of '7319') await page.getByRole('button', { name: digit, exact: true }).click();
+  await page.getByText('"Happy birthday!" my friends shouted.').waitFor();
+  await checkClips(13);
+  await page.reload();
+  await page.getByText('"Happy birthday!" my friends shouted.').waitFor();
+  assert.equal(await page.locator('textarea').count(), 5);
+  await page.getByRole('button', { name: /^알아채다/ }).click();
+  await page.getByRole('button', { name: '알아채다 notice' }).waitFor();
+  assert.equal(await fits(), true);
+  await page.getByRole('button', { name: '처음부터 다시 하기' }).click();
+  await page.getByRole('heading', { name: /도서관/ }).waitFor();
+  assert.equal(await page.getByRole('button', { name: /음악실/ }).isDisabled(), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

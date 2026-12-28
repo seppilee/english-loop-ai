@@ -526,6 +526,9 @@ export default function Home(){
        <div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div>
       </>}
       </>}
+      {!selfStudy&&section==='learn'?<a className="story-entry" href="/story/escape">
+       <span>이야기로 배우기</span><strong>한밤의 학교 탈출</strong><small>영어 수수께끼를 풀며 표현 15개를 익히는 방탈출 이야기</small>
+      </a>:null}
       {!selfStudy&&section==='learn'?<a className="vocabulary-entry" href="/vocabulary/protest">
        <span>Vocabulary 01</span><strong>protest</strong><small>한 단어를 중학교 문장에서 전문가 문장까지 키워 보세요.</small>
       </a>:null}

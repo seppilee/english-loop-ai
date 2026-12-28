@@ -1,7 +1,7 @@
 """Generate lesson MP3s with Kokoro-82M (voice af_heart), 24 kHz mono, 64 kbps.
 
   pip install kokoro-onnx soundfile      # plus kokoro-v1.0.onnx and voices-v1.0.bin
-  node scripts/vocabulary/clips.mjs | python scripts/vocabulary/audio.py MODEL_DIR [--check]
+  node scripts/vocabulary/clips.mjs | python scripts/vocabulary/audio.py MODEL_DIR [--check] [--out DIR]
 
 Homographs are tagged in the lesson text (record@n / record@v). Each tag forces the
 matching stress, because the phonemizer guesses noun or verb wrong in some sentences.
@@ -52,6 +52,8 @@ def main():
     models, check = Path(sys.argv[1]), '--check' in sys.argv
     kokoro = Kokoro(str(models / 'kokoro-v1.0.onnx'), str(models / 'voices-v1.0.bin'))
     out = Path(__file__).resolve().parents[2] / 'public/audio/vocabulary/v1'
+    if '--out' in sys.argv:
+        out = Path(sys.argv[sys.argv.index('--out') + 1])
 
     def clip(job):
         word, name, text, ipa = job

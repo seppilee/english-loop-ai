@@ -32,6 +32,8 @@ Sample words and examples use bundled US English MP3s generated with the [Kokoro
 
 Vocabulary lessons 02 to 11 (`/vocabulary/project` and so on) are generated from `scripts/vocabulary/words/*.mjs`. After editing one, run `npm run vocabulary`. If its spoken sentences changed, also regenerate the MP3s in `public/audio/vocabulary/v1` with `scripts/vocabulary/audio.py` (instructions are at the top of that file).
 
+The escape-room story lesson (`/story/escape`) keeps all its text in `lib/escape-story.ts`. If its English changes, regenerate the MP3s in `public/audio/story/v1` with the command at the top of `scripts/story/clips.ts`.
+
 Automated KakaoTalk messaging is **not** implemented; users can copy the generated message.
 
 ## Reward rules
