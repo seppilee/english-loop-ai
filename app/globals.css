@@ -148,3 +148,9 @@
 .legal { max-width: 760px; margin: 0 auto; padding: 32px 20px; line-height: 1.8; overflow-wrap: anywhere; }
 .legal h1 { font-size: 26px; }
 .legal h2 { font-size: 16px; margin-top: 28px; }
+
+.vocabulary-entry { display: grid; gap: 4px; margin-top: 32px; padding: 22px 24px 92px; border-radius: 18px; color: #1d1a2b; text-decoration: none; word-break: keep-all; background: radial-gradient(ellipse 110% 44px at 20% 100%, #c2004d 99%, transparent 100%) bottom / 100% 74px no-repeat, radial-gradient(ellipse 80% 70px at 100% 100%, #ffc70f 99%, transparent 100%) bottom / 100% 74px no-repeat, #6cbcfb; }
+.vocabulary-entry span { font-weight: 800; }
+.vocabulary-entry strong { font: 800 34px/1.1 'DM Sans', sans-serif; }
+.vocabulary-entry small { font-size: 14px; line-height: 1.5; }
+.vocabulary-entry:focus-visible { outline: 3px solid #172445; outline-offset: 3px; }
