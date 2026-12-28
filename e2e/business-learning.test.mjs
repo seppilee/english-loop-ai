@@ -134,3 +134,19 @@ test('AI 교정 오류는 완료·저장하지 않으며 학생 과정에는 미
     assert.equal(await page.locator('.course-preview-list').count(), 0);
   } finally { await context.close(); }
 });
+
+test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout: 60000 }, async () => {
+  const { context, page } = await makePage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base);
+  await page.getByRole('link', { name: /Vocabulary 01/ }).click();
+  await page.waitForURL('**/vocabulary/protest');
+  assert.equal(await page.locator('#steps li').count(), 6);
+  assert.equal(await page.locator('#pick fieldset, #write textarea').count(), 18);
+  await page.getByLabel('complained').first().check();
+  assert.match(await page.locator('#fb1').textContent(), /맞았습니다/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

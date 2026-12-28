@@ -525,6 +525,9 @@ export default function Home(){
        <div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 적립금 내역 복사</button></div>
       </>}
       </>}
+      {!selfStudy&&section==='learn'?<a className="vocabulary-entry" href="/vocabulary/protest">
+       <span>Vocabulary 01</span><strong>protest</strong><small>한 단어를 중학교 문장에서 전문가 문장까지 키워 보세요.</small>
+      </a>:null}
       <SiteFooter/>
     </div>
     {person?<div className="mobile-nav">{nav.map(item=><button key={item.key} className={section===item.key?'selected':''} onClick={()=>setSection(item.key)}><item.icon size={20}/><small>{item.label}</small></button>)}</div>:null}
