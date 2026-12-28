@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     return [{ source: '/audio/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }];
   },
   async rewrites() {
-    return [{ source: '/vocabulary/protest', destination: '/vocabulary/protest.html' }];
+    return [{ source: '/vocabulary/:word([a-z]+)', destination: '/vocabulary/:word.html' }];
   },
   outputFileTracingIncludes: {
     '/api/pronunciation': ['./assets/course-audio/*.bin'],

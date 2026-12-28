@@ -1,5 +1,6 @@
 'use client';
 import { PastPractice } from './past-practice';
+import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { practiceMode } from '@/lib/practice-window';
 import { SiteFooter } from './site-footer';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -528,6 +529,10 @@ export default function Home(){
       {!selfStudy&&section==='learn'?<a className="vocabulary-entry" href="/vocabulary/protest">
        <span>Vocabulary 01</span><strong>protest</strong><small>한 단어를 중학교 문장에서 전문가 문장까지 키워 보세요.</small>
       </a>:null}
+      {!selfStudy&&section==='learn'?<nav className="vocabulary-list" aria-label="명사와 동사로 배우는 단어">
+       <h3>명사와 동사, 강세가 바뀌는 단어</h3>
+       <ul>{vocabularyLessons.map(lesson=><li key={lesson.word}><a href={`/vocabulary/${lesson.word}`}><span>{lesson.no}</span><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul>
+      </nav>:null}
       <SiteFooter/>
     </div>
     {person?<div className="mobile-nav">{nav.map(item=><button key={item.key} className={section===item.key?'selected':''} onClick={()=>setSection(item.key)}><item.icon size={20}/><small>{item.label}</small></button>)}</div>:null}
