@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "vocabulary": "node scripts/vocabulary/build.mjs",
     "lint": "eslint .",
     "prebuild": "npm test",
     "test:e2e": "node --test e2e/*.test.mjs",

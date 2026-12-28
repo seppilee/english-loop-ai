@@ -154,3 +154,11 @@
 .vocabulary-entry strong { font: 800 34px/1.1 'DM Sans', sans-serif; }
 .vocabulary-entry small { font-size: 14px; line-height: 1.5; }
 .vocabulary-entry:focus-visible { outline: 3px solid #172445; outline-offset: 3px; }
+.vocabulary-list { margin-top: 24px; word-break: keep-all; }
+.vocabulary-list h3 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+.vocabulary-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.vocabulary-list a { display: grid; gap: 2px; height: 100%; padding: 14px 16px; border-radius: 14px; color: #1d1a2b; text-decoration: none; background: #d9eeff; }
+.vocabulary-list span { font-size: 13px; font-weight: 700; }
+.vocabulary-list strong { font-size: 20px; line-height: 1.2; }
+.vocabulary-list small { font-size: 13px; line-height: 1.5; }
+.vocabulary-list a:focus-visible { outline: 3px solid #172445; outline-offset: 3px; }

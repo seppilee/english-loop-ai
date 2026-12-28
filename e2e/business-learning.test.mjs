@@ -1,6 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const port = 3816;
@@ -170,6 +171,46 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   await page.getByLabel('complained').first().check();
   assert.match(await page.locator('#fb1').textContent(), /맞았습니다/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+const vocabulary = readdirSync(new URL('../scripts/vocabulary/words/', import.meta.url)).map(f => f.replace('.mjs', '')).sort();
+
+test('단어 레슨 02~11: 홈 링크 → 15개 음성 → 채점 → 모바일 폭', { timeout: 120000 }, async () => {
+  const { context, page } = await makePage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base);
+  assert.equal(await page.locator('.vocabulary-list a').count(), vocabulary.length);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.locator('.vocabulary-list a', { hasText: 'project' }).click();
+  await page.waitForURL('**/vocabulary/project');
+  for (const word of vocabulary) {
+    await page.goto(`${base}/vocabulary/${word}`);
+    assert.equal(await page.locator('#steps li').count(), 6, word);
+    assert.equal(await page.locator('#read li').count(), 5, word);
+    assert.equal(await page.locator('#pick fieldset, #write textarea').count(), 18, word);
+    // Every button has a real, decodable MP3 behind it.
+    const lengths = await page.evaluate(async () => {
+      const ctx = new AudioContext();
+      try {
+        return await Promise.all([...document.querySelectorAll('[data-audio]')].map(async button => {
+          const response = await fetch(`/audio/vocabulary/v1/${document.body.dataset.word}/${button.dataset.audio}.mp3`);
+          return response.ok ? (await ctx.decodeAudioData(await response.arrayBuffer())).duration : 0;
+        }));
+      } finally { await ctx.close(); }
+    });
+    assert.equal(lengths.length, 15, word);
+    assert.ok(lengths.every(s => s > 0.6 && s < 30), `${word}: ${lengths}`);
+    await page.getByRole('button', { name: `동사 ${word} 듣기` }).click();
+    await page.waitForFunction(() => document.querySelector('#lesson-audio').currentTime > 0);
+    // Choosing every marked answer scores 10 out of 10.
+    for (const question of await page.locator('#pick fieldset').all())
+      await question.locator(`input[value="${await question.getAttribute('data-answer')}"]`).check();
+    assert.match(await page.locator('#score').textContent(), /10문제를 풀어 10개/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, word);
+  }
   assert.deepEqual(errors, []);
   await context.close();
 });
