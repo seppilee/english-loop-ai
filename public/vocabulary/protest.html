@@ -43,6 +43,7 @@ nav a:hover{text-decoration:underline}
 .beat .l{width:140px;height:140px;font-size:34px;background:var(--orange)}.beat .s{width:78px;height:78px;font-size:19px;background:var(--sky)}
 .beat p{margin:10px auto 12px}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin:0;padding:0;list-style:none}
@@ -105,8 +106,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 <section class="band" id="sound"><h2>protest는 두 박자</h2>
 <p>‘프-로-테-스-트’ 다섯 박자가 아닙니다. 손뼉을 두 번만 치고, 큰 동그라미에서 힘을 주세요.</p>
 <div class="beats">
-<div class="beat"><div><span class="l">PRO</span><span class="s">test</span></div><p><b>명사</b> 앞을 세게</p><p lang="en">They held a protest.</p></div>
-<div class="beat"><div><span class="s">pro</span><span class="l">TEST</span></div><p><b>동사</b> 뒤를 세게</p><p lang="en">They will protest tomorrow.</p></div></div>
+<div class="beat"><div><span class="l">PRO</span><span class="s">test</span></div><p><b>명사</b> 앞을 세게</p><button type="button" data-audio="noun-word" aria-label="명사 protest 듣기">단어 듣기</button><p lang="en">They held a protest.</p><button type="button" data-audio="noun-example" aria-label="명사 예문 듣기">예문 듣기</button></div>
+<div class="beat"><div><span class="s">pro</span><span class="l">TEST</span></div><p><b>동사</b> 뒤를 세게</p><button type="button" data-audio="verb-word" aria-label="동사 protest 듣기">단어 듣기</button><p lang="en">They will protest tomorrow.</p><button type="button" data-audio="verb-example" aria-label="동사 예문 듣기">예문 듣기</button></div></div>
 <h3>한국인이 어려워하는 소리</h3>
 <ul class="fix">
 <li><b>첫소리 pr</b>p와 r 사이에 ‘으’를 넣지 않습니다. 입술을 둥글게 모은 채 p를 터뜨리며 바로 r로 갑니다.</li>
@@ -118,6 +119,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 <p style="margin-top:22px">protest against는 끝소리 t가 뒤의 a로 넘어가 ‘테스 터겐스트’처럼 붙습니다.</p>
 <h3>소리 내어 읽기</h3><p>노란 글자는 크고 길게, 나머지는 작고 빠르게 읽으세요.</p>
 <ul class="read" id="read"></ul>
+<p style="margin-top:14px">미국식 영어로 미리 제작한 음성을 재생합니다. 기기의 기본 읽어주기 음성은 사용하지 않습니다.</p><p id="audio-status" role="status" aria-live="polite"></p><audio id="lesson-audio" preload="none"></audio>
 <h3>혼자 교정하는 순서</h3>
 <p>명사와 동사의 실제 발음은 <a href="https://www.oxfordlearnersdictionaries.com/us/definition/english/protest_1">Oxford 명사</a>와 <a href="https://www.oxfordlearnersdictionaries.com/us/definition/english/protest_2">Oxford 동사</a>에서 세 번씩 확인하세요. 손뼉을 두 번 치며 읽습니다. 마지막 문장을 휴대폰으로 녹음한 뒤, 사전 소리와 번갈아 들으며 박자가 두 개인지, 강세 위치가 맞는지만 확인합니다.</p>
 <div class="note"><b>선생님 노트: 강세</b>record, permit, increase, object도 명사는 앞, 동사는 뒤가 기본입니다. 묶어서 읽게 해 주세요. 다만 protest는 동사도 앞에 강세를 두는 원어민이 있어 사전에 두 발음이 모두 실려 있습니다.</div></section>
@@ -178,6 +180,13 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 <p>어원: <a href="https://www.etymonline.com/word/Test">test</a>, <a href="https://www.etymonline.com/word/Protestant">Protestant</a></p>
 <p style="margin-top:20px"><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · © 2026 English Loop AI</p></div></section>
 
+<script src="/vocabulary/audio/protest-us-v1-1.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-2.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-3.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-4.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-5.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-6.js"></script>
+<script src="/vocabulary/audio/protest-us-v1-7.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -202,7 +211,7 @@ hill('M0 590C300 540 820 545 1200 602V640H0Z','#c2004d');
 // reading
 const reads=[['a *PRO*test / a *PEACE*ful *PRO*test','a protest. a peaceful protest.'],['to pro*TEST* / to pro*TEST* a*GAINST* it','to protest. to protest against it.'],['They pro*TEST*ed a*GAINST* the *RULE*.','They protested against the rule.'],['*STU*dents *STAGED* a *PEACE*ful *PRO*test.','Students staged a peaceful protest.'],['The people who pro*TEST* to*DAY* *OR*ganized the *LAST* *PRO*test.','The people who protest today organized the last protest.']];
 const hi=(s,t)=>s.replace(/\*(.+?)\*/g,`<${t}>$1</${t}>`);
-$('read').innerHTML=reads.map(r=>`<li><span lang="en">${hi(r[0],'b')}</span></li>`).join('');
+$('read').innerHTML=reads.map((r,i)=>`<li><span lang="en">${hi(r[0],'b')}</span><button type="button" data-audio="read-${i+1}" aria-label="읽기 예문 ${i+1} 듣기">듣기</button></li>`).join('');
 // bars
 const groups=[['동사 protest + 전치사',[['against',37.9],['in',5.1],['at',4.5],['to',3.6],['about',3]]],['명사 protest + 전치사',[['against',88.8],['in',36.5],['of',27.9],['at',20.4]]],['형용사 + protest',[['political',15.2],['social',14],['public',10.6],['peaceful',7.7],['popular',6.2]]],['protest + 명사',[['movement(s)',38.2],['march(es)',12.5],['action(s)',8.3],['events',5.3],['groups',4.8]]],['동사 + a protest',[['staged',1.4],['organized',1.2],['lodged',.9],['led',.7],['held',.6]]],['통째로 외울 표현',[['in protest',127.8,'항의의 표시로'],['without protest',13,'순순히'],['under protest',6.8,'마지못해'],['a storm of protest',3.7,'빗발치는 항의'],['a wave of protest',2,'항의의 물결']]]];
 const hues=['#c2004d','#12695a','#2f48bd','#ff8a2b','#8fbb3c','#ffc70f'];
@@ -214,7 +223,7 @@ const steps=[['중학교','Students *protested*.','학생들이 항의했다.','
 ['고등학교','Hundreds of students *who felt ignored* staged a peaceful protest against the new phone rule, *demanding that their voices be heard*.','무시당했다고 느낀 수백 명의 학생이 새 휴대폰 규칙에 반대하는 평화 시위를 벌이며, 자신들의 목소리를 들어 달라고 요구했다.','관계대명사절 + 분사구문 + demand that절의 동사원형'],
 ['대학교','*Although the principal insisted that the new phone rule would improve grades, the decision met with a storm of protest* from students, *hundreds of whom walked out of class in protest*.','교장은 새 휴대폰 규칙이 성적을 올려 줄 것이라고 주장했지만, 그 결정은 학생들의 빗발치는 항의에 부딪혔고 그중 수백 명은 항의의 표시로 수업을 거부하고 나갔다.','짝꿍 a storm of protest, in protest. 양보절 + ‘수량 of whom’ 관계절'],
 ['전문가','*What began as* a peaceful protest against *a single* phone rule *has grown into a nationwide protest movement, forcing policymakers to reconsider how much say students should have in the decisions that affect them*.','휴대폰 규칙 하나에 반대하는 평화 시위로 시작된 일이 전국적인 시위 운동으로 번지면서, 정책 입안자들은 학생들이 자신에게 영향을 주는 결정에 얼마나 발언권을 가져야 하는지 다시 생각할 수밖에 없게 되었다.','짝꿍 protest movement, have a say in. what절 주어 + 현재완료 + 분사구문 + 간접의문문']];
-$('steps').innerHTML=steps.map((s,i)=>`<li><div class="top"><span>${i+1}계단, ${s[0]}</span></div><p class="en" lang="en">${hi(s[1],'mark')}</p><p>${s[2]}</p><p class="g">${s[3]}</p></li>`).join('');
+$('steps').innerHTML=steps.map((s,i)=>`<li><div class="top"><span>${i+1}계단, ${s[0]}</span><button type="button" data-audio="step-${i+1}" aria-label="${i+1}계단 문장 듣기">듣기</button></div><p class="en" lang="en">${hi(s[1],'mark')}</p><p>${s[2]}</p><p class="g">${s[3]}</p></li>`).join('');
 // quiz
 const W=['complained','demonstrated','object','oppose','protest'];
 const pick=[[1,'My brother ____ that the soup was cold.',W,0,'일상적인 불평, 뒤에 that절'],[2,'Many parents ____ to raising the school fee.',W,2,'object to + 동명사'],[3,'Most villagers ____ the plan to build a dam.',W,3,'전치사 없이 목적어'],[4,'Thousands of people ____ in the streets against the war.',W,1,'거리에 모여 시위'],[5,'The coach resigned in ____.',W,4,'in protest: 항의의 표시로'],[6,'The suspect protested his innocence.',['무죄에 항의했다','결백을 주장했다'],1,'protest one’s innocence'],[7,'She signed the paper under protest.',['마지못해','시위 도중에'],0,'under protest'],[8,'The protest lasted three hours. 강세는?',['PROtest','proTEST'],0,'명사는 앞에 강세'],[17,'Students ____ a peaceful protest in front of the school.',['staged','did'],0,'stage a protest: 시위를 벌이다'],[18,'The new tax met with a storm ____ protest.',['of','against'],0,'a storm of protest: 빗발치는 항의']];
@@ -223,6 +232,25 @@ const write=[['틀린 곳을 고치세요: We oppose against the new rule.','We 
 $('write').innerHTML=write.map(([q,a,e],i)=>`<div class="write"><label for="w${i}">${i+11}. ${q}</label><textarea id="w${i}" rows="2" lang="en" spellcheck="false"></textarea><details><summary>정답 보기</summary><p><b lang="en">${a}</b><br>${e}</p></details></div>`).join('');
 $('pick').addEventListener('change',()=>{let done=0,ok=0;for(const [n,,o,a,e] of pick){const c=document.querySelector(`[name=q${n}]:checked`);if(!c)continue;done++;const y=+c.value===a,f=$('fb'+n);ok+=y;f.className='fb '+(y?'y':'n');f.textContent=y?'맞았습니다. '+e:'다시 골라 보세요.'}$('score').textContent=`${done}문제를 풀어 ${ok}개 맞혔습니다.`});
 
+
+// Pre-recorded MP3 playback only. No browser/device speech synthesis.
+const player=$('lesson-audio'), status=$('audio-status'), clips=window.PROTEST_AUDIO||{};
+let active=null;
+function resetAudio(){if(active){active.textContent=active.dataset.label;active.setAttribute('aria-pressed','false');active=null}}
+for(const button of document.querySelectorAll('[data-audio]')){
+ button.dataset.label=button.textContent;button.setAttribute('aria-pressed','false');
+ if(!clips[button.dataset.audio])button.disabled=true;
+ button.addEventListener('click',()=>{
+  if(active===button&&!player.paused){player.pause();resetAudio();status.textContent='';return}
+  player.pause();resetAudio();status.textContent='';
+  if(!clips[button.dataset.audio])return;
+  active=button;button.textContent='정지';button.setAttribute('aria-pressed','true');
+  player.src='data:audio/mpeg;base64,'+clips[button.dataset.audio];
+  player.play().catch(()=>{if(active===button){resetAudio();status.textContent='음성을 재생하지 못했습니다. 다시 눌러 주세요.'}});
+ });
+}
+player.addEventListener('ended',()=>{resetAudio();status.textContent=''});
+player.addEventListener('error',()=>{resetAudio();status.textContent='음성을 재생하지 못했습니다. 사전 발음을 확인해 주세요.'});
 }
 </script>
 </body></html>
