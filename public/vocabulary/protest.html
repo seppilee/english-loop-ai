@@ -223,5 +223,6 @@ const write=[['틀린 곳을 고치세요: We oppose against the new rule.','We 
 $('write').innerHTML=write.map(([q,a,e],i)=>`<div class="write"><label for="w${i}">${i+11}. ${q}</label><textarea id="w${i}" rows="2" lang="en" spellcheck="false"></textarea><details><summary>정답 보기</summary><p><b lang="en">${a}</b><br>${e}</p></details></div>`).join('');
 $('pick').addEventListener('change',()=>{let done=0,ok=0;for(const [n,,o,a,e] of pick){const c=document.querySelector(`[name=q${n}]:checked`);if(!c)continue;done++;const y=+c.value===a,f=$('fb'+n);ok+=y;f.className='fb '+(y?'y':'n');f.textContent=y?'맞았습니다. '+e:'다시 골라 보세요.'}$('score').textContent=`${done}문제를 풀어 ${ok}개 맞혔습니다.`});
 
+}
 </script>
 </body></html>
