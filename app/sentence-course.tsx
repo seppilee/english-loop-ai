@@ -97,7 +97,7 @@ export function SentenceCourse({ course, date, history: allHistory, onSave, onRe
           : <p className="note">다음 학습일에 이 단어로 영작을 시작할 수 있어요.</p>}
         {saved ? <CourseSentences course={course} result={saved} /> : null}
         {saved && !revising ? <AiTutor key={`${course}-${activeDay}-${saved.draft}`} course={course} day={activeDay} sentence={saved.draft} corrected={saved.corrected.english} /> : null}
-        {selfStudy && saved ? <SelfCheck key={activeDay} saved={saved} onComplete={() => onComplete(activeDay)} /> : null}
+        {saved ? <SelfCheck key={activeDay} saved={saved} onComplete={() => onComplete(activeDay)} /> : null}
       </> : null}
       <div className="panel course-summary">
         <p>월~토 하루 한 단어 · 4주 24회 · 일요일 복습</p>
@@ -379,10 +379,10 @@ function CourseRecallPractice({ word, record, canOpenHint, selfStudy, onEvent }:
             }}>복습 채점</button>
           </div>
           {word && canOpenHint ? <p id="recall-hint" className="memory-reveal" lang="en" hidden={!showHint}>{word}</p> : null}
-          {selfStudy ? <>
+          {<>
             <button type="button" className="secondary" aria-expanded={showAnswer} onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? '정답 닫기' : '정답 보기'}</button>
             {showAnswer ? <p className="memory-reveal" lang="en">{record.corrected.english}</p> : null}
-          </> : <p className="course-comparison-hint">정답은 보호자 화면에서 확인할 수 있어요.</p>}
+          </>}
           {incorrect ? <p className="message error" role="status">기준 문장과 달라요. 문장 순서를 확인하고 다시 써 보세요.</p> : null}
         </>}
       </div>
@@ -429,7 +429,7 @@ function CourseSentences({ course, result }: { course: CourseId; result: CourseR
         {card(`3. ${labels[1]}`, result.examples[1])}
       </ol>
       <p className="note">{result.explanation}</p>
-      <p>{isBusinessCourse(course) ? '세 문장을 소리 내어 한 번씩 읽어 보세요.' : '세 문장을 보호자 앞에서 읽거나 외운 뒤 확인받으세요.'}</p>
+      <p>세 문장을 소리 내어 한 번씩 읽고 직접 완료를 체크하세요.</p>
       {result.review.length > 0 ? <>
         <h4>이번 주 보너스 복습</h4>
         <ol>{result.review.map((sentence, index) => card(`복습 ${index + 1}`, sentence))}</ol>

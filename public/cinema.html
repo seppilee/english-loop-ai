@@ -1,0 +1,110 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>English Loop · 나만의 영화 영어</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:940px;padding:32px 18px 80px;background:#f7f6f0;color:#193b34;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}header{background:#143f37;color:#fff;border-radius:22px;padding:26px 30px}header b{color:#f2ce92;font-size:13px;letter-spacing:1px}h1{margin:8px 0;font-size:clamp(24px,5vw,34px)}p{margin:6px 0}nav,.tools{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}button,select,input{font:inherit;font-size:14px;border:1px solid #d2dcd5;padding:10px 12px;border-radius:10px;color:inherit;background:#fff;max-width:100%}button,summary,select{cursor:pointer}nav button{flex:auto;padding:10px 6px}button[aria-pressed=true]{background:#196554;color:white}input{flex:1;min-width:135px}h2{font-size:18px;margin:27px 2px 9px}small,#status,footer{font-size:13px;color:#526e65}section{background:white;border:1px solid #dbe3da;border-radius:15px;overflow:hidden}article{display:flex;align-items:start;border-bottom:1px solid #e7ece7}article:last-child{border:none}article button{border:none;background:none;font-size:22px;padding:9px 13px 10px 0;color:#98601e}details{flex:1;min-width:0}summary{display:grid;grid-template-columns:66px 1fr 20px;align-items:center;padding:15px 8px 15px 16px;list-style:none;gap:7px;font-weight:520;font-size:17px;overflow-wrap:anywhere}summary:hover{background:#f2f8f4}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#347461}details[open] summary:after{content:'−'}details div{margin:0 12px 15px 89px;color:#8e4b20}summary small{font-size:12px;font-weight:500}summary b{font-size:13px;color:#146653}#note{background:#f1e9d6;padding:14px;border-radius:12px;font-size:14px}footer{margin-top:30px}a{color:inherit} @media(max-width:560px){body{padding:12px}header{padding:19px}summary{grid-template-columns:48px 1fr 15px;padding:12px 4px 12px 10px;font-size:16px}details div{margin-left:65px}article button{padding-right:8px}select{flex:auto}}
+#player{position:sticky;top:0;background:#f7f6f0;padding:6px 0;z-index:1;align-items:center}#player button,#player select{padding:9px 7px}#player label{font-size:13px}article.playing{background:#fff1ce}article .listen{font-size:16px;color:#155345;padding:15px 4px 15px 12px}
+#continuous{background:#185e50;color:white}header details{padding-top:14px}header p{margin:9px 0;font-size:15px}header summary{display:block;padding:0;font-size:15px}header summary:after{content:' ＋';color:white}header details[open] summary:after{content:' −'}header summary:hover{background:none}#reader[hidden]{display:none}#reader{margin-top:16px}article details div{margin-left:18px}#now{font-size:13px}
+@media(max-width:520px){#player{gap:4px}#player button,#player select{font-size:13px;padding:8px 5px}summary{padding-left:6px;grid-template-columns:40px 1fr 14px}article .listen{padding-left:9px}}
+</style>
+<div id="importer"><a href="/">‹ English Loop</a><h1>나만의 영화 영어</h1><p>저장한 Cinema01.json을 선택하세요. 문장과 음성은 이 기기에서만 열리며 다시 방문할 때 파일을 다시 선택합니다.</p><label>시네마 01 · JSON 파일 선택 <input type="file" id="file" accept=".json"></label><p role="alert" id="error"></p></div><div id="reader" hidden><a href="/">‹ English Loop</a><header><b>ENGLISH LOOP　 /　 CINEMA 01</b><h1><span id="title"></span></h1><p>7일 · 17개 주제 · 148문장 · 개인 학습용</p>
+<details><summary>줄거리와 관전 포인트</summary><p id="story"></p><p id="questions" style="white-space:pre-line"></p></details></header>
+<nav id="days" aria-label="요일 선택"></nav>
+<p id="note"></p>
+<div class="tools">
+<select id="topic" aria-label="주제"><option value="">모든 주제</option></select>
+<select id="sort" aria-label="정렬"><option>주제별 묶기</option><option>전체 빈도순</option><option>전체 짧은 순</option><option>전체 긴 순</option></select>
+<select id="freq" aria-label="빈도"><option>모든 빈도</option><option>1회만</option><option>2회 이상</option></select>
+<input id="q" type=search placeholder="영어 · 한국어 검색" aria-label="문장 검색"></div>
+<div class="tools"><button id="reverse">한국어 보고 말하기</button><button id="all">모두 펼치기</button><button id="fav" aria-pressed=false>★ 복습만</button><button id="clear">초기 화면</button></div>
+<div id="player" class="tools">
+<label>속도 <select id="speed"><option value=".75">0.75×</option><option value=".9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
+<label>반복 <select id="repeat"><option>1</option><option>3</option><option>5</option></select> 회</label>
+<button id="continuous">▶ 연속 듣기</button><button id="stop">■ 정지</button>
+</div><div id="now" role="status"></div>
+<p id="status" aria-live="polite"></p><main></main>
+<footer>미국 영어 학습용 합성 음성 · Kokoro-82M / af_heart<br>횟수는 핵심 표현이 등장한 자막 수입니다. 같은 빈도에서는 영어 단어 수가 적은 문장부터 보여요. 축약형과 하이픈으로 연결된 단어는 한 단어로 셉니다. 별표는 브라우저에서 허용하는 경우 이 기기에 저장됩니다.　<a href="#">맨 위로 ↑</a></footer>
+</div><script>
+function start(pack){
+const data=pack.rows;
+document.getElementById('title').textContent=pack.title;
+document.getElementById('story').textContent=pack.story;
+document.getElementById('questions').textContent=pack.questions;
+const $=s=>document.getElementById(s),main=document.querySelector('main'),topics=[...new Set(data.map(r=>r.topic))];
+let day=0,rev=false,fav=false,stars=new Set(),key='loop-private-01';
+try{stars=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const speaker=new Audio();
+let timer,seq=0;
+function stopSound(){
+ ++seq;clearTimeout(timer);speaker.onended=null;speaker.onerror=null;speaker.pause();
+ $('now').textContent='';
+ for(const el of main.querySelectorAll('.playing')){el.classList.remove('playing');el.querySelector('.listen').textContent='▶'}
+}
+function playRows(queue){
+ stopSound();
+ const token=seq, repeats=Number($('repeat').value);
+ let i=0,pass=0;
+ const fail=()=>{if(token===seq){stopSound();$('now').textContent='음성을 재생할 수 없습니다. 브라우저에서 다시 열어 주세요.'}};
+ function next(){
+  if(seq!==token)return;
+  if(i>=queue.length){stopSound();return}
+  const card=queue[i],row=data.find(item=>item.id===Number(card.dataset.id));
+  card.classList.add('playing');card.querySelector('.listen').textContent='■';
+  if(queue.length>1&&pass===0)card.scrollIntoView({block:'nearest'});
+  $('now').textContent='듣기 '+(i+1)+' / '+queue.length+'　·　반복 '+(pass+1)+' / '+repeats;
+  speaker.src='data:audio/mpeg;base64,'+row.audio;
+  speaker.playbackRate=Number($('speed').value);
+  speaker.onerror=fail;
+  speaker.onended=()=>{
+   if(seq!==token)return;
+   if(++pass===repeats){
+    pass=0;i++;card.classList.remove('playing');card.querySelector('.listen').textContent='▶';
+   }
+   if(i===queue.length)stopSound();else timer=setTimeout(next,1400);
+  };
+  speaker.play().catch(fail)
+ }
+ next()
+}
+$('speed').onchange=()=>speaker.playbackRate=Number($('speed').value);
+$('repeat').onchange=stopSound;
+$('stop').onclick=stopSound;
+$('continuous').onclick=()=>playRows([...main.querySelectorAll('article')]);
+window.addEventListener('pagehide',stopSound);
+
+const notes=['영어 문장을 누르면 뜻이 열립니다. 하루 세 문장에 ☆를 표시하고 한국어만 보고 다시 말해 보세요.','도움을 제안하는 말과 위로하는 말을 한 문장씩 골라 친구에게 말해 보세요.','상사가 승진 이야기를 꺼내는 장면을 보고, 결정권이 없을 때 쓸 말을 찾아보세요.','질문 하나를 고르고, 다른 문장으로 맞장구치거나 의견을 덧붙여 보세요.','힘든 하루를 설명한 뒤 내일 무엇을 해 볼지 소리 내어 말해 보세요.','빵집 손님과 주인 역할을 번갈아 맡아 보세요. 약속을 바꾸는 말도 연습해 보세요.','임대료를 협상하는 장면을 보고, 조건을 제시하고 수락하는 대사를 이어 보세요.','가족 간의 대화를 읽은 뒤 전체 → ★ 복습만 → 한국어 보고 말하기 순서로 한 주를 복습하세요.'];
+for(let i=0;i<=7;i++){let b=document.createElement('button');b.textContent=i?i+'일차':'전체';b.onclick=()=>{day=i;$('topic').value='';$('q').value='';$('freq').selectedIndex=0;fav=false;render()};$('days').append(b)}
+function options(){let old=$('topic').value;$('topic').length=1;topics.forEach((t,g)=>{if(data.some(r=>r.g===g&&(!day||r.d===day)))$('topic').add(new Option(t,g))});$('topic').value=old;if($('topic').selectedIndex<0)$('topic').selectedIndex=0}
+const dirs=()=>[...main.querySelectorAll('details')];
+function label(){$('all').textContent=dirs().length&&dirs().every(d=>d.open)?'모두 가리기':'모두 펼치기'}
+function status(){$('status').textContent='현재 '+dirs().length+'문장　·　전체 복습 ★ '+stars.size+'개　·　문장을 눌러 '+(rev?'영어':'뜻')+' 확인'}
+function render(){stopSound();
+options();[...$('days').children].forEach((b,i)=>b.setAttribute('aria-pressed',day===i));$('note').textContent=notes[day];$('reverse').textContent=rev?'영어 보고 해석하기':'한국어 보고 말하기';$('fav').setAttribute('aria-pressed',fav);
+let s=$('sort').selectedIndex,f=$('freq').selectedIndex,t=$('topic').value,q=$('q').value.trim().toLowerCase();
+let list=data.filter(r=>(!day||r.d===day)&&(t===''||r.g===+t)&&(!fav||stars.has(r.id))&&(!f||(f===1?r.n===1:r.n>1))&&(r.e+' '+r.k).toLowerCase().includes(q));
+list.sort((a,b)=>(s===0?a.g-b.g:0)||(s<2?b.n-a.n:0)||(s===3?b.w-a.w:a.w-b.w)||a.id-b.id);
+main.replaceChildren();let box,prev;
+for(const r of list){
+let group=s===0?r.topic:s===1?r.n+'회 등장':s===2?'짧은 문장부터':'긴 문장부터';
+if(prev!==group){let h=document.createElement('h2');h.textContent=group;box=document.createElement('section');main.append(h,box);prev=group}
+let a=document.createElement('article');a.innerHTML='<details><summary><small><b>'+r.n+'회</b><br>'+r.w+'단어</small><span></span></summary><div></div></details><button></button>';
+a.querySelector('span').textContent=rev?r.k:r.e;a.querySelector('div').textContent=rev?r.e:r.k;a.querySelector('details').ontoggle=label;
+let b=a.querySelector('button');function mark(){b.textContent=stars.has(r.id)?'★':'☆';b.setAttribute('aria-label',stars.has(r.id)?'복습 해제':'복습 추가')}mark();
+b.onclick=()=>{stars.has(r.id)?stars.delete(r.id):stars.add(r.id);try{localStorage.setItem(key,JSON.stringify([...stars]))}catch{}mark();if(fav)render();status()};a.dataset.id=r.id;
+const play=document.createElement('button');play.className='listen';play.textContent='▶';play.setAttribute('aria-label','문장 듣기 또는 정지');
+play.onclick=()=>a.classList.contains('playing')?stopSound():playRows([a]);a.prepend(play);box.append(a)}
+if(!list.length)main.textContent='표시할 문장이 없어요. 필터를 바꾸거나 초기 화면을 눌러 주세요.';status();label()}
+for(const id of ['sort','freq','topic','q'])$(id).oninput=render;
+$('reverse').onclick=()=>{rev=!rev;render()};$('fav').onclick=()=>{fav=!fav;render()};
+$('all').onclick=()=>{let v=dirs().some(d=>!d.open);dirs().forEach(d=>d.open=v);label()};
+$('clear').onclick=()=>{day=0;rev=fav=false;$('q').value='';document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);render()};render()
+}
+
+document.getElementById('file').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+  if(file.size>16000000)throw Error();
+  const pack=JSON.parse(await file.text());
+  if(pack.format!=='english-loop-cinema-1'||pack.rows.length!==148||!pack.rows.every((r,i)=>r.id===i&&[r.d,r.n,r.g,r.w].every(Number.isInteger)&&[r.topic,r.e,r.k,r.audio].every(v=>typeof v==='string')&&/^[A-Za-z0-9+/]+=*$/.test(r.audio)))throw Error();
+  start(pack);document.getElementById('reader').hidden=false;document.getElementById('importer').hidden=true
+ }catch{document.getElementById('error').textContent='시네마 01용 학습 JSON 파일인지 확인해 주세요.'}
+};
+</script></html>
