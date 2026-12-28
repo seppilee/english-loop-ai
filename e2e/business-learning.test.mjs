@@ -214,3 +214,42 @@ test('단어 레슨 02~11: 홈 링크 → 15개 음성 → 채점 → 모바일 
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('개인 학습: 읽기 직접 체크, 세 문장 정답 후 암기 체크, 재방문', { timeout: 60000 }, async () => {
+  const { context, page } = await makePage();
+  try {
+    const sync = [];
+    page.on('request', request => {
+      if (request.url().includes('/api/device-sync')) sync.push(request.url());
+    });
+    await page.goto(base);
+    assert.equal(await page.getByText(/보호자/).count(), 0);
+    await page.getByLabel('체험용 별명').fill('solo');
+    await page.getByRole('button', {name:'학습 시작', exact:true}).click();
+    await page.locator('.examples .example strong').first().waitFor();
+    const lines = await page.locator('.examples .example strong').allTextContents();
+    assert.equal(lines.length, 3);
+    await page.getByText('암기 테스트 하러 가기').click();
+    await page.getByText('읽기 완료 기록').click();
+    await page.getByText('읽기 완료 ✓').waitFor();
+    await page.getByText('암기 테스트 시작').click();
+    await page.getByText('제출하고 채점하기').click();
+    assert.ok(await page.getByText('암기 완료 기록').isDisabled());
+    for (const [index, text] of lines.entries()) {
+      await page.getByLabel('암기 문장 '+(index+1)).fill(text);
+    }
+    await page.getByText('제출하고 채점하기').click();
+    await page.getByText('암기 완료 기록').click();
+    await page.getByText('암기 완료 ✓').waitFor();
+    await page.reload();
+    await page.getByText('암기 테스트 하러 가기').click();
+    assert.ok(await page.getByText('읽기 완료 ✓').isDisabled());
+    assert.ok(await page.getByText('암기 완료 ✓').isDisabled());
+    assert.deepEqual(sync, []);
+    await page.getByText('오늘 학습',{exact:true}).last().click();
+    await page.getByText('나만의 영화 영어').click();
+    await page.locator('#file').waitFor();
+    await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+    await page.getByText(/파일인지 확인/).waitFor();
+  } finally { await context.close(); }
+});

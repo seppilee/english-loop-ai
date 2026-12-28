@@ -5,8 +5,8 @@ Mobile-first English study MVP for a 300-day vocabulary project.
 ## Features
 
 - Name-based local demo profiles, today vocabulary, TTS audio, student writing, Groq-powered server-side correction (when configured), three study examples
-- Fill-in-from-Korean memorization quiz, preview writing, guardian confirmation of reading, per-day reward ledger, KakaoTalk-friendly text copy
-- Responsive student and parent demonstration views
+- Fill-in-from-Korean memorization quiz, preview writing, independent reading and memorization checks, per-day reward ledger, KakaoTalk-friendly text copy
+- Mobile self-study and local cinema practice via `/cinema.html` and a private Cinema01.json file
 
 ## Local run
 
@@ -36,10 +36,10 @@ Automated KakaoTalk messaging is **not** implemented; users can copy the generat
 
 ## Reward rules
 
-- Guardian confirms three sentences read aloud: 500 KRW once per student/day.
-- Guardian confirms all three sentences recited from memory: 1,500 KRW once per student/day.
+- Learner confirms reading three sentences aloud: 500 KRW once per student/day.
+- Learner confirms memorization after three correct answers: 1,500 KRW once per student/day.
 - Write a sentence of at least five English words including the target word and receive correction: 500 KRW once per student/day.
-- The first opening of each distinct hint costs 100 KRW per student/day. After paying outside the app, a guardian may record the payout to clear the outstanding balance.
+- The first opening of each distinct hint costs 100 KRW per student/day. Historical payouts remain included in balance calculations.
 - Demo profiles start at 0 KRW.
 
 ## Architecture upgrade backlog

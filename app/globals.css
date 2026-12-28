@@ -162,3 +162,13 @@
 .vocabulary-list strong { font-size: 20px; line-height: 1.2; }
 .vocabulary-list small { font-size: 13px; line-height: 1.5; }
 .vocabulary-list a:focus-visible { outline: 3px solid #172445; outline-offset: 3px; }
+
+.cinema-entry {
+ display:flex; align-items:center; justify-content:space-between; gap:12px;
+ padding:17px 20px; margin:0 0 18px; background:#143f37; color:#fff;
+ text-decoration:none; border-radius:16px; word-break:keep-all;
+}
+.cinema-entry strong {font-weight:800;font-size:18px}
+.cinema-entry small {margin-top:4px;color:#caf2e4;font-size:13px}
+.cinema-entry:hover {background:#18574a}
+.cinema-entry:focus-visible {outline:3px solid #d58915;outline-offset:3px}
