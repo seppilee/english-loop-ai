@@ -143,6 +143,10 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   await page.getByRole('link', { name: /Vocabulary 01/ }).click();
   await page.waitForURL('**/vocabulary/protest');
   assert.equal(await page.locator('#steps li').count(), 6);
+  assert.equal(await page.locator('#read li').count(), 5);
+  assert.equal(await page.getByRole('button', { name: /듣기/ }).count(), 0);
+  assert.equal(await page.locator('[data-say]').count(), 0);
+  assert.equal(await page.locator('#sound a[href*="oxfordlearnersdictionaries.com"]').count(), 2);
   assert.equal(await page.locator('#pick fieldset, #write textarea').count(), 18);
   await page.getByLabel('complained').first().check();
   assert.match(await page.locator('#fb1').textContent(), /맞았습니다/);
