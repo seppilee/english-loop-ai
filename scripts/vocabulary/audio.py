@@ -14,6 +14,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 IPA = {  # word: (noun, verb)
+    'protest': ('pɹˈoʊtɛst', 'pɹətˈɛst'),
     'project': ('pɹˈɑːdʒɛkt', 'pɹədʒˈɛkt'), 'conduct': ('kˈɑːndʌkt', 'kəndˈʌkt'),
     'contract': ('kˈɑːntɹækt', 'kəntɹˈækt'), 'object': ('ˈɑːbdʒɛkt', 'əbdʒˈɛkt'),
     'present': ('pɹˈɛzənt', 'pɹɪzˈɛnt'), 'record': ('ɹˈɛkɚd', 'ɹᵻkˈɔːɹd'),

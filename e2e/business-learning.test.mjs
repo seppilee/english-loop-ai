@@ -147,15 +147,14 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   assert.equal(await page.locator('#read li').count(), 5);
   assert.equal(await page.locator('[data-audio]').count(), 15);
   assert.equal(await page.locator('[data-audio]:disabled').count(), 0);
-  assert.equal(await page.evaluate(() => Object.keys(window.PROTEST_AUDIO || {}).length), 15);
   assert.equal(await page.locator('[data-say]').count(), 0);
-  // All 15 bundled clips decode as real MP3 media (no speech synthesis).
+  // All 15 clips decode as real MP3 media (no speech synthesis).
   assert.equal(await page.evaluate(async () => {
     const ctx = new AudioContext();
     try {
-      const decoded = await Promise.all(Object.values(window.PROTEST_AUDIO).map(async value => {
-        const bytes = Uint8Array.from(atob(value), c => c.charCodeAt(0));
-        const clip = await ctx.decodeAudioData(bytes.buffer);
+      const decoded = await Promise.all([...document.querySelectorAll('[data-audio]')].map(async button => {
+        const response = await fetch(`/audio/vocabulary/v1/protest/${button.dataset.audio}.mp3`);
+        const clip = await ctx.decodeAudioData(await response.arrayBuffer());
         return clip.duration > 0.7 && clip.duration < 30;
       }));
       return decoded.filter(Boolean).length;

@@ -180,13 +180,6 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 <p>어원: <a href="https://www.etymonline.com/word/Test">test</a>, <a href="https://www.etymonline.com/word/Protestant">Protestant</a></p>
 <p style="margin-top:20px"><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · © 2026 English Loop AI</p></div></section>
 
-<script src="/vocabulary/audio/protest-us-v1-1.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-2.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-3.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-4.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-5.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-6.js"></script>
-<script src="/vocabulary/audio/protest-us-v1-7.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -234,18 +227,16 @@ $('pick').addEventListener('change',()=>{let done=0,ok=0;for(const [n,,o,a,e] of
 
 
 // Pre-recorded MP3 playback only. No browser/device speech synthesis.
-const player=$('lesson-audio'), status=$('audio-status'), clips=window.PROTEST_AUDIO||{};
+const player=$('lesson-audio'), status=$('audio-status');
 let active=null;
 function resetAudio(){if(active){active.textContent=active.dataset.label;active.setAttribute('aria-pressed','false');active=null}}
 for(const button of document.querySelectorAll('[data-audio]')){
  button.dataset.label=button.textContent;button.setAttribute('aria-pressed','false');
- if(!clips[button.dataset.audio])button.disabled=true;
  button.addEventListener('click',()=>{
   if(active===button&&!player.paused){player.pause();resetAudio();status.textContent='';return}
   player.pause();resetAudio();status.textContent='';
-  if(!clips[button.dataset.audio])return;
   active=button;button.textContent='정지';button.setAttribute('aria-pressed','true');
-  player.src='data:audio/mpeg;base64,'+clips[button.dataset.audio];
+  player.src='/audio/vocabulary/v1/protest/'+button.dataset.audio+'.mp3';
   player.play().catch(()=>{if(active===button){resetAudio();status.textContent='음성을 재생하지 못했습니다. 다시 눌러 주세요.'}});
  });
 }
