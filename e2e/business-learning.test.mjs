@@ -144,8 +144,27 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   await page.waitForURL('**/vocabulary/protest');
   assert.equal(await page.locator('#steps li').count(), 6);
   assert.equal(await page.locator('#read li').count(), 5);
-  assert.equal(await page.getByRole('button', { name: /듣기/ }).count(), 0);
+  assert.equal(await page.locator('[data-audio]').count(), 15);
+  assert.equal(await page.locator('[data-audio]:disabled').count(), 0);
+  assert.equal(await page.evaluate(() => Object.keys(window.PROTEST_AUDIO || {}).length), 15);
   assert.equal(await page.locator('[data-say]').count(), 0);
+  // All 15 bundled clips decode as real MP3 media (no speech synthesis).
+  assert.equal(await page.evaluate(async () => {
+    const ctx = new AudioContext();
+    try {
+      const decoded = await Promise.all(Object.values(window.PROTEST_AUDIO).map(async value => {
+        const bytes = Uint8Array.from(atob(value), c => c.charCodeAt(0));
+        const clip = await ctx.decodeAudioData(bytes.buffer);
+        return clip.duration > 0.7 && clip.duration < 30;
+      }));
+      return decoded.filter(Boolean).length;
+    } finally { await ctx.close(); }
+  }), 15);
+  await page.getByRole('button', { name: '명사 protest 듣기' }).click();
+  await page.waitForFunction(() => document.querySelector('#lesson-audio').currentTime > 0);
+  await page.getByRole('button', { name: '동사 protest 듣기' }).click();
+  await page.waitForFunction(() => document.querySelector('[data-audio="verb-word"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#lesson-audio').currentTime > 0);
+
   assert.equal(await page.locator('#sound a[href*="oxfordlearnersdictionaries.com"]').count(), 2);
   assert.equal(await page.locator('#pick fieldset, #write textarea').count(), 18);
   await page.getByLabel('complained').first().check();
