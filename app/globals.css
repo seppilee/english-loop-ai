@@ -402,3 +402,27 @@
 .ladder-personal-cinema{display:inline-flex;gap:10px;align-items:center;margin:12px 0 0;color:#775222;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.ladder-personal-cinema span{font-size:11px;color:#6b6258;font-weight:500}
 
 .ladder-visit-counter{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 14px;margin:0 0 12px;border:1px solid #e4e8ef;border-radius:12px;background:#fff;color:#526079;font-size:12px}.ladder-visit-counter b{font-size:15px;color:#253e94;margin-left:3px}.ladder-visit-icon{display:grid;place-items:center;color:#4064c7}.ladder-visit-counter small{margin-left:auto;color:#68738e;font-size:10px}@media(max-width:510px){.ladder-visit-counter{gap:7px 12px;padding:9px 11px}.ladder-visit-counter small{margin:0;flex-basis:100%;padding-left:30px}}
+
+/* Original project-style detail sections shared by all 50 vocabulary lessons. */
+.ladder-detail-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;margin:6px 0}
+.ladder-detail-nav a{display:inline-flex;align-items:center;border:1px solid #d8dbea;border-radius:30px;padding:8px 12px;background:#fff;color:#283b81;font-size:13px;font-weight:800;text-decoration:none}
+.ladder-detail-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.ladder-detail-card{min-width:0;scroll-margin-top:12px;border:1px solid #dddbe8;border-radius:17px;background:#fff;padding:20px;color:#24283a;line-height:1.7}
+.ladder-detail-card.wide{grid-column:1/-1}
+.ladder-detail-kicker{font-size:11px;font-weight:900;letter-spacing:1.25px;color:#a72d61}
+.ladder-detail-card h2{font-size:24px;margin:3px 0 8px;color:#23366c;line-height:1.35}
+.ladder-detail-card h3{font-size:16px;margin:18px 0 7px;color:#28366c}
+.ladder-detail-card p{margin:8px 0 12px;color:#41485a;word-break:keep-all;overflow-wrap:anywhere}
+.ladder-detail-key{display:block;color:#273e90;font-size:24px;line-height:1.5;overflow-wrap:anywhere}
+.ladder-partners{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ladder-partners span{background:#e8f2ff;border:1px solid #ccddf5;border-radius:10px;padding:8px 12px;color:#273e80;font-weight:750}
+.ladder-detail-example,.ladder-correction{background:#fff7e0;border-radius:12px;padding:14px;margin-top:15px}
+.ladder-detail-example b,.ladder-correction b{font-size:19px;line-height:1.5;color:#263c7c;overflow-wrap:anywhere}
+.ladder-correction s{color:#a42d45}
+.ladder-dictionary{color:#2e4694;font-size:13px;font-weight:750;margin:8px;display:inline-block}
+.ladder-exercise{border-top:1px solid #e6e9f0;padding:8px 0 14px}
+.ladder-quiz-options{display:grid;gap:8px}.ladder-quiz-options button{background:#f7f9ff;color:#293756;border:1px solid #cfd8ed;border-radius:10px;text-align:left;padding:12px;line-height:1.45;font-weight:650}
+.ladder-quiz-options .right{background:#def4e4;border-color:#2c8455}.ladder-quiz-options .wrong{background:#ffe6e6;border-color:#b83d4d}
+.ladder-answer-input{width:100%;max-width:100%;display:block;padding:10px;border:1px solid #cbd3e8;border-radius:10px;background:#fff;font:inherit;color:#20263a}
+.ladder-exercise details{padding:10px 0;color:#2f4697}.ladder-exercise summary{cursor:pointer;font-weight:750}.ladder-exercise details p{margin:8px 0}
+@media(max-width:640px){.ladder-detail-top{grid-template-columns:1fr;gap:10px}.ladder-detail-card{padding:15px}.ladder-detail-card h2{font-size:20px}.ladder-detail-nav a{font-size:12px;padding:7px 9px}.ladder-detail-example b{font-size:17px}}

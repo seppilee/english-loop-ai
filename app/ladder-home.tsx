@@ -1,4 +1,5 @@
 import { LadderArt } from './ladder-art';
+import { ladderDetails } from '@/lib/ladder-detail';
 import { VisitCounter } from './visit-counter';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { ladderSections, publicMovieSections, allLadderLessons } from '@/lib/ladder-data';
@@ -29,7 +30,7 @@ export function LadderHome(){
     <div className="ladder-overview">
       <div><strong>61</strong><span>개 단어</span><small>기본부터 실무까지</small></div>
       <div><strong>{new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size}</strong><span>개 영화 영어 표현</span><small>{publicMovieSections.length}편 · {publicMovieSections.reduce((n,s)=>n+s.lessons.length,0)}개 카드</small></div>
-      <div><strong>{(vocabularyLessons.length+1)*15+allLadderLessons.reduce((n,l)=>n+l.steps.length+1,0)}</strong><span>개 MP3</span><small>미국식 영어 발음 · 기존 음원 포함</small></div>
+      <div><strong>{(vocabularyLessons.length+1)*15+allLadderLessons.reduce((n,l)=>n+l.steps.length+1+(ladderDetails[l.id]?2:0),0)}</strong><span>개 MP3</span><small>미국식 영어 발음 · 기존 음원 포함</small></div>
     </div>
     <VisitCounter/>
     <div className="ladder-flow ladder-home-flow"><span><Headphones size={18}/> 듣기</span><span><MessagesSquare size={18}/> 따라 말하기</span><span><TrendingUp size={18}/> 문장 확장</span><span><Repeat2 size={18}/> 반복 복습</span></div>
@@ -43,7 +44,7 @@ export function LadderHome(){
       </div>
     </details>
     {ladderSections.map((section,i)=>{const Icon=topicIcons[i]??Sparkles;return <details key={section.id} className="ladder-category" data-topic={section.id}>
-      <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc}</small><span className="ladder-card-example"><b>{section.lessons[0].word} · {section.lessons[0].meaning}</b><em>{section.lessons[0].steps[0].english}</em></span></span><span className="ladder-count">{section.lessons.length}</span></summary>
+      <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc} · 발음·짝꿍 표현·실수 교정</small><span className="ladder-card-example"><b>{section.lessons[0].word} · {section.lessons[0].meaning}</b><em>{section.lessons[0].steps[0].english}</em></span></span><span className="ladder-count">{section.lessons.length}</span></summary>
       <div className="ladder-category-body"><ul className="ladder-word-grid">{section.lessons.map(lesson=><li key={lesson.id}><a href={`/ladder/${lesson.id}`}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul></div>
     </details>})}
     <section className="ladder-cinema-group" aria-labelledby="cinema-group-title">

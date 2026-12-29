@@ -6,3 +6,7 @@ out/
 .env*
 !.env.example
 *.tsbuildinfo
+
+# Restored from versioned detail audio packs by pretest/predev
+public/audio/ladder/v1/*/example.mp3
+public/audio/ladder/v1/*/correct.mp3

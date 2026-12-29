@@ -294,6 +294,20 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     await page.locator('a[href="/ladder/practice"]').click();
     await page.waitForURL('**/ladder/practice');
     assert.equal(await page.locator('.ladder-steps li').count(),6);
+    assert.equal(await page.locator('#partners .ladder-partners span').count(),3);
+    await page.getByText('PRAC-tice',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'I practice to speak English.',exact:true}).click();
+    assert.ok(await page.getByText(/다시 생각해 보세요/).isVisible());
+    await page.getByRole('button',{name:'I practice speaking English.',exact:true}).click();
+    assert.ok(await page.getByText(/정답이에요!/).isVisible());
+    for(const clip of ['example','correct']){
+      const decoded=await page.evaluate(async clip=>{
+        const res=await fetch('/audio/ladder/v1/practice/'+clip+'.mp3');
+        const ctx=new AudioContext();
+        try{return (await ctx.decodeAudioData(await res.arrayBuffer())).duration;}finally{await ctx.close();}
+      },clip);
+      assert.ok(decoded>0.7);
+    }
     await page.getByLabel('반복',{exact:true}).selectOption('1');
     await page.getByRole('button',{name:'1단계 듣기'}).click();
     await page.getByRole('button',{name:'1단계 듣기'}).getAttribute('aria-pressed').then(v=>assert.equal(v,'true'));

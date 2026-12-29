@@ -1,5 +1,6 @@
 import {notFound} from 'next/navigation';
 import {allLadderLessons,ladderSections,movieSections} from '@/lib/ladder-data';
+import {ladderDetails} from '@/lib/ladder-detail';
 import {LadderPractice} from './practice';
 export function generateStaticParams(){return allLadderLessons.map(lesson=>({id:lesson.id}))}
 export async function generateMetadata({params}:{params:Promise<{id:string}>}){
@@ -11,5 +12,5 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   if(!lesson)notFound();
   const section=[...ladderSections,...movieSections].find(s=>s.lessons.some(l=>l.id===id))!;
   const index=section.lessons.findIndex(l=>l.id===id);
-  return <LadderPractice lesson={lesson} section={section.title} previous={section.lessons[index-1]?.id} next={section.lessons[index+1]?.id}/>;
+  return <LadderPractice lesson={lesson} detail={ladderDetails[lesson.id]} section={section.title} previous={section.lessons[index-1]?.id} next={section.lessons[index+1]?.id}/>;
 }
