@@ -1,4 +1,5 @@
 import { LadderArt } from './ladder-art';
+import { movieDetails } from '@/lib/movie-learning';
 import { ladderDetails } from '@/lib/ladder-detail';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { ladderSections, publicMovieSections, allLadderLessons } from '@/lib/ladder-data';
@@ -10,7 +11,7 @@ const vocabularyCount=stressCount+ladderSections.reduce((sum,s)=>sum+s.lessons.l
 const vocabularySteps=stressCount*6+ladderSections.flatMap(s=>s.lessons).reduce((sum,l)=>sum+l.steps.length,0);
 const publicMovieLessons=[...new Map(publicMovieSections.flatMap(s=>s.lessons).map(l=>[l.id,l])).values()];
 const movieSteps=publicMovieLessons.reduce((sum,l)=>sum+l.steps.length,0);
-const mp3Count=stressCount*15+allLadderLessons.reduce((sum,l)=>sum+l.steps.length+1+(ladderDetails[l.id]?2:0),0);
+const mp3Count=stressCount*15+allLadderLessons.reduce((sum,l)=>sum+l.steps.length+1+(ladderDetails[l.id]?2:0)+(movieDetails[l.id]?1:0),0);
 const movieCards=publicMovieSections.reduce((sum,s)=>sum+s.lessons.length,0);
 const courses=[
   {id:'stress',label:'명사·동사 강세',count:stressCount,icon:AudioLines},
@@ -68,15 +69,16 @@ export function LadderHome(){
     <section id="course-cinema" className="ladder-cinema-group" aria-labelledby="cinema-group-title">
       <header className="ladder-cinema-group-header">
         <span className="ladder-cinema-group-icon"><Clapperboard size={25} aria-hidden="true"/></span>
-        <div><small>07 · MOVIE ENGLISH</small><h3 id="cinema-group-title">영화 영어</h3><p>영화마다 핵심 표현 10개를 듣고 3번 따라 말해 보세요.</p></div>
+        <div><small>07 · MOVIE ENGLISH</small><h3 id="cinema-group-title">영화 영어</h3><p>영화의 상황에서 표현 10개를 이어 배우고, 문장을 키워 실제 대화처럼 3번 따라 말해 보세요.</p></div>
         <span className="ladder-cinema-group-total">{publicMovieSections.length}개 테마 · {publicMovieSections.reduce((n,s)=>n+s.lessons.length,0)}개 카드</span>
       </header>
       <div className="ladder-cinema-themes">
     {publicMovieSections.map((movie,i)=><details key={movie.id} className="ladder-category cinema-category" data-topic={movie.id}>
       <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{'07-'+String(i+1)}</b></span><span><strong>{movie.title}</strong><small>{movie.desc.replace(/^영화 영어 · /,'')+' · 10개 핵심 표현'}</small><span className="ladder-card-example"><b>{movie.lessons[2].word}</b><em>{movie.lessons[2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
       <div className="ladder-category-body">
+        {movie.theme&&<div className="movie-course-intro"><p>{movie.theme}</p><p><small>{movie.age}</small> · <a href={movie.source} target="_blank" rel="noreferrer">Netflix 작품 정보 ↗</a></p><a className="ladder-start movie-start" href={'/ladder/'+movie.id+'/'+movie.lessons[0].id}>첫 표현부터 이야기 시작 ↗</a></div>}
         <p className="ladder-cinema-note">학습을 위해 자체 제작한 예문입니다. 실제 영화 대본과 음성을 사용하지 않습니다. 이미 익힌 표현도 다른 테마에서 반복해 보세요.</p>
-        <ul className="ladder-word-grid">{movie.lessons.map(lesson=><li key={lesson.id}><a href={'/ladder/'+movie.id+'/'+lesson.id}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul>
+        <ul className="ladder-word-grid">{movie.lessons.map(lesson=><li key={lesson.id}><a href={'/ladder/'+movie.id+'/'+lesson.id}><strong>{lesson.word}</strong><small>{lesson.meaning}</small>{movie.theme&&<small>{lesson.tip}</small>}</a></li>)}</ul>
 
       </div>
     </details>)}
