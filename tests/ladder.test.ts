@@ -1,13 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {allLadderLessons,ladderSections,cinemaSection} from '../lib/ladder-data';
-test('50 additional vocabulary lessons in five named groups and 10 original movie expressions',()=>{
+import {allLadderLessons,ladderSections,cinemaSection,movieSections} from '../lib/ladder-data';
+test('50 additional vocabulary lessons in five named groups and 3 movie themes with unique audio',()=>{
   assert.equal(ladderSections.length,5);
   for(const group of ladderSections){assert.equal(group.lessons.length,10);for(const l of group.lessons){assert.equal(l.steps.length,6);assert.ok(l.steps.every(s=>s.english.includes(l.word)&&s.korean));}}
   assert.equal(cinemaSection.lessons.length,10);
   assert.ok(cinemaSection.lessons.every(l=>l.steps.length===3));
-  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,60);
-  assert.equal(allLadderLessons.length,60);
+  for(const section of movieSections)assert.equal(section.lessons.length,10);
+  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,75);
+  assert.equal(allLadderLessons.length,75);
 });
 
 import {readFileSync} from 'node:fs';
@@ -20,5 +21,5 @@ test('every new lesson has all required static MP3 clips',()=>{
     assert.ok(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===0xff,`${lesson.id}/${label} MP3 header`);
     count++;
   }
-  assert.equal(count,390);
+  assert.equal(count,450);
 });

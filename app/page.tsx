@@ -5,7 +5,7 @@ import { practiceMode } from '@/lib/practice-window';
 import { SiteFooter } from './site-footer';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {clipUrl,preloadClip} from '@/lib/audio-clips';
-import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole} from 'lucide-react';
+import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole,TrendingUp} from 'lucide-react';
 import {lessonFor,todayKst,normalizeSentence} from '@/lib/lesson';
 import dynamic from 'next/dynamic';
 import type {CourseHistory,CourseId,CourseRecord,RecallEvent} from '@/lib/course-learning';
@@ -300,12 +300,12 @@ export default function Home(){
   const txt=`English Loop AI | ${date}\n${person}\n영작 적립: ${record.writingAward?'완료':'미완료'}\n읽기: ${record.reading?'완료':'미완료'}\n암기: ${record.memory?'완료':'미완료'}\n힌트 차감: ${money(hintCost(record))}\n오늘 순적립: ${money(todayAmount)}\n누적 학습 적립금: ${money(balanceFor(store,person))}`;
   navigator.clipboard.writeText(txt).then(()=>setError('학습 기록을 복사했어요.')).catch(()=>setError('복사 권한을 확인해 주세요.'));
  }
- const nav=([{key:'learn',icon:BookOpen,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'},{key:'wallet',icon:Wallet,label:'적립금'}] as const).filter(item=>!selfStudy||item.key==='packs');
+ const nav=([{key:'learn',icon:TrendingUp,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'}] as const).filter(item=>!selfStudy||item.key==='packs');
 
  return <main className="shell" data-student-theme={theme}>
-   <aside className="sidebar"><div className="brand"><div className="brand-mark"><GraduationCap size={25}/></div><div><b>english loop<span>.</span></b><small>ENGLISH LADDER</small></div></div>
-     <div className="sidebar-section">MY LEARNING</div>
-     <nav>{nav.map(item=><button key={item.key} className={'nav-link '+(section===item.key?'active':'')} onClick={()=>setSection(item.key)}><item.icon size={19}/><span>{item.label}</span>{section===item.key?<ChevronRight size={17}/>:null}</button>)}</nav>
+   <aside className="sidebar"><div className="brand"><div className="brand-mark"><TrendingUp size={25}/></div><div><b>english loop<span>.</span></b><small>ENGLISH LADDER</small></div></div>
+     <div className="sidebar-section">ENGLISH LADDER</div>
+     <nav>{nav.map(item=><button key={item.key} className={'nav-link '+(section===item.key?'active':'')} onClick={()=>setSection(item.key)}><item.icon size={19}/><span><span>{item.label}</span>{item.key==='learn'?<small>단어 · 문장 사다리 · 영화 영어</small>:item.key==='memorize'?<small>말하기 · 다시 떠올리기</small>:<small>추가 학습</small>}</span>{section===item.key?<ChevronRight size={17}/>:null}</button>)}</nav>
      <div className="sidebar-bottom"><div className="tiny-orb">✦</div><p>듣고 따라 말하고,<br/><strong>한 단계씩 성장해요.</strong></p><span>Listen. Speak. Repeat.</span></div>
    </aside>
    <div className="workspace">
@@ -315,17 +315,6 @@ export default function Home(){
 
       {section==='learn'?<LadderHome/>:null}
       {section==='learn'?<h2 id="writing-mission" className="ladder-mission-title">추가 학습 · 영작하기 미션</h2>:null}
-      {person&&!selfStudy?<section className="student-balance" aria-label="학생 적립금">
-       <div className="student-balance-amount">
-        <span><Wallet size={18} aria-hidden="true"/> 누적 학습 적립금</span>
-        <strong aria-live="polite">{money(balanceFor(store,person))}</strong>
-       </div>
-       <div className="student-balance-today">
-        <span>오늘 순적립 <b aria-live="polite">{money(todayAmount)}</b></span>
-        <small>{record.writingAward?'영작 500원 적립 완료':'오늘 단어로 5단어 이상 쓰고 500원에 도전해요.'}</small>
-       </div>
-       <button className="secondary" type="button" onClick={()=>setSection('wallet')}>내역 보기</button>
-      </section>:null}
       {person?<label className="student-theme">학생 테마<select value={theme} onChange={event=>{
        const value=event.target.value;
        if(isStudentTheme(value))void updateStore(previous=>({...previous,themes:{...previous.themes,[person]:value}}));
