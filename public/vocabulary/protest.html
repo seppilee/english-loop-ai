@@ -88,7 +88,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 .src{font-size:14px}.src p{max-width:70em;margin:0 0 6px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid #1d1a2b44}.stack td{display:block;border:0;padding:1px 0}.stack td:first-child{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
+.repeat-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}.repeat-tools label{font-size:13px;font-weight:700}.repeat-tools select{font:inherit;border:1px solid #bac8d2;background:white;border-radius:8px;padding:8px;margin-left:5px;color:#193b34}</style></head><body>
 <div class="hero"><div class="home"><a href="/">english loop.</a><a href="/">오늘 학습으로</a></div>
 <header><h1>protest,<br>한 단어로 긴 문장까지</h1><p>Vocabulary 01. 두 단어짜리 중학교 문장에서 출발해 전문가의 문장까지 여섯 계단을 올라갑니다.</p></header>
 <div class="art"><svg id="art" viewBox="0 -70 1200 700" role="img" aria-label="색색의 언덕을 따라 중학교, 고등학교, 대학교, 전문가 표지판이 이어지고, 두 학생이 protest 피켓을 들고 있는 그림"></svg></div></div>
@@ -235,22 +235,46 @@ $('pick').addEventListener('change',()=>{let done=0,ok=0;for(const [n,,o,a,e] of
 
 // Pre-recorded MP3 playback only. No browser/device speech synthesis.
 const player=$('lesson-audio'), status=$('audio-status'), clips=window.PROTEST_AUDIO||{};
-let active=null;
-function resetAudio(){if(active){active.textContent=active.dataset.label;active.setAttribute('aria-pressed','false');active=null}}
-for(const button of document.querySelectorAll('[data-audio]')){
- button.dataset.label=button.textContent;button.setAttribute('aria-pressed','false');
- if(!clips[button.dataset.audio])button.disabled=true;
- button.addEventListener('click',()=>{
-  if(active===button&&!player.paused){player.pause();resetAudio();status.textContent='';return}
-  player.pause();resetAudio();status.textContent='';
-  if(!clips[button.dataset.audio])return;
-  active=button;button.textContent='정지';button.setAttribute('aria-pressed','true');
-  player.src='data:audio/mpeg;base64,'+clips[button.dataset.audio];
-  player.play().catch(()=>{if(active===button){resetAudio();status.textContent='음성을 재생하지 못했습니다. 다시 눌러 주세요.'}});
- });
+let active = null, repeatTimer = null, pass = 0;
+const controls=document.createElement('div');
+controls.className='repeat-tools';
+controls.innerHTML='<label>반복 횟수 <select aria-label="반복 횟수"><option value="1">1회</option><option value="3" selected>3회</option><option value="5">5회</option></select></label> <label>재생 속도 <select aria-label="재생 속도"><option value="0.8">0.8배</option><option value="1" selected>1배</option><option value="1.2">1.2배</option></select></label> <button type="button">정지</button>';
+status.before(controls);
+const [repeats,speed]=controls.querySelectorAll('select');
+function reset() {
+  clearTimeout(repeatTimer); repeatTimer=null;
+  if (!active) return;
+  active.textContent = active.dataset.label;
+  active.setAttribute('aria-pressed', 'false');
+  active = null;
 }
-player.addEventListener('ended',()=>{resetAudio();status.textContent=''});
-player.addEventListener('error',()=>{resetAudio();status.textContent='음성을 재생하지 못했습니다. 사전 발음을 확인해 주세요.'});
+function stop(){player.pause();reset();status.textContent='';}
+function fail(){stop();status.textContent='음성을 재생하지 못했습니다. 다시 눌러 주세요.';}
+function playClip(button){
+  if(active!==button)return;
+  player.currentTime=0;player.playbackRate=Number(speed.value);
+  status.textContent='반복 '+pass+'/'+repeats.value+' · 듣고 따라 말해 보세요.';
+  player.play().catch(()=>{if(active===button)fail();});
+}
+controls.querySelector('button').onclick=stop;
+repeats.onchange=stop;speed.onchange=stop;
+for(const button of document.querySelectorAll('[data-audio]')){
+  button.dataset.label=button.textContent;button.setAttribute('aria-pressed','false');if(!clips[button.dataset.audio])button.disabled=true;
+  button.addEventListener('click',()=>{
+    const stopping=active===button;stop();if(stopping)return;
+    active=button;pass=1;button.textContent='정지';button.setAttribute('aria-pressed','true');
+    if(!clips[button.dataset.audio]){stop();return;}
+    player.src='data:audio/mpeg;base64,'+clips[button.dataset.audio];
+    playClip(button);
+  });
+}
+player.addEventListener('ended',()=>{
+  if(!active)return;
+  if(pass>=Number(repeats.value)){reset();status.textContent='듣기 완료';return;}
+  const button=active;pass++;repeatTimer=setTimeout(()=>playClip(button),1800);
+});
+player.addEventListener('error',()=>{if(active)fail();});
+window.addEventListener('pagehide',stop);
 }
 </script>
 </body></html>

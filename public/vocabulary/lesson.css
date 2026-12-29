@@ -83,3 +83,6 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 .more{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none}
 .more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .more [aria-current]{text-decoration:none;color:var(--yellow)}
+.repeat-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}
+.repeat-tools label{font-size:13px;font-weight:700}
+.repeat-tools select{font:inherit;border:1px solid #bac8d2;background:white;border-radius:8px;padding:8px;margin-left:5px;color:#193b34}

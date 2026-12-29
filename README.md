@@ -58,3 +58,9 @@ Automated KakaoTalk messaging is **not** implemented; users can copy the generat
 - `npm run test:e2e` (on macOS first run `npx playwright install chromium`): mobile Chromium tests against the locally built site. Uses synthetic, intercepted correction and sync responses; makes no external AI calls and writes no production data.
 - GitHub Actions runs build + browser tests on pull requests and main pushes. Open a PR and wait for **English Loop quality / test** to pass before merging to main. Vercel then automatically builds and deploys, again running both test suites in its build. Linux CI and Vercel use the locked bundled headless browser, without a separate browser download.
 - For local Chromium already installed, use `E2E_CHROMIUM_PATH=/path/to/chromium npm run test:e2e`.
+
+## English Ladder
+- The learning-first home organizes 11 original noun/verb stress lessons, 50 new words across five topic sections, and 10 original cinema-style conversational expressions.
+- New lessons use six sentence steps (the cinema expressions use three conversational turns), with Korean scaffolding, offline-generated MP3s, playback speed, selectable repetitions, recall reveal, and local-only self-checks.
+- Existing writing missions and reward/history behavior remain below the ladder. Guardian entry and cloud sync remain deferred; the private cinema JSON loader remains available.
+- To regenerate the new clips: `node --import tsx scripts/ladder/clips.mjs | python scripts/ladder/audio.py MODEL_DIR`. Kokoro af_heart (US English), static MP3s, no playback API.

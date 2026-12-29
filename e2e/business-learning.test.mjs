@@ -141,7 +141,7 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base);
-  await page.getByRole('link', { name: /Vocabulary 01/ }).click();
+  await page.getByRole('link', { name: /첫 번째 레슨 protest/ }).click();
   await page.waitForURL('**/vocabulary/protest');
   assert.equal(await page.locator('#steps li').count(), 6);
   assert.equal(await page.locator('#read li').count(), 5);
@@ -149,6 +149,8 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
   assert.equal(await page.locator('[data-audio]:disabled').count(), 0);
   assert.equal(await page.evaluate(() => Object.keys(window.PROTEST_AUDIO || {}).length), 15);
   assert.equal(await page.locator('[data-say]').count(), 0);
+  await page.getByLabel('반복 횟수',{exact:true}).selectOption('1');
+  await page.getByLabel('재생 속도',{exact:true}).selectOption('0.8');
   // All 15 bundled clips decode as real MP3 media (no speech synthesis).
   assert.equal(await page.evaluate(async () => {
     const ctx = new AudioContext();
@@ -162,6 +164,7 @@ test('Vocabulary 01: 첫 화면 링크 → 레슨 → 문제 채점', { timeout:
     } finally { await ctx.close(); }
   }), 15);
   await page.getByRole('button', { name: '명사 protest 듣기' }).click();
+  assert.equal(await page.locator('#lesson-audio').evaluate(el=>el.playbackRate),0.8);
   await page.waitForFunction(() => document.querySelector('#lesson-audio').currentTime > 0);
   await page.getByRole('button', { name: '동사 protest 듣기' }).click();
   await page.waitForFunction(() => document.querySelector('[data-audio="verb-word"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#lesson-audio').currentTime > 0);
@@ -184,6 +187,7 @@ test('단어 레슨 02~11: 홈 링크 → 15개 음성 → 채점 → 모바일 
   await page.goto(base);
   assert.equal(await page.locator('.vocabulary-list a').count(), vocabulary.length);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.getByText('명사와 동사 · 강세가 바뀌는 단어',{exact:true}).click();
   await page.locator('.vocabulary-list a', { hasText: 'project' }).click();
   await page.waitForURL('**/vocabulary/project');
   for (const word of vocabulary) {
@@ -203,6 +207,7 @@ test('단어 레슨 02~11: 홈 링크 → 15개 음성 → 채점 → 모바일 
     });
     assert.equal(lengths.length, 15, word);
     assert.ok(lengths.every(s => s > 0.6 && s < 30), `${word}: ${lengths}`);
+    await page.getByLabel('반복 횟수',{exact:true}).selectOption('1');
     await page.getByRole('button', { name: `동사 ${word} 듣기` }).click();
     await page.waitForFunction(() => document.querySelector('#lesson-audio').currentTime > 0);
     // Choosing every marked answer scores 10 out of 10.
@@ -247,9 +252,45 @@ test('개인 학습: 읽기 직접 체크, 세 문장 정답 후 암기 체크, 
     assert.ok(await page.getByText('암기 완료 ✓').isDisabled());
     assert.deepEqual(sync, []);
     await page.getByText('오늘 학습',{exact:true}).last().click();
+    await page.getByText('영화 영어 · 일상 대화',{exact:true}).click();
     await page.getByText('나만의 영화 영어').click();
     await page.locator('#file').waitFor();
     await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
     await page.getByText(/파일인지 확인/).waitFor();
   } finally { await context.close(); }
+});
+
+test('English Ladder: themed sections before writing, original audio, repeat and recall', {timeout:60000}, async()=>{
+  const {context,page}=await makePage();
+  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await page.goto(base);
+    assert.equal(await page.locator('.ladder-category').count(),7);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),60);
+    assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
+    assert.equal(await page.getByText(/보호자/).count(),0);
+    await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
+    await page.locator('a[href="/ladder/practice"]').click();
+    await page.waitForURL('**/ladder/practice');
+    assert.equal(await page.locator('.ladder-steps li').count(),6);
+    await page.getByLabel('반복',{exact:true}).selectOption('1');
+    await page.getByRole('button',{name:'1단계 듣기'}).click();
+    await page.getByRole('button',{name:'1단계 듣기'}).getAttribute('aria-pressed').then(v=>assert.equal(v,'true'));
+    await page.getByRole('button',{name:'■ 정지'}).click();
+    const decoded=await page.evaluate(async()=>{
+      const res=await fetch('/audio/ladder/v1/practice/1.mp3');
+      const ctx=new AudioContext();
+      try{return (await ctx.decodeAudioData(await res.arrayBuffer())).duration;}finally{await ctx.close();}
+    });
+    assert.ok(decoded>0.7);
+    await page.getByRole('button',{name:'영어 가리고 복습'}).click();
+    assert.equal(await page.getByRole('button',{name:'영어 정답 보기'}).count(),6);
+    await page.getByRole('button',{name:'영어 정답 보기'}).first().click();
+    assert.equal(await page.getByText('I practice English.',{exact:true}).count(),1);
+    await page.getByRole('checkbox').first().check();
+    await page.reload();
+    assert.ok(await page.getByRole('checkbox').first().isChecked());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
+  } finally {await context.close()}
 });
