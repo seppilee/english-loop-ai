@@ -18,13 +18,12 @@ async function db(){
   await prepared;
   return sql;
 }
-async function totals(sql:ReturnType<typeof postgres>,day:string){
-  const [row]=await sql`SELECT COALESCE(SUM(visits) FILTER(WHERE day=${day}::date),0) AS today,
-    COALESCE(SUM(visits),0) AS total, MIN(day)::text AS since FROM english_loop.public_home_visits`;
-  return {available:true,today:Number(row.today),total:Number(row.total),since:row.since??null,day};
+async function dailyVisits(sql:ReturnType<typeof postgres>,day:string){
+  const [row]=await sql`SELECT COALESCE(SUM(visits),0) AS today FROM english_loop.public_home_visits WHERE day=${day}::date`;
+  return {available:true,today:Number(row.today),day};
 }
 export async function GET(){
-  try{const sql=await db();if(!sql)return response({available:false});return response(await totals(sql,todayKst()))}
+  try{const sql=await db();if(!sql)return response({available:false});return response(await dailyVisits(sql,todayKst()))}
   catch{return response({available:false},503)}
 }
 export async function POST(request:NextRequest){
@@ -42,7 +41,7 @@ export async function POST(request:NextRequest){
       await sql`INSERT INTO english_loop.public_home_visits(day,visits) VALUES(${day}::date,1)
         ON CONFLICT(day) DO UPDATE SET visits=english_loop.public_home_visits.visits+1`;
     }
-    const res=response(await totals(sql,day));
+    const res=response(await dailyVisits(sql,day));
     res.cookies.set(cookieName,day,{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:2*24*60*60,path:'/'});
     return res;
   }catch{return response({available:false},503)}

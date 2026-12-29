@@ -312,11 +312,11 @@ test('English Ladder: themed sections before writing, original audio, repeat and
 test('public home visit counter displays aggregate counts only when available',{timeout:60000},async()=>{
   const {context,page}=await makePage();
   try{
-    await page.route('**/api/public-visits',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({available:true,today:3,total:12,since:'2026-12-29',day:'2026-12-29'})}));
+    await page.route('**/api/public-visits',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({available:true,today:3,day:'2026-12-29'})}));
     await page.goto(base);
     await page.getByLabel('홈 방문 횟수 집계').waitFor();
     assert.match(await page.getByLabel('홈 방문 횟수 집계').innerText(),/오늘 방문 3/);
-    assert.match(await page.getByLabel('홈 방문 횟수 집계').innerText(),/누적 방문 12/);
+    assert.doesNotMatch(await page.getByLabel('홈 방문 횟수 집계').innerText(),/누적/);
     await page.unroute('**/api/public-visits');
     await page.route('**/api/public-visits',route=>route.fulfill({status:503,contentType:'application/json',body:'{"available":false}'}));
     await page.reload();
