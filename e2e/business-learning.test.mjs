@@ -265,6 +265,15 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   try{
     await page.goto(base);
     assert.equal(await page.locator('.ladder-category').count(),9);
+    const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
+    assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
+    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','450단계','755개','3편']);
+    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),7);
+    await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
+    assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
+    await page.locator('#course-everyday summary').click();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
     assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),3);
     assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),30);
@@ -337,6 +346,9 @@ test('public home visit counter displays aggregate counts only when available',{
     await page.goto(base);
     await page.getByLabel('홈 방문 횟수 집계').waitFor();
     assert.match(await page.getByLabel('홈 방문 횟수 집계').innerText(),/오늘 방문 3/);
+    assert.ok(await page.getByLabel('홈 방문 횟수 집계').evaluate(el=>el.getBoundingClientRect().top)>await page.locator('#writing-mission').evaluate(el=>el.getBoundingClientRect().top));
+    assert.equal(await page.locator('.ladder-hero .ladder-visit-counter').count(),0);
+
     assert.doesNotMatch(await page.getByLabel('홈 방문 횟수 집계').innerText(),/누적/);
     await page.unroute('**/api/public-visits');
     await page.route('**/api/public-visits',route=>route.fulfill({status:503,contentType:'application/json',body:'{"available":false}'}));
