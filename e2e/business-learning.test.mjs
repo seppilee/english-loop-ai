@@ -252,7 +252,7 @@ test('개인 학습: 읽기 직접 체크, 세 문장 정답 후 암기 체크, 
     assert.ok(await page.getByText('암기 완료 ✓').isDisabled());
     assert.deepEqual(sync, []);
     await page.getByText('오늘 학습',{exact:true}).last().click();
-    await page.getByText('영화 영어 · 일상 대화',{exact:true}).click();
+    await page.locator('[data-topic="cinema"] summary').click();
     await page.getByText('나만의 영화 영어').click();
     await page.locator('#file').waitFor();
     await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
