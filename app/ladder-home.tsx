@@ -1,3 +1,4 @@
+import { LadderArt } from './ladder-art';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { ladderSections, cinemaSection } from '@/lib/ladder-data';
 import { ArrowUpRight, AudioLines, BookOpen, Clapperboard, Headphones, MessagesSquare, Repeat2, Sparkles, Target, TrendingUp } from 'lucide-react';
@@ -16,11 +17,12 @@ export function LadderHome(){
         <a className="ladder-skip" href="#writing-mission">영작 미션 ↓</a>
       </div>
       <div className="ladder-hero-demo" aria-label="단어를 확장하는 문장 사다리 예시">
+        <LadderArt word="protest"/>
         <div className="ladder-demo-label"><AudioLines size={20} aria-hidden="true"/> LISTEN · SPEAK · REPEAT</div>
         <div className="ladder-demo-step"><small>01 · WORD</small><strong>protest</strong></div>
         <div className="ladder-demo-step"><small>02 · PHRASE</small><strong>student protest</strong></div>
         <div className="ladder-demo-step"><small>03 · SENTENCE</small><strong>Students joined the protest.</strong></div>
-        <div className="ladder-demo-footer"><span>↗</span> 짧은 단어에서 더 긴 문장으로</div>
+
       </div>
     </div>
     <div className="ladder-overview">
@@ -29,21 +31,21 @@ export function LadderHome(){
       <div><strong>555</strong><span>개 MP3</span><small>미국식 영어 발음</small></div>
     </div>
     <div className="ladder-flow ladder-home-flow"><span><Headphones size={18}/> 듣기</span><span><MessagesSquare size={18}/> 따라 말하기</span><span><TrendingUp size={18}/> 문장 확장</span><span><Repeat2 size={18}/> 반복 복습</span></div>
-    <div className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>7개 테마 · 로그인 없이 바로 학습</small></div>
+    <div className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>카드를 눌러 예시부터 시작해 보세요 · 7개 테마</small></div>
     <div className="ladder-category-grid">
     <details className="ladder-category">
-      <summary><span className="ladder-number"><AudioLines size={21} aria-hidden="true"/><b>01</b></span><span><strong>명사와 동사 · 강세가 바뀌는 단어</strong><small>11개 단어 · 명사와 동사의 발음 비교</small></span><span className="ladder-count">11</span></summary>
+      <summary><span className="ladder-number"><AudioLines size={21} aria-hidden="true"/><b>01</b></span><span><strong>명사와 동사 · 강세가 바뀌는 단어</strong><small>11개 단어 · 명사와 동사의 발음 비교</small><span className="ladder-card-example"><b>PROtest → proTEST</b><em>Students joined the protest.</em></span></span><span className="ladder-count">11</span></summary>
       <div className="ladder-category-body">
         <a className="vocabulary-entry" href="/vocabulary/protest"><span>강세 레슨 01</span><strong>protest</strong><small>항의·시위 / 항의하다 · 6단계 문장 사다리</small></a>
         <nav className="vocabulary-list" aria-label="명사와 동사로 배우는 단어"><ul>{vocabularyLessons.map(lesson=><li key={lesson.word}><a href={`/vocabulary/${lesson.word}`}><span>{lesson.no}</span><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul></nav>
       </div>
     </details>
     {ladderSections.map((section,i)=>{const Icon=topicIcons[i]??Sparkles;return <details key={section.id} className="ladder-category" data-topic={section.id}>
-      <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc}</small></span><span className="ladder-count">{section.lessons.length}</span></summary>
+      <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc}</small><span className="ladder-card-example"><b>{section.lessons[0].word} · {section.lessons[0].meaning}</b><em>{section.lessons[0].steps[0].english}</em></span></span><span className="ladder-count">{section.lessons.length}</span></summary>
       <div className="ladder-category-body"><ul className="ladder-word-grid">{section.lessons.map(lesson=><li key={lesson.id}><a href={`/ladder/${lesson.id}`}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul></div>
     </details>})}
     <details className="ladder-category cinema-category">
-      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>07</b></span><span><strong>{cinemaSection.title}</strong><small>짧은 대화 표현을 듣고 3번 따라 말하기</small></span><span className="ladder-count">10</span></summary>
+      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>07</b></span><span><strong>{cinemaSection.title}</strong><small>짧은 대화 표현을 듣고 3번 따라 말하기</small><span className="ladder-card-example"><b>{cinemaSection.lessons[0].word}</b><em>{cinemaSection.lessons[0].meaning}</em></span></span><span className="ladder-count">10</span></summary>
       <div className="ladder-category-body">
         <p className="ladder-cinema-note">실제 영화 대사를 복제하지 않고 영화 같은 대화 상황을 연습하는 자체 제작 콘텐츠예요.</p>
         <ul className="ladder-word-grid">{cinemaSection.lessons.map(lesson=><li key={lesson.id}><a href={`/ladder/${lesson.id}`}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul>
