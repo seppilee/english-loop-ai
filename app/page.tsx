@@ -1,12 +1,14 @@
 'use client';
 import { PastPractice } from './past-practice';
 import { LadderHome } from './ladder-home';
+import { ladderSections,publicMovieSections } from '@/lib/ladder-data';
+import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { practiceMode } from '@/lib/practice-window';
 import { SiteFooter } from './site-footer';
 import { VisitCounter } from './visit-counter';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {clipUrl,preloadClip} from '@/lib/audio-clips';
-import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole,TrendingUp} from 'lucide-react';
+import {BookOpen,ChevronRight,CheckCircle2,Headphones,PenLine,Wallet,GraduationCap,ArrowLeft,CalendarDays,Send,Sparkles,ShieldCheck,RotateCcw,ClipboardCheck,Coins,Menu,Users,Check,LockKeyhole,TrendingUp,Home as HomeIcon,Clapperboard,AudioLines,ChevronDown} from 'lucide-react';
 import {lessonFor,todayKst,normalizeSentence} from '@/lib/lesson';
 import dynamic from 'next/dynamic';
 import type {CourseHistory,CourseId,CourseRecord,RecallEvent} from '@/lib/course-learning';
@@ -50,12 +52,32 @@ function keepPerson(name:string){
  try{if(name)localStorage.setItem(PERSON_KEY,name);else localStorage.removeItem(PERSON_KEY)}catch{}
 }
 const TODAY=()=>todayKst();
+type NavDestination='home'|'words'|'films'|'memorize'|'writing';
+const navItems=[
+ {key:'home',icon:HomeIcon,label:'학습 홈',mobile:'홈',anchor:'learning-home',sub:'학습 안내 · 콘텐츠 현황'},
+ {key:'words',icon:AudioLines,label:'단어·문장 사다리',mobile:'단어 사다리',anchor:'course-list',sub:'강세 · 일상 · 주제별 단어',count:vocabularyLessons.length+1+ladderSections.reduce((n,s)=>n+s.lessons.length,0)},
+ {key:'films',icon:Clapperboard,label:'영화 영어',mobile:'영화 영어',anchor:'course-cinema',sub:'영화별 표현 · 실전 대화',count:publicMovieSections.length,unit:'편'},
+ {key:'memorize',icon:ClipboardCheck,label:'암기·복습',mobile:'암기·복습',anchor:'memory-practice',sub:'3문장 기억하고 말하기'},
+ {key:'writing',icon:PenLine,label:'영작 과정',mobile:'영작',anchor:'writing-mission',sub:'추가 과정 · AI 영작 교정'}
+] as const;
+const movieTitle=(title:string)=>title.split(' (')[0];
+function destinationFromHash(anchor:string):NavDestination{
+ if(anchor==='memory-practice')return 'memorize';
+ if(anchor==='writing-mission')return 'writing';
+ if(anchor==='course-cinema'||anchor.startsWith('movie-'))return 'films';
+ if(anchor==='course-list'||anchor.startsWith('course-'))return 'words';
+ return 'home';
+}
+function isLearningAnchor(anchor:string){return navItems.some(item=>item.anchor===anchor)||anchor==='course-stress'||ladderSections.some(s=>'course-'+s.id===anchor)||publicMovieSections.some(s=>'movie-'+s.id===anchor)}
+
 export default function Home(){
  const [store,setStore]=useState<Store>(initialStore);
 
  const [person,setPerson]=useState('');
  const [nameInput,setNameInput]=useState('');
  const [section,setSection]=useState<'learn'|'memorize'|'packs'|'wallet'>('learn');
+ const [navAnchor,setNavAnchor]=useState('learning-home');
+ const [navRevision,setNavRevision]=useState(0);
  const [selectedPack,setSelectedPack]=useState<CourseId>('exam');
  const [pendingPack,setPendingPack]=useState<CourseId|''>('');
  const [date,setDate]=useState('2026-12-03');
@@ -80,8 +102,40 @@ export default function Home(){
   if(isCourseId(pack)){
    setSelectedPack(pack);
    setSection('packs');
+  }else if(isLearningAnchor(window.location.hash.slice(1))){
+   syncHash();
   }
+  function syncHash(){
+   const course=new URLSearchParams(window.location.search).get('pack');
+   if(isCourseId(course)){
+    setSelectedPack(course);setSection('packs');setNavAnchor('learning-home');setNavRevision(previous=>previous+1);return;
+   }
+   const anchor=window.location.hash.slice(1)||'learning-home';
+   if(!isLearningAnchor(anchor))return;
+   setNavAnchor(anchor);
+   setSection(anchor==='memory-practice'?'memorize':'learn');
+   setNavRevision(previous=>previous+1);
+  }
+  window.addEventListener('hashchange',syncHash);
+  window.addEventListener('popstate',syncHash);
+  return ()=>{window.removeEventListener('hashchange',syncHash);window.removeEventListener('popstate',syncHash)};
  },[]);
+ useEffect(()=>{
+  if(!navRevision)return;
+  const frame=requestAnimationFrame(()=>{
+   if(navAnchor==='learning-home'){window.scrollTo({top:0,behavior:'auto'});return}
+   const target=document.getElementById(navAnchor);
+   if(target instanceof HTMLDetailsElement)target.open=true;
+   target?.scrollIntoView({block:'start',behavior:'auto'});
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[section,navAnchor,navRevision]);
+ function goTo(anchor:string){
+  const next=anchor==='memory-practice'?'memorize':'learn';
+  setNavAnchor(anchor);setSection(next);setNavRevision(previous=>previous+1);
+  const url=anchor==='learning-home'?'/':'/#'+anchor;
+  if(window.location.pathname+window.location.search+window.location.hash!==url)window.history.pushState(null,'',url);
+ }
  useEffect(()=>{
   function syncLocalStorage(event:StorageEvent){
 
@@ -178,7 +232,7 @@ export default function Home(){
   setPerson(name);
   const course=store.activeCourse[`profile:${name}`];
   if(isCourseId(course))setSelectedPack(course);
-  if(section!=='packs')setSection('learn');
+  if(section!=='packs'&&section!=='memorize')setSection('learn');
  }
  function leavePerson(){
   keepPerson('');
@@ -235,6 +289,9 @@ export default function Home(){
  function openPack(pack:CourseId){
   setSelectedPack(pack);
   setSection('packs');
+  setNavAnchor('learning-home');setNavRevision(previous=>previous+1);
+  const url='/?pack='+encodeURIComponent(pack);
+  if(window.location.pathname+window.location.search+window.location.hash!==url)window.history.pushState(null,'',url);
   if(person)void updateStore(previous=>{
    const owner=`profile:${person}`;
    return previous.activeCourse[owner]===pack?previous:{...previous,activeCourse:{...previous.activeCourse,[owner]:pack}};
@@ -301,17 +358,25 @@ export default function Home(){
   const txt=`English Loop AI | ${date}\n${person}\n영작 적립: ${record.writingAward?'완료':'미완료'}\n읽기: ${record.reading?'완료':'미완료'}\n암기: ${record.memory?'완료':'미완료'}\n힌트 차감: ${money(hintCost(record))}\n오늘 순적립: ${money(todayAmount)}\n누적 학습 적립금: ${money(balanceFor(store,person))}`;
   navigator.clipboard.writeText(txt).then(()=>setError('학습 기록을 복사했어요.')).catch(()=>setError('복사 권한을 확인해 주세요.'));
  }
- const nav=([{key:'learn',icon:TrendingUp,label:'오늘 학습'},{key:'memorize',icon:ClipboardCheck,label:'암기 확인'},{key:'packs',icon:BookOpen,label:'영작 과정'}] as const).filter(item=>!selfStudy||item.key==='packs');
+ const activeNav:NavDestination=section==='packs'?'writing':section==='memorize'?'memorize':destinationFromHash(navAnchor);
+ const primaryNav=navItems.filter(item=>item.key==='home'||item.key==='words'||item.key==='films');
+ const secondaryNav=navItems.filter(item=>item.key==='memorize'||item.key==='writing');
+ const navButton=(item:typeof navItems[number])=><a key={item.key} href={'/#'+item.anchor} className={'nav-link '+(activeNav===item.key?'active':'')} aria-current={activeNav===item.key?'location':undefined} onClick={event=>{event.preventDefault();goTo(item.anchor)}}><item.icon size={19} aria-hidden="true"/><span className="sidebar-link-text"><b>{item.label}</b><small>{item.sub}</small></span>{'count' in item?<span className="sidebar-count">{item.count}{'unit' in item?item.unit:'개'}</span>:activeNav===item.key?<ChevronRight size={16} aria-hidden="true"/>:null}</a>;
 
  return <main className="shell" data-student-theme={theme}>
    <aside className="sidebar"><div className="brand"><div className="brand-mark"><TrendingUp size={25}/></div><div><b>english loop<span>.</span></b><small>ENGLISH LADDER</small></div></div>
-     <div className="sidebar-section">ENGLISH LADDER</div>
-     <nav>{nav.map(item=><button key={item.key} className={'nav-link '+(section===item.key?'active':'')} onClick={()=>setSection(item.key)}><item.icon size={19}/><span><span>{item.label}</span>{item.key==='learn'?<small>단어 · 문장 사다리 · 영화 영어</small>:item.key==='memorize'?<small>말하기 · 다시 떠올리기</small>:<small>추가 학습</small>}</span>{section===item.key?<ChevronRight size={17}/>:null}</button>)}</nav>
+     <nav aria-label="주요 학습 메뉴" className="sidebar-learning-nav">
+       <div className="sidebar-section">LEARN · 핵심 학습</div>
+       {primaryNav.map(navButton)}
+       <details className="sidebar-film-list"><summary><span><Clapperboard size={15} aria-hidden="true"/> 영화별 바로가기</span><ChevronDown size={15} aria-hidden="true"/></summary><div className="sidebar-film-links">{publicMovieSections.map(film=><a key={film.id} href={'/#movie-'+film.id} aria-current={navAnchor==='movie-'+film.id&&section==='learn'?'location':undefined} onClick={event=>{event.preventDefault();goTo('movie-'+film.id)}}>{movieTitle(film.title)}<small>{film.lessons.length}</small></a>)}</div></details>
+       <div className="sidebar-section sidebar-secondary-heading">PRACTICE · 보충 학습</div>
+       {secondaryNav.map(navButton)}
+     </nav>
      <div className="sidebar-bottom"><div className="tiny-orb">✦</div><p>듣고 따라 말하고,<br/><strong>한 단계씩 성장해요.</strong></p><span>Listen. Speak. Repeat.</span></div>
    </aside>
    <div className="workspace">
     <header className="topbar"><div className="mobile-brand"><GraduationCap size={21}/><b>english loop<span>.</span></b></div><div className="top-left"><span className="status-dot"/> 영어 반복 학습</div><div className="top-actions"><div className="date-display"><CalendarDays size={15}/> {kstHuman(date)}</div>{person?<button className="user-chip" onClick={leavePerson}><span className="avatar">{person.slice(0,1)}</span>{person}<ChevronRight size={14}/></button>:null}</div></header>
-    <div className="content">
+    <div className="content" id="learning-home">
       {saveError?<p className="message error" role="alert">{saveError}</p>:null}
 
       {section==='learn'?<LadderHome/>:null}
@@ -320,7 +385,7 @@ export default function Home(){
        const value=event.target.value;
        if(isStudentTheme(value))void updateStore(previous=>({...previous,themes:{...previous.themes,[person]:value}}));
       }}>{Object.entries(studentThemes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>:null}
-      {section!=='packs'&&(!person||section==='learn')?<section className="pack-entry" aria-labelledby="pack-entry-title">
+      {section==='learn'?<section className="pack-entry" aria-labelledby="pack-entry-title">
        <div className="pack-entry-heading">
         <h2 id="pack-entry-title">추가 영작 과정</h2>
         <span>무료 데모</span>
@@ -347,14 +412,14 @@ export default function Home(){
        {!person?<p>단어 하나로 영작하면 AI가 교정 문장과 예문 두 개를 만들어 줘요.</p>:null}
       </section>:null}
       {section==='packs'?<>
-       <button type="button" className="secondary pack-entry-back" onClick={()=>setSection('learn')}><ArrowLeft size={16} aria-hidden="true"/> 과정 선택</button>
+       <button type="button" className="secondary pack-entry-back" onClick={()=>goTo('writing-mission')}><ArrowLeft size={16} aria-hidden="true"/> 과정 선택</button>
 
        <SentenceCourse key={`${courseOwner}-${selectedPack}`} course={selectedPack} date={date} history={history} onSave={saveCourseLesson} onRecall={saveCourseRecall} onComplete={checkCourseCompletion} earnsRewards={Boolean(person)&&!selfStudy} writingAward={Boolean(record.writingAward)}/>
-      </>:!person?<><div className="intro"><span className="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span><h1>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></h1><p>직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>내 학습 시작하기</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>내 학습 기록</span>{store.people.map(p=><button key={p} onClick={()=>choosePerson(p)}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 새 학습 기록은 이 브라우저에만 저장됩니다.</p></div></>:
-      <><div className="intro compact"><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
+      </>:!person?<><div className="intro" id={section==='memorize'?'memory-practice':undefined}><span className="eyebrow">{section==='memorize'?'RECALL & PRACTICE':'WELCOME TO YOUR ENGLISH JOURNEY'}</span><h1>{section==='memorize'?<>암기·복습<br/><em>기억하고 말해 보세요.</em></>:<>매일 한 단어,<br/><em>조금씩 더 자신 있게.</em></>}</h1><p>{section==='memorize'?'체험용 별명으로 시작하면 오늘의 세 문장을 확인하고 복습할 수 있어요.':'직접 영작하고, AI에게 교정받고, 세 문장을 내 것으로 만들어 보세요.'}</p></div><div className="login-card"><div className="round-icon"><Users size={24}/></div><h2>내 학습 시작하기</h2><p>체험용 별명을 입력해 주세요. 실제 학생 정보는 입력하지 마세요.</p><div className="inline-form"><input aria-label="체험용 별명" placeholder="체험용 별명을 입력하세요" value={nameInput} onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&join()} maxLength={24}/><button className="primary" onClick={join}>학습 시작 <ChevronRight size={18}/></button></div>{store.people.length>0?<div className="known-people"><span>내 학습 기록</span>{store.people.map(p=><button key={p} onClick={()=>choosePerson(p)}><span className="avatar">{p.slice(0,1)}</span> {p}<ChevronRight size={14}/></button>)}</div>:null}<p className="privacy-hint"><LockKeyhole size={14}/> 새 학습 기록은 이 브라우저에만 저장됩니다.</p></div></>:
+      <><div className="intro compact" id={section==='memorize'?'memory-practice':undefined}><span className="eyebrow">YOUR DAILY LEARNING ROUTINE</span><div className="heading-row"><div><h1>{person}, 오늘도 <em>한 걸음!</em> <span className="flower">✳</span></h1><p>작은 연습이 모여 큰 실력이 돼요. 오늘의 문장을 완성해 볼까요?</p></div><div className="intro-badge"><span>이번 학습</span><strong>{lesson.rank.toString().padStart(2,'0')} <small>/ 5</small></strong></div></div></div>
       {section==='learn'?<><PastPractice key={person} today={date} records={store.records[person]??{}} onSave={savePastPractice}/><div className="section-heading"><span className="step-pill">STEP 01</span><h2>오늘의 단어</h2><span className="subtle">하루 한 단어</span></div>{audioError?<p role="alert" className="message error">{audioError}</p>:null}<WordCard word={lesson.word} meaning={lesson.meaning} tag={`수능 어휘 샘플 · ${lesson.rank}위`} pronunciation={lesson.pronunciation} related={lesson.derivations} onPlay={()=>playPronunciation('word')}/>
         <div className="section-heading space-top"><span className="step-pill">STEP 02</span><h2>나만의 영어 문장 만들기</h2></div><div className="panel"><div className="panel-top"><div><strong>오늘의 단어를 활용해 영작해 보세요.</strong><p>오늘의 단어를 포함해 영어 5단어 이상 쓰고 교정을 받으면 하루 한 번 500원이 적립돼요.</p></div><PenLine size={23} className="muted-icon"/></div><textarea className="writing-input" aria-label="오늘의 영작" placeholder={`예) I perceive...\n\n${lesson.word}를 활용해 자유롭게 문장을 완성해 보세요.`} value={writing} onChange={e=>setWriting(e.target.value)} maxLength={650}/><div className="action-row"><span>영어 {englishWords(writing).length}단어 · 적립 기준 5단어</span><button className="primary" disabled={!canRequestCorrection(writing)||working} onClick={correct}><Sparkles size={17}/>{working?'교정 중...':'AI 영작 교정받기'}<ChevronRight size={16}/></button></div>{error?<div role="alert" className="message error">{error}</div>:null}{feedback?<div className="feedback"><div className="feedback-title"><CheckCircle2 size={18}/> AI 교정 피드백</div><div className="feedback-grid"><div><span>문법 교정</span><p>{feedback.corrected}</p></div><div><span>더 자연스럽게</span><p>{feedback.natural}</p></div><div><span>우리말 해석</span><p>{feedback.korean}</p></div><div><span>이렇게 배워요</span><p>{feedback.explanation}</p></div></div></div>:null}</div>
-        <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 학습 기록 복사</button><button className="primary" onClick={()=>setSection('memorize')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
+        <div className="section-heading space-top"><span className="step-pill">STEP 03</span><h2>오늘의 핵심 3문장</h2><span className="subtle">듣고, 읽고, 기억하기</span></div><div className="examples">{lesson.examples.map((ex,i)=><div className="example" key={ex.english}><span className="example-no">{String(i+1).padStart(2,'0')}</span><div><strong>{ex.english}</strong><p>{ex.korean}</p></div><button aria-label={`${i+1}번 문장 듣기`} className="listen" onClick={()=>playPronunciation(String(i+1))}><Headphones size={19}/></button></div>)}</div><div className="bottom-actions"><button className="secondary" onClick={copyReport}><Send size={17}/> 학습 기록 복사</button><button className="primary" onClick={()=>goTo('memory-practice')}>암기 테스트 하러 가기 <ChevronRight size={17}/></button></div></>:
       section==='memorize'?<><div className="section-heading"><span className="step-pill">STEP 04</span><h2>3문장 암기 도전</h2></div><div className="panel challenge"><div className="round-icon"><ClipboardCheck size={27}/></div><h2>이제 내 문장으로 만들어 볼까요?</h2><p>한국어 뜻을 보고 세 문장을 연습하세요. 세 문장을 모두 맞히면 직접 암기 완료를 기록할 수 있어요.</p><div className="progress-line"><span>암기 미션</span><strong>{record.memory?'완료!':'도전 중'}</strong></div><div className="progress-track"><div style={{width:record.memory?'100%':'0%'}}/></div>{!testOpen&&!record.memory?<button className="primary wide" onClick={()=>{setTestOpen(true);setError('')}}>암기 테스트 시작 <ChevronRight size={17}/></button>:null}{record.memory?<div className="success"><CheckCircle2 size={19}/> 세 문장 암기 완료 · 1,500원 적립</div>:null}</div>
        {practiceMatched&&!record.memory?<p className="message" role="status">세 문장을 기준 문장과 맞게 썼어요. 소리 내어 말한 뒤 아래에서 암기 완료를 눌러 주세요.</p>:null}
        {testOpen&&!record.memory?<div className="panel test-panel">
@@ -419,7 +484,7 @@ export default function Home(){
       {section==='learn'?<VisitCounter/>:null}
       <SiteFooter/>
     </div>
-    {person?<div className="mobile-nav">{nav.map(item=><button key={item.key} className={section===item.key?'selected':''} onClick={()=>setSection(item.key)}><item.icon size={20}/><small>{item.label}</small></button>)}</div>:null}
+    <nav aria-label="모바일 학습 메뉴" className="mobile-nav">{navItems.map(item=><a key={item.key} href={'/#'+item.anchor} className={activeNav===item.key?'selected':''} aria-current={activeNav===item.key?'location':undefined} onClick={event=>{event.preventDefault();goTo(item.anchor)}}><item.icon size={20} aria-hidden="true"/><small>{item.mobile}</small></a>)}</nav>
    </div>
  </main>
 }
