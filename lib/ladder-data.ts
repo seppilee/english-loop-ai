@@ -123,7 +123,20 @@ const sugahNew=movieRows([
 const shared=(id:string)=>cinemaSection.lessons.find(lesson=>lesson.id===id)!;
 export const badDaySection:LadderSection={id:'bad-day',title:'배드 데이 (Bad Day)',desc:'영화 영어 · 일이 꼬였을 때와 일상 대화',lessons:[shared('hands-tied'),shared('out-of-hands'),...badDayNew,shared('figure-it-out')]};
 export const sugahSection:LadderSection={id:'give-me-some-sugah',title:'기브 미 섬 슈가 (Give Me Some Sugah)',desc:'영화 영어 · 직장, 도전과 새로운 시작',lessons:[shared('hands-tied'),shared('out-of-hands'),...sugahNew]};
-export const publicMovieSections=[badDaySection,sugahSection];
+const officeRomanceNew=movieRows([
+ ['for-the-record','For the record.','분명히 해 두자면.','회의에서 공식적으로 입장을 명확히 할 때','For the record.','For the record, I support the new schedule.','분명히 해 두자면 저는 새 일정에 찬성해요.','Let us add that to the meeting notes.','회의록에 그 내용을 추가합시다.'],
+ ['off-chance','On the off chance.','혹시 모르니.','가능성은 낮지만 미리 대비할 때','On the off chance.','I brought a spare charger on the off chance that someone needs one.','혹시 누군가 필요할까 봐 여분 충전기를 가져왔어요.','It is always good to be prepared.','미리 준비해 두면 좋죠.'],
+ ['take-over','Take over.','인계받다·책임을 맡다.','다른 사람의 역할이나 업무를 이어받을 때','Take over.','I can take over the project while Mia is away.','미아가 자리를 비울 동안 제가 프로젝트를 맡을 수 있어요.','She will send me the handover notes.','그녀가 인수인계 자료를 보내 줄 거예요.'],
+ ['up-for-it',"I'm up for it.",'할 준비가 됐어요.','새로운 제안이나 도전을 흔쾌히 받아들일 때',"I'm up for it.","If we need another volunteer, I'm up for it.",'지원자가 한 명 더 필요하면 제가 할게요.','Let me know what I need to do.','제가 무엇을 해야 할지 알려 주세요.'],
+ ['moving-forward','Moving forward.','앞으로는·향후.','회의 후 다음 방향이나 새로운 방침을 말할 때','Moving forward.','Moving forward, we will share updates every Friday.','앞으로는 매주 금요일에 진행 상황을 공유할 거예요.','That should keep everyone informed.','그러면 모두가 상황을 알 수 있겠죠.'],
+ ['catch-me-up','Catch me up.','상황을 알려 주세요.','놓친 업무 진행 상황을 간단히 공유받을 때','Catch me up.','Could you catch me up on the morning meeting?','오전 회의 내용을 간단히 알려 주실래요?','I will send you a quick summary.','간단한 요약을 보내 드릴게요.'],
+ ['factor-in','Factor in.','고려하다·계산에 넣다.','예산과 일정에 필요한 변수를 반영할 때','Factor in.','We need to factor in delivery costs before setting the price.','가격을 정하기 전에 배송비도 고려해야 해요.','Let us check the full budget first.','먼저 전체 예산을 확인해요.'],
+ ['other-way-around','The other way around.','그 반대예요.','순서나 관계가 반대일 때 바로잡는 표현','The other way around.','I thought Sam would cover my shift, but it was the other way around.','샘이 제 근무를 대신할 줄 알았는데 그 반대였어요.','I will cover his shift instead.','대신 제가 그의 근무를 맡을게요.'],
+ ['carve-out-time','Carve out time.','시간을 따로 마련하다.','바쁜 일정 중 시간을 의식적으로 확보할 때','Carve out time.','I try to carve out time for English practice before work.','출근 전에 영어 연습 시간을 따로 마련하려고 해요.','Even ten minutes can help.','10분만으로도 도움이 될 수 있어요.'],
+ ['overqualified','Overqualified.','자격이나 경력이 필요 이상으로 높은.','채용에서 직무 요구 수준보다 경력이 높다는 뜻','Overqualified.','She might be overqualified for an entry-level position.','그녀는 신입 직무에 비해 경력이 너무 많을 수 있어요.','We should ask what kind of role she wants.','그녀가 어떤 역할을 원하는지 물어봐야 해요.'],
+] as const);
+export const officeRomanceSection:LadderSection={id:'office-romance',title:'오피스 로맨스 (Office Romance)',desc:'영화 영어 · 직장, 회의와 업무 인수인계',lessons:officeRomanceNew};
+export const publicMovieSections=[badDaySection,sugahSection,officeRomanceSection];
 // Preserve earlier practice URLs and audio, without listing them as a third movie.
 export const movieSections=[cinemaSection,...publicMovieSections];
 export const allLadderLessons=[...ladderSections.flatMap(section=>section.lessons),...new Map(movieSections.flatMap(section=>section.lessons).map(lesson=>[lesson.id,lesson])).values()];

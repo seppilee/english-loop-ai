@@ -1,16 +1,21 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {allLadderLessons,ladderSections,cinemaSection,movieSections,publicMovieSections} from '../lib/ladder-data';
-test('50 additional vocabulary lessons in five named groups and 3 movie themes with unique audio',()=>{
+test('50 additional vocabulary lessons in five named groups and 3 public movie themes with unique audio',()=>{
   assert.equal(ladderSections.length,5);
   for(const group of ladderSections){assert.equal(group.lessons.length,10);for(const l of group.lessons){assert.equal(l.steps.length,6);assert.ok(l.steps.every(s=>s.english.includes(l.word)&&s.korean));}}
-  assert.equal(publicMovieSections.length,2);
-  assert.equal(new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size,18);
+  assert.equal(publicMovieSections.length,3);
+  assert.equal(new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size,28);
   assert.equal(cinemaSection.lessons.length,10);
+  const latest=publicMovieSections[2];
+  assert.equal(latest.id,"office-romance");
+  assert.equal(new Set(latest.lessons.map(l=>l.word.toLowerCase())).size,10);
+  const prior=new Set(movieSections.slice(0,-1).flatMap(s=>s.lessons.map(l=>l.id)));
+  assert.ok(latest.lessons.every(l=>!prior.has(l.id)));
   assert.ok(cinemaSection.lessons.every(l=>l.steps.length===3));
   for(const section of movieSections)assert.equal(section.lessons.length,10);
-  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,75);
-  assert.equal(allLadderLessons.length,75);
+  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,85);
+  assert.equal(allLadderLessons.length,85);
 });
 
 import {readFileSync} from 'node:fs';
@@ -23,5 +28,5 @@ test('every new lesson has all required static MP3 clips',()=>{
     assert.ok(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===0xff,`${lesson.id}/${label} MP3 header`);
     count++;
   }
-  assert.equal(count,450);
+  assert.equal(count,490);
 });

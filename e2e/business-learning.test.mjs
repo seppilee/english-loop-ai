@@ -264,11 +264,11 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),8);
+    assert.equal(await page.locator('.ladder-category').count(),9);
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
-    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),2);
-    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),20);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),70);
+    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),3);
+    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),30);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),80);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
     assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
@@ -276,6 +276,13 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.equal(await page.locator('[data-topic="bad-day"] .ladder-word-grid a').count(),10);
     await page.getByText('기브 미 섬 슈가 (Give Me Some Sugah)',{exact:true}).click();
     assert.equal(await page.locator('[data-topic="give-me-some-sugah"] .ladder-word-grid a').count(),10);
+    await page.getByText('오피스 로맨스 (Office Romance)',{exact:true}).click();
+    assert.equal(await page.locator('[data-topic="office-romance"] .ladder-word-grid a').count(),10);
+    await page.locator('[data-topic="office-romance"] a[href="/ladder/office-romance/for-the-record"]').click();
+    await page.waitForURL('**/ladder/office-romance/for-the-record');
+    assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/office-romance/off-chance');
+    await page.goto(base);
+    await page.getByText('기브 미 섬 슈가 (Give Me Some Sugah)',{exact:true}).click();
     await page.locator('[data-topic="give-me-some-sugah"] a[href="/ladder/give-me-some-sugah/hands-tied"]').click();
     await page.waitForURL('**/ladder/give-me-some-sugah/hands-tied');
     assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/give-me-some-sugah/out-of-hands');
