@@ -252,8 +252,7 @@ test('개인 학습: 읽기 직접 체크, 세 문장 정답 후 암기 체크, 
     assert.ok(await page.getByText('암기 완료 ✓').isDisabled());
     assert.deepEqual(sync, []);
     await page.getByText('오늘 학습',{exact:true}).last().click();
-    await page.locator('[data-topic="cinema"] summary').click();
-    await page.getByText('나만의 영화 영어').click();
+    await page.getByRole('link',{name:/나만의 영화 영어/}).click();
     await page.locator('#file').waitFor();
     await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
     await page.getByText(/파일인지 확인/).waitFor();
@@ -265,11 +264,11 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),9);
+    assert.equal(await page.locator('.ladder-category').count(),8);
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
-    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),3);
-    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),30);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),80);
+    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),2);
+    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),20);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),70);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
     assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
@@ -277,6 +276,13 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.equal(await page.locator('[data-topic="bad-day"] .ladder-word-grid a').count(),10);
     await page.getByText('기브 미 섬 슈가 (Give Me Some Sugah)',{exact:true}).click();
     assert.equal(await page.locator('[data-topic="give-me-some-sugah"] .ladder-word-grid a').count(),10);
+    await page.locator('[data-topic="give-me-some-sugah"] a[href="/ladder/give-me-some-sugah/hands-tied"]').click();
+    await page.waitForURL('**/ladder/give-me-some-sugah/hands-tied');
+    assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/give-me-some-sugah/out-of-hands');
+    await page.getByRole('link',{name:'다음 레슨 →'}).click();
+    await page.waitForURL('**/ladder/give-me-some-sugah/out-of-hands');
+    assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/give-me-some-sugah/not-up-to-me');
+    await page.goto(base);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
     await page.locator('a[href="/ladder/practice"]').click();
     await page.waitForURL('**/ladder/practice');
@@ -301,4 +307,20 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
   } finally {await context.close()}
+});
+
+test('public home visit counter displays aggregate counts only when available',{timeout:60000},async()=>{
+  const {context,page}=await makePage();
+  try{
+    await page.route('**/api/public-visits',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({available:true,today:3,total:12,since:'2026-12-29',day:'2026-12-29'})}));
+    await page.goto(base);
+    await page.getByLabel('홈 방문 횟수 집계').waitFor();
+    assert.match(await page.getByLabel('홈 방문 횟수 집계').innerText(),/오늘 방문 3/);
+    assert.match(await page.getByLabel('홈 방문 횟수 집계').innerText(),/누적 방문 12/);
+    await page.unroute('**/api/public-visits');
+    await page.route('**/api/public-visits',route=>route.fulfill({status:503,contentType:'application/json',body:'{"available":false}'}));
+    await page.reload();
+    await page.waitForTimeout(300);
+    assert.equal(await page.getByLabel('홈 방문 횟수 집계').count(),0);
+  }finally{await context.close()}
 });
