@@ -378,3 +378,23 @@
 .mobile-nav button.selected{color:#2f48bd;background:#d9eeff}
 .ladder-category-grid [data-topic="bad-day"] .ladder-number{background:#ffdce8;color:#ad164e}
 .ladder-category-grid [data-topic="give-me-some-sugah"] .ladder-number{background:#ffe9a2;color:#865600}
+
+
+/* Movie English is a single, expandable collection of independently playable themes. */
+.ladder-cinema-group{grid-column:1/-1;margin-top:7px;border:1px solid #e7ddca;border-radius:20px;padding:19px;background:linear-gradient(145deg,#fff8e9,#fffdf7);min-width:0}
+.ladder-cinema-group-header{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.ladder-cinema-group-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:14px;background:#ffdfa5;color:#9b4d0a}
+.ladder-cinema-group-header>div{min-width:0;flex:1}
+.ladder-cinema-group-header small{display:block;font-size:10px;font-weight:850;letter-spacing:1.3px;color:#9b4d0a}
+.ladder-cinema-group-header h3{margin:3px 0;font-size:21px;color:#242547;letter-spacing:-.6px}
+.ladder-cinema-group-header p{margin:0;font-size:12px;color:#5c6477;line-height:1.5;word-break:keep-all}
+.ladder-cinema-group-total{color:#9b4d0a;font-weight:800;font-size:12px;background:#fff0cd;border-radius:99px;padding:8px 12px;white-space:nowrap}
+.ladder-cinema-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.ladder-category-grid .ladder-cinema-themes .cinema-category{grid-column:auto;min-width:0;border-color:#e9e3d6}
+.ladder-category-grid .ladder-cinema-themes .cinema-category[open]{grid-column:1/-1}
+.ladder-category-grid .ladder-cinema-themes .cinema-category summary{min-height:184px;padding:13px;gap:8px;grid-template-columns:40px minmax(0,1fr) auto}
+.ladder-category-grid .ladder-cinema-themes .ladder-number{width:40px;height:48px}
+.ladder-category-grid .ladder-cinema-themes .ladder-count{padding:5px 7px;font-size:11px}
+.ladder-category-grid .ladder-cinema-themes summary strong{overflow-wrap:anywhere}
+@media(max-width:1199px){.ladder-cinema-themes{grid-template-columns:1fr}.ladder-category-grid .ladder-cinema-themes .cinema-category summary{min-height:0}}
+@media(max-width:510px){.ladder-cinema-group{padding:12px;border-radius:16px}.ladder-cinema-group-header{display:grid;grid-template-columns:43px minmax(0,1fr);gap:8px 10px;align-items:start}.ladder-cinema-group-icon{width:43px;height:43px}.ladder-cinema-group-total{grid-column:2;justify-self:start;margin:0;padding:5px 9px}.ladder-cinema-group-header h3{font-size:19px}.ladder-cinema-group-header p{font-size:11px}.ladder-category-grid .ladder-cinema-themes .cinema-category summary{padding:11px;gap:7px}}

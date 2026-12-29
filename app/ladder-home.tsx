@@ -44,14 +44,23 @@ export function LadderHome(){
       <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc}</small><span className="ladder-card-example"><b>{section.lessons[0].word} · {section.lessons[0].meaning}</b><em>{section.lessons[0].steps[0].english}</em></span></span><span className="ladder-count">{section.lessons.length}</span></summary>
       <div className="ladder-category-body"><ul className="ladder-word-grid">{section.lessons.map(lesson=><li key={lesson.id}><a href={`/ladder/${lesson.id}`}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul></div>
     </details>})}
+    <section className="ladder-cinema-group" aria-labelledby="cinema-group-title">
+      <header className="ladder-cinema-group-header">
+        <span className="ladder-cinema-group-icon"><Clapperboard size={25} aria-hidden="true"/></span>
+        <div><small>07 · MOVIE ENGLISH</small><h3 id="cinema-group-title">영화 영어</h3><p>영화별 상황 속 표현을 듣고 3번 따라 말해 보세요.</p></div>
+        <span className="ladder-cinema-group-total">{movieSections.length}개 테마 · {movieSections.reduce((n,s)=>n+s.lessons.length,0)}개 카드</span>
+      </header>
+      <div className="ladder-cinema-themes">
     {movieSections.map((movie,i)=><details key={movie.id} className="ladder-category cinema-category" data-topic={movie.id}>
-      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{String(7+i).padStart(2,'0')}</b></span><span><strong>{movie.title}</strong><small>{i===0?'짧은 대화 표현을 듣고 3번 따라 말하기':movie.desc+' · 10문장 카드'}</small><span className="ladder-card-example"><b>{movie.lessons[i===0?0:2].word}</b><em>{movie.lessons[i===0?0:2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
+      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{'07-'+String(i+1)}</b></span><span><strong>{i===0?'일상 대화':movie.title}</strong><small>{i===0?'짧은 대화 표현을 듣고 3번 따라 말하기':movie.desc.replace(/^영화 영어 · /,'')+' · 10문장 카드'}</small><span className="ladder-card-example"><b>{movie.lessons[i===0?0:2].word}</b><em>{movie.lessons[i===0?0:2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
       <div className="ladder-category-body">
         <p className="ladder-cinema-note">학습을 위해 자체 제작한 예문입니다. 실제 영화 대본과 음성을 사용하지 않습니다. 이미 익힌 표현도 다른 테마에서 반복해 보세요.</p>
         <ul className="ladder-word-grid">{movie.lessons.map(lesson=><li key={lesson.id}><a href={'/ladder/'+lesson.id}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul>
         {i===0?<a className="cinema-entry" href="/cinema.html"><span><strong>나만의 영화 영어</strong><small style={{display:'block'}}>기존 개인 학습 파일 열기 · 듣기와 말하기</small></span><span aria-hidden="true">›</span></a>:null}
       </div>
     </details>)}
+      </div>
+    </section>
     </div>
   </section>
 }
