@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {LadderLesson} from '@/lib/ladder-data';
 import Link from 'next/link';
+import { LadderArt } from '../../ladder-art';
 
 export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLesson;section:string;previous?:string;next?:string}){
   const [repeat,setRepeat]=useState(3);
@@ -31,9 +32,9 @@ export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLess
     };advance();
   }
   function toggleCheck(i:number){setChecked(old=>{const updated=old.includes(i)?old.filter(j=>j!==i):[...old,i];try{localStorage.setItem(storageKey,JSON.stringify(updated))}catch{}return updated})}
-  return <main className="ladder-practice">
+  return <main className="ladder-practice ladder-story">
     <Link className="ladder-back" href="/">← English Ladder 전체</Link>
-    <header className="ladder-hero"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p></header>
+    <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p></div><LadderArt word={lesson.word} cinema={lesson.steps.length===3}/></header>
     <div className="ladder-controls" aria-label="반복 학습 설정">
       <label>반복 <select aria-label="반복" value={repeat} onChange={e=>{stop();setRepeat(Number(e.target.value))}}><option value={1}>1회</option><option value={3}>3회</option><option value={5}>5회</option></select></label>
       <label>속도 <select aria-label="속도" value={speed} onChange={e=>{stop();setSpeed(Number(e.target.value))}}><option value={.8}>0.8배</option><option value={1}>1배</option><option value={1.2}>1.2배</option></select></label>
@@ -42,7 +43,7 @@ export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLess
       <p role="status" aria-live="polite">{status||'듣고, 1.8초 쉬는 동안 따라 말해 보세요.'}</p>
     </div>
     <section className="ladder-recall">
-      <div><h2>문장 사다리</h2><p>한 문장씩 듣고 따라 읽은 뒤 한국어만 보고 다시 말해 보세요.</p></div>
+      <div><h2>문장 사다리</h2><p>짧은 문장에서 시작해 한 계단씩 올라가세요. 듣고 따라 읽은 뒤 한국어만 보고 다시 말해 보세요.</p></div>
       <button className="ladder-button" onClick={()=>{setHidden(!hidden);setRevealed([])}} aria-pressed={hidden}>{hidden?'영어 다시 보기':'영어 가리고 복습'}</button>
       <div className="ladder-progress" role="status">내 복습 체크 {checked.length}/{lesson.steps.length}</div>
     </section>
