@@ -98,4 +98,30 @@ const cinemaRows=[
  ['figure-it-out','We’ll figure it out.','우리가 해결해 볼게요.','문제의 해결책을 찾는 상황','We will figure it out.','We will figure it out if we work together.','함께하면 해결책을 찾을 수 있을 거예요.','Let us start with what we know.','우리가 아는 것부터 시작해요.'],
 ] as const;
 export const cinemaSection:LadderSection={id:'cinema',title:'영화 영어 · 일상 대화',desc:'영화 같은 상황으로 만든 오리지널 영어 표현',lessons:cinemaRows.map(([id,word,meaning,tip,short,long,longKo,reply,replyKo])=>({id,word,meaning,tip,steps:[step(short,meaning),step(long,longKo),step(reply,replyKo)]}))};
-export const allLadderLessons=[...ladderSections.flatMap(section=>section.lessons),...cinemaSection.lessons];
+// Film titles identify learning themes, not a claim that these are film quotations.
+const movieRows=(rows:readonly (readonly [string,string,string,string,string,string,string,string,string])[]):LadderLesson[] =>
+  rows.map(([id,word,meaning,tip,short,long,longKo,reply,replyKo])=>({id,word,meaning,tip,steps:[step(short,meaning),step(long,longKo),step(reply,replyKo)]}));
+const badDayNew=movieRows([
+ ['had-better',"I've had better.",'썩 좋진 않네요.','하루가 잘 풀리지 않았을 때',"I've had better.","I've had better days, but I'm doing okay.",'더 좋은 날도 있었지만 괜찮아요.','Tomorrow is a fresh start.','내일은 새로운 시작이에요.'],
+ ['let-it-slide','Let it slide.','그냥 넘어가요.','작은 실수는 한 번 눈감아 주는 상황','Let it slide.','Can we let it slide this time?','이번만 그냥 넘어가면 안 될까요?','I will be more careful next time.','다음에는 더 조심할게요.'],
+ ['my-jam',"That's my jam.",'딱 제 취향이에요.','좋아하는 음악이나 활동을 말할 때',"That's my jam.","Old soul music? That's my jam.",'옛날 소울 음악이요? 딱 제 취향이에요.','I listen to it whenever I need a break.','쉴 때마다 그 음악을 들어요.'],
+ ['noodle-on-it',"I'll noodle on it.",'곰곰이 생각해 볼게요.','당장 결정하지 않고 생각할 시간이 필요할 때',"I'll noodle on it.","I'll noodle on it and get back to you tomorrow.",'곰곰이 생각하고 내일 답변드릴게요.','There is no need to decide right now.','지금 당장 결정할 필요는 없어요.'],
+ ['got-your-back',"I've got your back.",'제가 든든한 지원군이 될게요.','곤란한 상황에서 편이 되어줄 때',"I've got your back.","If things get tricky, I've got your back.",'상황이 어려워지면 제가 도와줄게요.','We can handle this together.','우리가 함께 해결할 수 있어요.'],
+ ['in-denial',"We're in denial.",'우리가 현실을 부정하고 있어요.','문제를 애써 인정하지 않을 때',"We're in denial.","I think we're in denial about the problem.",'우리 문제를 인정하지 않고 있는 것 같아요.','Let us face the facts and make a plan.','현실을 직시하고 계획을 세워요.'],
+ ['pinky-promise','Pinky promise me.','새끼손가락 걸고 약속해.','친구나 가족과 장난스럽게 약속할 때','Pinky promise me.','Pinky promise me that you will call.','전화하겠다고 새끼손가락 걸고 약속해.','Okay, I promise.','좋아, 약속할게.'],
+] as const);
+const sugahNew=movieRows([
+ ['not-up-to-me',"It's not up to me.",'제가 결정할 일이 아니에요.','결정 권한이 없을 때',"It's not up to me.","I'd like to approve it, but it's not up to me.",'승인하고 싶지만 제가 결정할 일이 아니에요.','The team will decide together.','팀이 함께 결정할 거예요.'],
+ ['no-choice','I had no choice.','다른 선택의 여지가 없었어요.','선택지가 없었던 결정을 설명할 때','I had no choice.','I had no choice but to change my plan.','계획을 바꿀 수밖에 없었어요.','I did what I could.','제가 할 수 있는 건 다 했어요.'],
+ ['something-came-up','Something came up.','갑자기 일이 생겼어요.','약속을 변경해야 할 때','Something came up.','Something came up, so I need to leave early.','갑자기 일이 생겨서 일찍 가야 해요.','Can we meet another day?','다른 날 만날 수 있을까요?'],
+ ['mind-made-up','My mind is made up.','마음을 이미 정했어요.','결심을 단호하게 말할 때','My mind is made up.','My mind is made up, so I am moving forward.','마음을 정했으니 앞으로 나아갈 거예요.','I am ready to try something new.','새로운 것에 도전할 준비가 됐어요.'],
+ ['use-a-hand','I could use a hand.','도움이 좀 필요해요.','부담 없이 도움을 요청할 때','I could use a hand.','I could use a hand with these boxes.','이 상자들을 옮기는 데 도움이 필요해요.','Could you help me for a minute?','잠깐 도와주실래요?'],
+ ['quick-study',"I'm a quick study.",'저는 빨리 배우는 편이에요.','새로운 일에 적응할 자신을 표현할 때',"I'm a quick study.","I'm a quick study, so I'll learn the process soon.",'저는 빨리 배우는 편이라 곧 업무 절차를 익힐 거예요.','Show me how you do it.','어떻게 하는지 보여 주세요.'],
+ ['a-natural',"You're a natural.",'정말 타고났네요.','새로운 일을 잘하는 사람을 칭찬할 때',"You're a natural.","You're a natural at decorating cakes.",'케이크 장식에 재능이 있으시네요.','Keep practicing and trust yourself.','계속 연습하고 자신을 믿으세요.'],
+ ['leap-of-faith','Take a leap of faith.','믿고 한번 도전해 봐요.','불확실하지만 새로운 시작을 권할 때','Take a leap of faith.','Sometimes you need to take a leap of faith.','때로는 믿고 과감히 도전해야 해요.','Start with one small step.','작은 한 걸음부터 시작하세요.'],
+] as const);
+const shared=(id:string)=>cinemaSection.lessons.find(lesson=>lesson.id===id)!;
+export const badDaySection:LadderSection={id:'bad-day',title:'배드 데이 (Bad Day)',desc:'영화 영어 · 일이 꼬였을 때와 일상 대화',lessons:[shared('hands-tied'),shared('out-of-hands'),...badDayNew,shared('figure-it-out')]};
+export const sugahSection:LadderSection={id:'give-me-some-sugah',title:'기브 미 섬 슈가 (Give Me Some Sugah)',desc:'영화 영어 · 직장, 도전과 새로운 시작',lessons:[shared('hands-tied'),shared('out-of-hands'),...sugahNew]};
+export const movieSections=[cinemaSection,badDaySection,sugahSection];
+export const allLadderLessons=[...ladderSections.flatMap(section=>section.lessons),...new Map(movieSections.flatMap(section=>section.lessons).map(lesson=>[lesson.id,lesson])).values()];

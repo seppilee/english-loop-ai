@@ -34,7 +34,7 @@ export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLess
   function toggleCheck(i:number){setChecked(old=>{const updated=old.includes(i)?old.filter(j=>j!==i):[...old,i];try{localStorage.setItem(storageKey,JSON.stringify(updated))}catch{}return updated})}
   return <main className="ladder-practice ladder-story">
     <Link className="ladder-back" href="/">← English Ladder 전체</Link>
-    <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p></div><LadderArt word={lesson.word} cinema={lesson.steps.length===3}/></header>
+    <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p>{lesson.steps.length===3?<p className="ladder-tip">학습을 위해 자체 제작한 예문과 음성입니다.</p>:null}</div><LadderArt word={lesson.word} cinema={lesson.steps.length===3}/></header>
     <div className="ladder-controls" aria-label="반복 학습 설정">
       <label>반복 <select aria-label="반복" value={repeat} onChange={e=>{stop();setRepeat(Number(e.target.value))}}><option value={1}>1회</option><option value={3}>3회</option><option value={5}>5회</option></select></label>
       <label>속도 <select aria-label="속도" value={speed} onChange={e=>{stop();setSpeed(Number(e.target.value))}}><option value={.8}>0.8배</option><option value={1}>1배</option><option value={1.2}>1.2배</option></select></label>
@@ -57,7 +57,7 @@ export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLess
         <label><input type="checkbox" checked={checked.includes(i)} onChange={()=>toggleCheck(i)}/> 소리 내어 복습했어요</label></div>
       </div>
     </li>)}</ol>
-    <p className="ladder-tip">복습 체크는 이 기기에만 저장됩니다. 기존 영작 미션 적립금과 별개입니다.</p>
+    <p className="ladder-tip">복습 체크는 이 기기에만 저장됩니다.</p>
     <nav className="ladder-navigation">{previous?<Link href={'/ladder/'+previous}>← 이전 레슨</Link>:<Link href="/">← 전체 학습</Link>}{next?<Link href={'/ladder/'+next}>다음 레슨 →</Link>:<Link href="/">전체 주제 →</Link>}</nav>
   </main>;
 }

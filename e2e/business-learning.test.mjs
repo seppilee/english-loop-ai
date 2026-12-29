@@ -265,10 +265,15 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),7);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),60);
+    assert.equal(await page.locator('.ladder-category').count(),9);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),80);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
+    assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
+    await page.getByText('배드 데이 (Bad Day)',{exact:true}).click();
+    assert.equal(await page.locator('[data-topic="bad-day"] .ladder-word-grid a').count(),10);
+    await page.getByText('기브 미 섬 슈가 (Give Me Some Sugah)',{exact:true}).click();
+    assert.equal(await page.locator('[data-topic="give-me-some-sugah"] .ladder-word-grid a').count(),10);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
     await page.locator('a[href="/ladder/practice"]').click();
     await page.waitForURL('**/ladder/practice');

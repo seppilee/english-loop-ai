@@ -361,3 +361,20 @@
 .ladder-story .ladder-reveal{color:#213d8d;font-weight:700}
 @media(max-width:800px){.ladder-story .ladder-story-hero{grid-template-columns:1fr}.ladder-story .ladder-illustration{max-height:300px}.ladder-story .ladder-steps li:nth-child(n){width:100%}.ladder-story .ladder-steps{padding:10px}.ladder-story .ladder-steps li{padding:14px}}
 @media(max-width:510px){.ladder-home .ladder-home-hero{padding:20px 16px;gap:14px}.ladder-home-hero .ladder-hero-demo{padding:8px}.ladder-home-hero .ladder-illustration{max-height:140px}.ladder-home-hero .ladder-demo-step:nth-child(n){min-height:0}.ladder-home-hero .ladder-demo-step strong{font-size:11px}.ladder-home-hero .ladder-demo-label{font-size:9px}.ladder-category-grid .ladder-category summary{min-height:132px;grid-template-columns:43px minmax(0,1fr) auto}.ladder-story .ladder-illustration{max-height:220px}.ladder-story .ladder-steps li{border-radius:14px}}
+
+/* Match the navigation rail to the illustrated English Ladder identity. */
+.sidebar{background:#fffdf7;border-right:1px solid #e9e3d6}
+.sidebar .brand-mark{background:#c2004d;transform:rotate(-5deg)}
+.sidebar .brand b span{color:#c2004d}
+.sidebar .sidebar-section{color:#2f48bd}
+.sidebar .nav-link{color:#4a5064;align-items:center}
+.sidebar .nav-link small{display:block;font-size:10px;color:#68738e;margin-top:3px;font-weight:600;line-height:1.4}
+.sidebar .nav-link.active{background:#d9eeff;color:#2f48bd}
+.sidebar .nav-link:hover:not(.active){background:#fff1c9}
+.sidebar .sidebar-bottom{background:#ffdf75;color:#1d1a2b;border:1px solid #f4ce68}
+.sidebar .sidebar-bottom .tiny-orb{color:#c2004d}
+.sidebar .sidebar-bottom p,.sidebar .sidebar-bottom strong,.sidebar .sidebar-bottom span{color:#39364a}
+.topbar .mobile-brand svg{color:#c2004d}
+.mobile-nav button.selected{color:#2f48bd;background:#d9eeff}
+.ladder-category-grid [data-topic="bad-day"] .ladder-number{background:#ffdce8;color:#ad164e}
+.ladder-category-grid [data-topic="give-me-some-sugah"] .ladder-number{background:#ffe9a2;color:#865600}
