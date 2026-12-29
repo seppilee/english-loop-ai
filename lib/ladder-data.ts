@@ -123,5 +123,7 @@ const sugahNew=movieRows([
 const shared=(id:string)=>cinemaSection.lessons.find(lesson=>lesson.id===id)!;
 export const badDaySection:LadderSection={id:'bad-day',title:'배드 데이 (Bad Day)',desc:'영화 영어 · 일이 꼬였을 때와 일상 대화',lessons:[shared('hands-tied'),shared('out-of-hands'),...badDayNew,shared('figure-it-out')]};
 export const sugahSection:LadderSection={id:'give-me-some-sugah',title:'기브 미 섬 슈가 (Give Me Some Sugah)',desc:'영화 영어 · 직장, 도전과 새로운 시작',lessons:[shared('hands-tied'),shared('out-of-hands'),...sugahNew]};
-export const movieSections=[cinemaSection,badDaySection,sugahSection];
+export const publicMovieSections=[badDaySection,sugahSection];
+// Preserve earlier practice URLs and audio, without listing them as a third movie.
+export const movieSections=[cinemaSection,...publicMovieSections];
 export const allLadderLessons=[...ladderSections.flatMap(section=>section.lessons),...new Map(movieSections.flatMap(section=>section.lessons).map(lesson=>[lesson.id,lesson])).values()];

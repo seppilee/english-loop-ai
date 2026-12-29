@@ -4,7 +4,7 @@ import type {LadderLesson} from '@/lib/ladder-data';
 import Link from 'next/link';
 import { LadderArt } from '../../ladder-art';
 
-export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLesson;section:string;previous?:string;next?:string}){
+export function LadderPractice({lesson,section,previous,next,basePath='/ladder/'}:{lesson:LadderLesson;section:string;previous?:string;next?:string;basePath?:string}){
   const [repeat,setRepeat]=useState(3);
   const [speed,setSpeed]=useState(1);
   const [status,setStatus]=useState('');
@@ -58,6 +58,6 @@ export function LadderPractice({lesson,section,previous,next}:{lesson:LadderLess
       </div>
     </li>)}</ol>
     <p className="ladder-tip">복습 체크는 이 기기에만 저장됩니다.</p>
-    <nav className="ladder-navigation">{previous?<Link href={'/ladder/'+previous}>← 이전 레슨</Link>:<Link href="/">← 전체 학습</Link>}{next?<Link href={'/ladder/'+next}>다음 레슨 →</Link>:<Link href="/">전체 주제 →</Link>}</nav>
+    <nav className="ladder-navigation">{previous?<Link href={basePath+previous}>← 이전 레슨</Link>:<Link href="/">← 전체 학습</Link>}{next?<Link href={basePath+next}>다음 레슨 →</Link>:<Link href="/">전체 주제 →</Link>}</nav>
   </main>;
 }

@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {allLadderLessons,ladderSections,cinemaSection,movieSections} from '../lib/ladder-data';
+import {allLadderLessons,ladderSections,cinemaSection,movieSections,publicMovieSections} from '../lib/ladder-data';
 test('50 additional vocabulary lessons in five named groups and 3 movie themes with unique audio',()=>{
   assert.equal(ladderSections.length,5);
   for(const group of ladderSections){assert.equal(group.lessons.length,10);for(const l of group.lessons){assert.equal(l.steps.length,6);assert.ok(l.steps.every(s=>s.english.includes(l.word)&&s.korean));}}
+  assert.equal(publicMovieSections.length,2);
+  assert.equal(new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size,18);
   assert.equal(cinemaSection.lessons.length,10);
   assert.ok(cinemaSection.lessons.every(l=>l.steps.length===3));
   for(const section of movieSections)assert.equal(section.lessons.length,10);
