@@ -266,6 +266,9 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   try{
     await page.goto(base);
     assert.equal(await page.locator('.ladder-category').count(),9);
+    assert.equal(await page.locator('.ladder-cinema-group').count(),1);
+    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),3);
+    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),30);
     assert.equal(await page.locator('.ladder-word-grid a').count(),80);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
