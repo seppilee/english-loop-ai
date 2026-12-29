@@ -1,11 +1,12 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import type {LadderLesson} from '@/lib/ladder-data';
+import type {MovieDetail} from '@/lib/movie-learning';
 import type {Detail} from '@/lib/ladder-detail';
 import Link from 'next/link';
 import { LadderArt } from '../../ladder-art';
 
-export function LadderPractice({lesson,detail,section,previous,next,basePath='/ladder/'}:{lesson:LadderLesson;detail?:Detail;section:string;previous?:string;next?:string;basePath?:string}){
+export function LadderPractice({lesson,detail,movie,section,previous,next,basePath='/ladder/',sequence}:{lesson:LadderLesson;detail?:Detail;movie?:MovieDetail;section:string;previous?:string;next?:string;basePath?:string;sequence?:{id:string;word:string}[]}){
   const [repeat,setRepeat]=useState(3);
   const [speed,setSpeed]=useState(1);
   const [status,setStatus]=useState('');
@@ -15,6 +16,7 @@ export function LadderPractice({lesson,detail,section,previous,next,basePath='/l
   const [checked,setChecked]=useState<number[]>([]);
   const [quiz,setQuiz]=useState<'mistake'|'correct'|''>('');
   const [partner,setPartner]=useState('');
+  const [movieAnswer,setMovieAnswer]=useState('');
   const audio=useRef<HTMLAudioElement|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const token=useRef(0);
@@ -37,7 +39,16 @@ export function LadderPractice({lesson,detail,section,previous,next,basePath='/l
   function toggleCheck(i:number){setChecked(old=>{const updated=old.includes(i)?old.filter(j=>j!==i):[...old,i];try{localStorage.setItem(storageKey,JSON.stringify(updated))}catch{}return updated})}
   return <main className="ladder-practice ladder-story">
     <Link className="ladder-back" href="/">← English Ladder 전체</Link>
-    <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p>{lesson.steps.length===3?<p className="ladder-tip">학습을 위해 자체 제작한 예문과 음성입니다.</p>:null}</div><LadderArt word={lesson.word} cinema={lesson.steps.length===3}/></header>
+    <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p>{(movie||lesson.steps.length===3)?<p className="ladder-tip">학습을 위해 자체 제작한 예문과 음성입니다.</p>:null}</div><LadderArt word={lesson.word} cinema={!!movie||lesson.steps.length===3}/></header>
+    {movie&&<div className="movie-learning">
+      <section className="ladder-detail-card movie-context"><span className="ladder-detail-kicker">SCENE TO SENTENCE · 상황에서 문장으로</span><h2>이야기 속에서 배우는 영어</h2><p>{movie.theme}</p><p className="movie-situation"><b>{movie.situation}</b></p><p className="ladder-tip">영화의 상황을 소재로 자체 제작한 학습용 예문·대화·미국식 음성입니다. 실제 영화 대사·자막·음원은 사용하지 않았습니다.</p><a className="ladder-dictionary" target="_blank" rel="noreferrer" href={movie.source}>Netflix 작품 정보 ↗</a></section>
+      <div className="movie-journey" aria-label="연결 학습 순서"><span>01 핵심 표현</span><span>02 짧은 문장</span><span>03 상황 확장</span><span>04 대화</span><span>05 응용·말하기</span></div>
+      {sequence&&<nav className="movie-sequence" aria-label="영화 연결 표현"><strong>이야기 순서 · {sequence.findIndex(x=>x.id===lesson.id)+1}/{sequence.length}</strong><ol>{sequence.map((x,i)=><li key={x.id}><Link className={x.id===lesson.id?'current':''} aria-current={x.id===lesson.id?'step':undefined} href={basePath+x.id}><span>{String(i+1).padStart(2,'0')}</span>{x.word}</Link></li>)}</ol></nav>}
+      <div className="ladder-detail-top">
+        <section className="ladder-detail-card" id="meaning"><span className="ladder-detail-kicker">01 · KEY EXPRESSION</span><h2>핵심 표현과 쓰임</h2><strong className="ladder-detail-key" lang="en">{lesson.word}</strong><p>{lesson.meaning}</p><p>{movie.grammar}</p><button className="ladder-button" onClick={()=>play(['word'])}>▶ 핵심 표현 반복 듣기</button></section>
+        <section className="ladder-detail-card" id="partners"><span className="ladder-detail-kicker">02 · LANGUAGE CHUNKS</span><h2>짝꿍 표현</h2><p>같은 문맥에서 함께 기억할 표현입니다.</p><div className="ladder-partners">{movie.partners.map(x=><span key={x} lang="en">{x}</span>)}</div><p>핵심 표현을 문장 사다리에서 확장한 뒤 실제 대화처럼 이어 말하세요.</p></section>
+      </div>
+      </div>}
     {detail&&<nav className="ladder-detail-nav" aria-label="레슨 차례"><a href="#meaning">뜻과 쓰임</a><a href="#sound">발음</a><a href="#partners">짝꿍 표현</a><a href="#sentence-ladder">문장 사다리</a><a href="#similar-family">비슷한 말·단어 가족</a><a href="#mistakes">실수 교정</a><a href="#quiz">연습문제</a></nav>}
     {detail&&<div className="ladder-detail-top">
       <section id="meaning" className="ladder-detail-card"><span className="ladder-detail-kicker">01 · MEANING</span><h2>뜻과 쓰임</h2><strong className="ladder-detail-key">{lesson.meaning}</strong><p><b>동사</b> · {detail.usage}</p></section>
@@ -59,7 +70,7 @@ export function LadderPractice({lesson,detail,section,previous,next,basePath='/l
     <ol className="ladder-steps">{lesson.steps.map((item,i)=><li key={i} className={playing===String(i+1)?'is-playing':''}>
       <div className="ladder-step-index">{String(i+1).padStart(2,'0')}</div>
       <div className="ladder-step-text">
-        <small className="ladder-stage-name">{(lesson.steps.length===3?['핵심 표현','상황 확장','대화 이어가기']:['기본 문장','빈도 표현','시간·상황','이유 설명','의지 표현','목표 설명'])[i]}</small>
+        <small className="ladder-stage-name">{(movie?['짧은 문장','정보 추가','상황 확장 · A','대화 응답 · B']:lesson.steps.length===3?['핵심 표현','상황 확장','대화 이어가기']:['기본 문장','빈도 표현','시간·상황','이유 설명','의지 표현','목표 설명'])[i]}</small>
         <div className="ladder-step-en" lang="en">{!hidden||revealed.includes(i)?item.english:<button className="ladder-reveal" onClick={()=>setRevealed(old=>[...old,i])}>영어 정답 보기</button>}</div>
         <p>{item.korean}</p>
         <div className="ladder-step-actions"><button className="ladder-button" onClick={()=>play([String(i+1)])} aria-label={`${i+1}단계 듣기`} aria-pressed={playing===String(i+1)}>▶ 듣기</button>
@@ -67,6 +78,11 @@ export function LadderPractice({lesson,detail,section,previous,next,basePath='/l
       </div>
     </li>)}</ol>
     <p className="ladder-tip">복습 체크는 이 기기에만 저장됩니다.</p>
+    {movie&&<div className="ladder-detail-top">
+      <section className="ladder-detail-card wide movie-dialogue" id="dialogue"><span className="ladder-detail-kicker">04 · CONNECTED DIALOGUE</span><h2>미니 대화 · A와 B</h2><p>같은 상황에서 상대의 말을 듣고 자연스럽게 반응하세요. A와 B를 번갈아 소리 내어 연습하세요.</p>{[2,3].map((i)=><div key={i} className={'movie-bubble '+(i===3?'reply':'')}><b>{i===2?'A':'B'}</b><div lang="en">{lesson.steps[i].english}</div><p>{lesson.steps[i].korean}</p><button className="ladder-button" onClick={()=>play([String(i+1)])}>▶ 듣기</button></div>)}<button className="ladder-button primary" onClick={()=>play(['3','4'])}>▶ A → B 대화 이어 듣기</button></section>
+      <section className="ladder-detail-card wide" id="application"><span className="ladder-detail-kicker">05 · TRANSFER</span><h2>다른 상황에서 응용하기</h2><p>같은 표현을 일상이나 직장에서도 사용할 수 있어요.</p><div className="ladder-detail-example"><b lang="en">{movie.example}</b><p>{movie.translation}</p><button className="ladder-button" onClick={()=>play(['example'])}>▶ 응용 예문 반복 듣기</button></div></section>
+      <section className="ladder-detail-card wide" id="movie-recall"><span className="ladder-detail-kicker">06 · ACTIVE RECALL</span><h2>한국어 → 영어 말하기·영작</h2><p>위 문장을 보지 않고 먼저 소리 내어 말한 뒤 직접 써 보세요. 뜻이 같으면 여러 표현이 가능해요.</p><div className="ladder-exercise"><h3>상황 응용 퀴즈</h3><p>{movie.translation}</p><textarea value={movieAnswer} onChange={e=>setMovieAnswer(e.target.value)} className="ladder-answer-input" rows={2} aria-label="영화 영작 연습" placeholder="영어 문장 쓰기" lang="en"/><details><summary>모범 표현 보기</summary><p lang="en">{movie.example}</p><button className="ladder-button" onClick={()=>play(['example'])}>▶ 모범 문장 듣기</button></details></div><div className="ladder-exercise"><h3>A의 말에 영어로 응답하기</h3><p lang="en">{lesson.steps[2].english}</p><p>이 뜻으로 답해 보세요: {lesson.steps[3].korean}</p><details><summary>응답 예시 보기</summary><p lang="en">{lesson.steps[3].english}</p><button className="ladder-button" onClick={()=>play(['4'])}>▶ 응답 듣기</button></details></div></section>
+    </div>}
     {detail&&<div className="ladder-detail-top">
       <section className="ladder-detail-card wide" id="similar-family"><span className="ladder-detail-kicker">05 · COMPARE &amp; FAMILY</span><h2>비슷한 말, 다른 느낌</h2><p>{detail.contrast}</p><h3>단어 가족</h3><div className="ladder-partners">{detail.family.split(', ').map((p,i)=><span key={i}>{p}</span>)}</div></section>
       <section className="ladder-detail-card wide" id="mistakes"><span className="ladder-detail-kicker">06 · COMMON MISTAKES</span><h2>자주 하는 실수</h2><div className="ladder-correction"><p lang="en"><s>{detail.mistake}</s></p><p lang="en"><b>{detail.correction}</b></p><p>{detail.why}</p><button className="ladder-button" onClick={()=>play(['correct'])} aria-pressed={playing==='correct'}>▶ 바른 문장 듣기</button></div></section>

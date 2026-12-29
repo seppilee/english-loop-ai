@@ -264,10 +264,10 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),9);
+    assert.equal(await page.locator('.ladder-category').count(),13);
     const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
     assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
-    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','450단계','755개','3편']);
+    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','610단계','995개','7편']);
     assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),7);
     await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
     assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
@@ -275,9 +275,9 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
-    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),3);
-    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),30);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),80);
+    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),7);
+    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),70);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),120);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
     assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
@@ -298,6 +298,24 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     await page.getByRole('link',{name:'다음 레슨 →'}).click();
     await page.waitForURL('**/ladder/give-me-some-sugah/out-of-hands');
     assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/give-me-some-sugah/not-up-to-me');
+    await page.goto(base);
+    await page.locator('[data-topic="ladies-first"] summary').click();
+    assert.equal(await page.locator('[data-topic="ladies-first"] .ladder-word-grid a').count(),10);
+    await page.locator('[data-topic="ladies-first"] .movie-start').click();
+    await page.waitForURL('**/ladder/ladies-first/jump-to-conclusions');
+    assert.equal(await page.locator('.ladder-steps li').count(),4);
+    assert.equal(await page.getByLabel('영화 연결 표현').locator('li').count(),10);
+    assert.equal(await page.locator('#dialogue .movie-bubble').count(),2);
+    assert.ok(await page.locator('#movie-recall').isVisible());
+    assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/ladies-first/give-credit');
+    await page.getByLabel('반복',{exact:true}).selectOption('1');
+    await page.getByRole('button',{name:'▶ A → B 대화 이어 듣기'}).click();
+    await page.getByRole('button',{name:'■ 정지'}).click();
+    const audioLengths=await page.evaluate(async()=>{const ctx=new AudioContext();try{return await Promise.all(['word','1','2','3','4','example'].map(async x=>(await ctx.decodeAudioData(await (await fetch('/audio/ladder/v1/jump-to-conclusions/'+x+'.mp3')).arrayBuffer())).duration));}finally{await ctx.close()}});
+    assert.ok(audioLengths.every(x=>x>0.4));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.getByRole('link',{name:'다음 레슨 →'}).click();
+    await page.waitForURL('**/ladder/ladies-first/give-credit');
     await page.goto(base);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
     await page.locator('a[href="/ladder/practice"]').click();
