@@ -172,3 +172,73 @@
 .cinema-entry small {margin-top:4px;color:#caf2e4;font-size:13px}
 .cinema-entry:hover {background:#18574a}
 .cinema-entry:focus-visible {outline:3px solid #d58915;outline-offset:3px}
+
+/* English Ladder: independent repeated listening and speaking */
+.ladder-home { margin: 0 0 36px; min-width:0; color:#193b34; }
+.ladder-hero { padding: clamp(21px,4vw,35px); border-radius:24px; background:linear-gradient(125deg,#17463c,#276451); color:#fff; }
+.ladder-hero>span { font-weight:800; font-size:12px; letter-spacing:1.8px; color:#d7eddf; }
+.ladder-hero h1 { font-size:clamp(30px,5.2vw,48px); line-height:1.2; margin:12px 0; letter-spacing:-.8px; word-break:keep-all; color:white; }
+.ladder-hero p { font-size:15px; line-height:1.6; color:#e6f4e9; margin:0 0 16px; word-break:keep-all; }
+.ladder-stats,.ladder-flow {display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;}
+.ladder-stats b {border:1px solid #9bc5af;border-radius:100px;padding:7px 12px;font-size:13px;}
+.ladder-flow span {background:#ffffff1c;border-radius:8px;padding:7px 11px;font-size:12px;}
+.ladder-section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:25px 1px 12px;}
+.ladder-section-heading h2,.ladder-mission-title{font-size:21px;font-weight:800;margin:0;}
+.ladder-section-heading small {color:#62796e;}
+.ladder-category {background:white;border:1px solid #d8e6dd;border-radius:16px;margin:11px 0;overflow:hidden;}
+.ladder-category summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px;cursor:pointer;}
+.ladder-category summary::-webkit-details-marker{display:none;}
+.ladder-category summary:hover{background:#f1f8f3;}
+.ladder-number{display:grid;place-items:center;background:#e8f2eb;color:#23664d;font-weight:800;border-radius:12px;width:40px;height:40px;font-size:15px;}
+.ladder-category summary strong{display:block;font-size:17px;line-height:1.35;word-break:keep-all;}
+.ladder-category summary small{display:block;color:#60776e;font-size:13px;margin-top:4px;word-break:keep-all;}
+.ladder-count{font-size:13px;border-radius:100px;padding:6px 9px;color:#24583e;background:#ecf5ed;font-weight:750;white-space:nowrap;}
+.ladder-count:after{content:' +';}
+.ladder-category[open] .ladder-count:after{content:' −';}
+.ladder-category-body{padding:0 17px 16px;}
+.ladder-category-body .vocabulary-entry{margin:0 0 10px;}
+.ladder-category-body .vocabulary-list{margin:0;}
+.ladder-word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding:0;margin:0;list-style:none;}
+.ladder-word-grid a{display:block;min-height:74px;padding:12px;border:1px solid #e2ebe4;border-radius:12px;background:#f6faf7;text-decoration:none;color:#194738;overflow-wrap:anywhere;}
+.ladder-word-grid a:hover,.ladder-word-grid a:focus{background:#e2f1e6;}
+.ladder-word-grid strong,.ladder-word-grid small{display:block;}
+.ladder-word-grid small{margin-top:4px;font-size:12px;color:#60776e;}
+.cinema-category .ladder-number{background:#f5e7d6;color:#805322;}
+.ladder-cinema-note{font-size:13px;color:#65796e;margin:0 0 10px;}
+.ladder-category-body .cinema-entry{margin:12px 0 0;}
+.ladder-mission-title{border-top:2px solid #d7e4dd;padding-top:24px;margin-bottom:16px;}
+.ladder-practice{max-width:820px;margin:0 auto;padding:22px 16px 55px;color:#193b34;}
+.ladder-back{display:inline-block;text-decoration:none;color:#23664d;font-weight:700;margin:0 0 16px;}
+.ladder-practice .ladder-tip{font-size:13px;font-weight:400;}
+.ladder-practice header .ladder-tip{margin:10px 0 0;}
+.ladder-button{padding:9px 12px;border:1px solid #c2d8ca;border-radius:10px;background:white;color:#204837;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap;}
+.ladder-button:hover{background:#e9f4eb;}
+.ladder-button[aria-pressed=true],.ladder-button.primary{background:#286548;color:white;}
+.ladder-controls{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f7faf7;border:1px solid #d9e8de;border-radius:14px;margin:15px 0;padding:12px;}
+.ladder-controls select{font:inherit;background:white;border:1px solid #c2d8ca;border-radius:8px;padding:8px;color:#1e4739}
+.ladder-controls label{font-size:13px;display:flex;align-items:center;gap:5px}
+.ladder-controls p{width:100%;font-size:12px;color:#526f61;margin:0;}
+.ladder-recall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px}
+.ladder-recall h2{font-size:22px;margin:0;}
+.ladder-recall p{font-size:13px;color:#526f61;margin:3px 0;}
+.ladder-progress{width:100%;font-size:13px;color:#286548;font-weight:700;}
+.ladder-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+.ladder-steps li{display:flex;align-items:flex-start;gap:12px;border:1px solid #d9e6dc;border-radius:16px;background:white;padding:16px;min-width:0;}
+.ladder-steps li.is-playing{border-color:#287452;background:#e6f5df;}
+.ladder-step-index{flex:none;background:#e6f3e8;color:#246148;font-size:14px;font-weight:800;border-radius:9px;padding:7px 10px;}
+.ladder-step-text{flex:1;min-width:0;}
+.ladder-step-en{font-size:clamp(18px,3.5vw,23px);font-weight:650;line-height:1.45;overflow-wrap:break-word;}
+.ladder-step-text p{font-size:14px;color:#60776e;margin:7px 0 10px;}
+.ladder-step-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.ladder-step-actions label{font-size:13px;display:flex;align-items:center;gap:5px;}
+.ladder-step-actions input{accent-color:#286548;width:18px;height:18px;}
+.ladder-reveal{font-size:16px;border:none;color:#286548;background:none;text-decoration:underline;cursor:pointer;}
+.ladder-navigation{display:flex;justify-content:space-between;gap:10px;margin:25px 0;}
+.ladder-navigation a{color:#23664d;text-decoration:none;font-weight:750;}
+@media(max-width:500px){.ladder-section-heading{flex-wrap:wrap;gap:3px}.ladder-category summary{padding:13px;gap:8px}.ladder-category-body{padding:0 11px 12px}.ladder-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder-hero{border-radius:18px}.ladder-step-index{padding:5px 7px}.ladder-steps li{padding:12px;gap:8px}}
+.ladder-start,.ladder-skip {display:inline-block;text-decoration:none;color:#fff;font-weight:700;margin-top:17px;font-size:13px;}
+.ladder-start{background:#fff;color:#194738;padding:10px 15px;border-radius:10px;margin-right:12px;}
+.ladder-skip{color:#d7eddf;text-decoration:underline;}
+.ladder-category-body .vocabulary-entry{padding:17px 18px;background:#e5f2e6;color:#194738;border:1px solid #d3e6d5;border-radius:12px;}
+.ladder-category-body .vocabulary-entry strong{font-size:24px;}
+.ladder-stage-name{display:block;margin-bottom:4px;color:#517565;font-weight:700;font-size:12px;}
