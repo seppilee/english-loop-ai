@@ -73,7 +73,7 @@ export function LadderHome(){
         <span className="ladder-cinema-group-total">{publicMovieSections.length}개 테마 · {publicMovieSections.reduce((n,s)=>n+s.lessons.length,0)}개 카드</span>
       </header>
       <div className="ladder-cinema-themes">
-    {publicMovieSections.map((movie,i)=><details key={movie.id} className="ladder-category cinema-category" data-topic={movie.id}>
+    {publicMovieSections.map((movie,i)=><details key={movie.id} id={'movie-'+movie.id} className="ladder-category cinema-category" data-topic={movie.id}>
       <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{'07-'+String(i+1)}</b></span><span><strong>{movie.title}</strong><small>{movie.desc.replace(/^영화 영어 · /,'')+' · 10개 핵심 표현'}</small><span className="ladder-card-example"><b>{movie.lessons[2].word}</b><em>{movie.lessons[2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
       <div className="ladder-category-body">
         {movie.theme&&<div className="movie-course-intro"><p>{movie.theme}</p><p><small>{movie.age}</small> · <a href={movie.source} target="_blank" rel="noreferrer">Netflix 작품 정보 ↗</a></p><a className="ladder-start movie-start" href={'/ladder/'+movie.id+'/'+movie.lessons[0].id}>첫 표현부터 이야기 시작 ↗</a></div>}

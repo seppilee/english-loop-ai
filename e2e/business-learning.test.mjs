@@ -247,11 +247,11 @@ test('개인 학습: 읽기 직접 체크, 세 문장 정답 후 암기 체크, 
     await page.getByText('암기 완료 기록').click();
     await page.getByText('암기 완료 ✓').waitFor();
     await page.reload();
-    await page.getByText('암기 테스트 하러 가기').click();
+    await page.getByText('읽기 완료 ✓').waitFor();
     assert.ok(await page.getByText('읽기 완료 ✓').isDisabled());
     assert.ok(await page.getByText('암기 완료 ✓').isDisabled());
     assert.deepEqual(sync, []);
-    await page.getByText('오늘 학습',{exact:true}).last().click();
+    await page.getByLabel('모바일 학습 메뉴').getByText('홈',{exact:true}).click();
     await page.getByRole('link',{name:/나만의 영화 영어/}).click();
     await page.locator('#file').waitFor();
     await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
@@ -374,4 +374,46 @@ test('public home visit counter displays aggregate counts only when available',{
     await page.waitForTimeout(300);
     assert.equal(await page.getByLabel('홈 방문 횟수 집계').count(),0);
   }finally{await context.close()}
+});
+
+test('learning navigation: direct words and films, expandable film links, supplementary practice, deep links and mobile guest access', {timeout:60000}, async()=>{
+ const {context,page}=await makePage();
+ try{
+   await page.setViewportSize({width:1440,height:950});await page.goto(base);
+   const menu=page.getByLabel('주요 학습 메뉴');
+   await menu.getByRole('link',{name:/단어·문장 사다리/}).click();
+   await page.waitForURL('**/#course-list');
+   assert.equal(await menu.getByRole('link',{name:/단어·문장 사다리/}).getAttribute('aria-current'),'location');
+   await page.waitForFunction(()=>document.getElementById('course-list')?.getBoundingClientRect().top<100);
+   await menu.getByRole('link',{name:/영화 영어/}).click();await page.waitForURL('**/#course-cinema');
+   assert.equal(await menu.getByRole('link',{name:/영화 영어/}).getAttribute('aria-current'),'location');
+   await page.waitForFunction(()=>document.getElementById('course-cinema')?.getBoundingClientRect().top<100);
+   await menu.getByText('영화별 바로가기',{exact:true}).click();
+   assert.equal(await menu.locator('.sidebar-film-links a').count(),7);
+   await menu.locator('a[href="/#movie-ladies-first"]').click();
+   await page.waitForURL('**/#movie-ladies-first');
+   await page.waitForFunction(()=>document.getElementById('movie-ladies-first')?.open===true);
+   await menu.getByRole('link',{name:/영작 과정/}).click();await page.waitForURL('**/#writing-mission');
+   assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
+   await page.getByLabel('영작 과정 선택').selectOption('business-advanced');
+   await page.getByRole('button',{name:'과정 열기',exact:true}).click();await page.waitForURL('**/?pack=business-advanced');
+   await page.locator('#course-draft').waitFor();assert.equal(await menu.getByRole('link',{name:/영작 과정/}).getAttribute('aria-current'),'location');
+   await page.waitForFunction(()=>window.scrollY<80);
+   await page.goBack();await page.waitForURL('**/#writing-mission');
+   assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
+   await menu.getByRole('link',{name:/암기·복습/}).click();await page.waitForURL('**/#memory-practice');
+   assert.ok(await page.getByLabel('체험용 별명').isVisible());
+   await menu.getByRole('link',{name:/학습 홈/}).click();await page.waitForURL(base+'/');
+   assert.equal(await menu.getByRole('link',{name:/학습 홈/}).getAttribute('aria-current'),'location');
+   await page.goto(base+'/#movie-72-hours');await page.waitForFunction(()=>document.getElementById('movie-72-hours')?.open===true);
+   await page.setViewportSize({width:390,height:844});await page.goto(base);
+   const mobile=page.getByLabel('모바일 학습 메뉴');
+   assert.equal(await mobile.getByRole('link').count(),5);
+   await mobile.getByRole('link',{name:'영화 영어'}).click();await page.waitForURL('**/#course-cinema');
+   assert.equal(await mobile.getByRole('link',{name:'영화 영어'}).getAttribute('aria-current'),'location');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await mobile.getByRole('link',{name:'영작'}).click();await page.waitForURL('**/#writing-mission');
+   assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
+   assert.equal(await menu.getByText(/보호자|적립금/).count(),0);
+ } finally{await context.close()}
 });

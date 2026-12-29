@@ -457,3 +457,39 @@
 @media(max-width:510px){.movie-dialogue .movie-bubble{margin-right:6%}.movie-dialogue .movie-bubble.reply{margin-left:6%}.movie-bubble>div{font-size:17px}.movie-sequence{padding:10px}.movie-journey span{font-size:12px;padding:6px 9px}}
 
 .movie-learning,.movie-sequence,.movie-journey{min-width:0;max-width:100%}.movie-sequence{overflow:hidden}.movie-sequence ol{min-width:0;max-width:100%}
+
+/* Persistent, direct learning navigation */
+.sidebar{padding:23px 14px 18px;overflow-y:auto;overscroll-behavior:contain}
+.sidebar .brand{padding:0 12px 25px}
+.sidebar-learning-nav{gap:5px!important}
+.sidebar .sidebar-section{padding:3px 12px 0;margin:0 0 5px;color:#68738e;letter-spacing:1.1px}
+.sidebar .sidebar-secondary-heading{margin-top:16px;padding-top:13px;border-top:1px solid #e9e3d6}
+.sidebar .nav-link{display:flex;gap:10px;padding:11px 10px;text-decoration:none;min-height:56px;line-height:1.25;border:1px solid transparent}
+.sidebar .nav-link.active{background:#d9eeff;border-color:#b8d7f5}
+.sidebar .nav-link:focus-visible,.sidebar-film-links a:focus-visible,.mobile-nav a:focus-visible{outline:2px solid #2f48bd;outline-offset:1px}
+.sidebar .nav-link>svg{flex-shrink:0;margin:0}
+.sidebar-link-text{flex:1;min-width:0}
+.sidebar-link-text b{font-size:13px;white-space:nowrap}
+.sidebar .nav-link small{font-size:10px;line-height:1.4;margin-top:4px}
+.sidebar-count{flex:none;padding:4px 6px;background:#eaf0fa;color:#445d99;border-radius:7px;font-size:10px;font-weight:800}
+.sidebar-film-list{margin:0 7px 3px 10px;border-left:2px solid #e4cf98;padding-left:8px;color:#465578}
+.sidebar-film-list summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;list-style:none;padding:7px 5px;font-size:11px;font-weight:800}
+.sidebar-film-list summary::-webkit-details-marker{display:none}
+.sidebar-film-list summary span{display:flex;gap:5px;align-items:center}
+.sidebar-film-list[open] summary>svg{transform:rotate(180deg)}
+.sidebar-film-links{display:grid;gap:2px}
+.sidebar-film-links a{display:flex;align-items:center;justify-content:space-between;gap:4px;text-decoration:none;color:#51607b;padding:7px 6px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.35}
+.sidebar-film-links a:hover,.sidebar-film-links a[aria-current="location"]{background:#fff1c9;color:#253e85}
+.sidebar-film-links a small{color:#7f8ca5;font-weight:600}
+.sidebar .sidebar-bottom{margin-top:auto;padding:13px 12px;margin-bottom:0}
+.sidebar .sidebar-bottom .tiny-orb{font-size:22px}
+.sidebar .sidebar-bottom p{font-size:11px}
+#course-list,#course-cinema,#writing-mission,#memory-practice,.cinema-category{scroll-margin-top:18px;scroll-margin-bottom:85px}
+@media(max-height:840px) and (min-width:801px){.sidebar .sidebar-bottom{display:none}}
+@media(max-width:800px){
+ .mobile-nav{height:calc(66px + env(safe-area-inset-bottom));padding:5px 4px env(safe-area-inset-bottom);gap:2px}
+ .mobile-nav a{flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;text-decoration:none;color:#69758d;border-radius:10px}
+ .mobile-nav a.selected{background:#d9eeff;color:#2f48bd}
+ .mobile-nav a small{font-size:10px;font-weight:800;white-space:nowrap}
+ .shell .content{padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+}
