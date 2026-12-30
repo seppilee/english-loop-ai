@@ -1,4 +1,5 @@
 import { LadderArt } from './ladder-art';
+import { LadderProgressPanel } from './ladder-progress-panel';
 import { movieDetails } from '@/lib/movie-learning';
 import { ladderDetails } from '@/lib/ladder-detail';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
@@ -48,6 +49,7 @@ export function LadderHome(){
         <a className="ladder-stat-card" href="#course-cinema"><span className="stat-caption"><Clapperboard size={18} aria-hidden="true"/> 영화 영어 과정</span><strong>{publicMovieSections.length}<small>편</small></strong><span className="stat-detail">{movieCards}개 카드 · 고유 표현 {publicMovieLessons.length}개</span></a>
       </div>
     </div>
+    <LadderProgressPanel/>
     <nav className="ladder-course-quick" aria-label="학습 과정 바로가기">
       <div className="ladder-course-quick-intro"><strong>원하는 과정으로 바로 시작</strong><span>각 과정 카드를 눌러 단어를 골라 보세요.</span></div>
       <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>

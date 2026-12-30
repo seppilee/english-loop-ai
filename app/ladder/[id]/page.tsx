@@ -13,5 +13,5 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   if(!lesson)notFound();
   const section=[...ladderSections,...movieSections].find(s=>s.lessons.some(l=>l.id===id))!;
   const index=section.lessons.findIndex(l=>l.id===id);
-  return <LadderPractice lesson={lesson} detail={ladderDetails[lesson.id]} movie={movieDetails[lesson.id]} sequence={movieDetails[lesson.id]?section.lessons.map(l=>({id:l.id,word:l.word})):undefined} section={section.title} previous={section.lessons[index-1]?.id} next={section.lessons[index+1]?.id}/>;
+  return <LadderPractice key={lesson.id} lesson={lesson} detail={ladderDetails[lesson.id]} movie={movieDetails[lesson.id]} sequence={movieDetails[lesson.id]?section.lessons.map(l=>({id:l.id,word:l.word})):undefined} section={section.title} previous={section.lessons[index-1]?.id} next={section.lessons[index+1]?.id}/>;
 }
