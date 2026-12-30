@@ -1,4 +1,5 @@
 import {newMovieSections} from './movie-learning';
+import {expandedWordGroups} from './word-expansion';
 /** Each row supplies an authentic object, time/place and reason for a six-step ladder.
  *  English and Korean are paired editorially; all audio is generated from these sentences. */
 const units = [
@@ -64,7 +65,7 @@ export type LadderLesson={id:string;word:string;meaning:string;steps:LadderStep[
 export type LadderSection={id:string;title:string;desc:string;lessons:LadderLesson[];source?:string;theme?:string;age?:string};
 const step=(english:string,korean:string):LadderStep=>({english,korean});
 const verbKo:Record<string,string>={practice:'연습해요',prepare:'준비해요',enjoy:'즐겨요',visit:'방문해요',choose:'선택해요',remember:'기억해요',share:'공유해요',collect:'모아요',exercise:'운동해요',plan:'계획해요',explain:'설명해요',suggest:'제안해요',compare:'비교해요',consider:'고려해요',describe:'묘사해요',express:'표현해요',respect:'존중해요',support:'지지해요',respond:'응답해요',communicate:'소통해요',identify:'식별해요',observe:'관찰해요',interpret:'해석해요',analyze:'분석해요',evaluate:'평가해요',verify:'검증해요',recognize:'인식해요',examine:'검토해요',infer:'추론해요',predict:'예측해요',improve:'향상시켜요',maintain:'유지해요',develop:'개발해요',achieve:'달성해요',solve:'해결해요',prevent:'예방해요',reduce:'줄여요',protect:'지켜요',overcome:'극복해요',contribute:'기여해요',arrange:'마련해요',review:'검토해요',confirm:'확인해요',deliver:'전달해요',negotiate:'협상해요',manage:'관리해요',prioritize:'우선시해요',coordinate:'조율해요',submit:'제출해요',provide:'제공해요'};
-export const ladderSections:LadderSection[]=units.map(unit=>({
+const originalLadderSections:LadderSection[]=units.map(unit=>({
   id:unit.id,title:unit.title,desc:unit.desc,
   lessons:unit.rows.trim().split('\n').map(row=>{
     const [word,meaning,object,ko,time,koTime,reason,koReason]=row.split('|');
@@ -85,6 +86,8 @@ export const ladderSections:LadderSection[]=units.map(unit=>({
     ]};
   })
 }));
+
+export const ladderSections:LadderSection[]=[...originalLadderSections,...expandedWordGroups.map(({id,title,desc,lessons})=>({id,title,desc,lessons:lessons.map(({detail,...lesson})=>lesson)}))];
 
 const cinemaRows=[
  ['hands-tied','My hands are tied.','제가 어쩔 수 없어요.','결정 권한이 없는 상황','My hands are tied.','I really want to help, but my hands are tied.','도와주고 싶지만 제가 어쩔 수 없어요.','The final decision is not mine.','최종 결정권은 제게 없어요.'],

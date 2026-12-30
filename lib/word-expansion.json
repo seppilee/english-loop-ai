@@ -1,0 +1,2984 @@
+[
+  {
+    "id": "reading-argument",
+    "title": "독해·논증 핵심",
+    "desc": "글의 주장과 근거를 파악하고 논리적으로 표현하기",
+    "lessons": [
+      {
+        "id": "claim",
+        "word": "claim",
+        "meaning": "주장하다",
+        "tip": "사실이라고 주장할 때 claim that 또는 claim to do를 씁니다.",
+        "steps": [
+          {
+            "english": "I claim that it is unfair.",
+            "korean": "저는 그것이 불공평하다고 주장해요."
+          },
+          {
+            "english": "I claim that the rule is unfair.",
+            "korean": "저는 그 규칙이 불공평하다고 주장해요."
+          },
+          {
+            "english": "I claim that the new school rule is unfair.",
+            "korean": "저는 새 학교 규칙이 불공평하다고 주장해요."
+          },
+          {
+            "english": "I claim that the new school rule is unfair to students.",
+            "korean": "저는 새 학교 규칙이 학생들에게 불공평하다고 주장해요."
+          },
+          {
+            "english": "I claim that the new school rule is unfair to students who live far away.",
+            "korean": "저는 새 학교 규칙이 멀리 사는 학생들에게 불공평하다고 주장해요."
+          },
+          {
+            "english": "I claim that the new school rule is unfair to students who live far away because they cannot arrive early.",
+            "korean": "저는 멀리 사는 학생들이 일찍 도착할 수 없으므로 새 학교 규칙이 그들에게 불공평하다고 주장해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kleɪm/",
+          "stress": "CLAIM",
+          "usage": "사실이라고 주장할 때 claim that 또는 claim to do를 씁니다.",
+          "partners": [
+            "claim that",
+            "claim to know",
+            "make a claim"
+          ],
+          "example": "The writer claims that the rule is unfair.",
+          "translation": "글쓴이는 그 규칙이 불공평하다고 주장해요.",
+          "contrast": "claim은 사실이라고 주장하되 검증되었다는 뜻은 아니고, prove는 사실임을 입증하는 뜻이에요.",
+          "family": "claim(주장), claimant(청구인)",
+          "mistake": "He claims about the rule is unfair.",
+          "correction": "He claims that the rule is unfair.",
+          "why": "주장 내용을 완전한 절로 표현할 때 that절을 씁니다."
+        }
+      },
+      {
+        "id": "argue",
+        "word": "argue",
+        "meaning": "논증하다, 주장하다",
+        "tip": "근거를 들어 의견을 주장할 때 argue that을 씁니다.",
+        "steps": [
+          {
+            "english": "We argue for change.",
+            "korean": "우리는 변화를 주장해요."
+          },
+          {
+            "english": "We argue for a longer break.",
+            "korean": "우리는 더 긴 휴식 시간을 주장해요."
+          },
+          {
+            "english": "We argue for a longer break at school.",
+            "korean": "우리는 학교에서 더 긴 휴식 시간을 주장해요."
+          },
+          {
+            "english": "We argue for a longer break at school so students can rest.",
+            "korean": "우리는 학생들이 쉴 수 있도록 학교에서 더 긴 휴식 시간을 주장해요."
+          },
+          {
+            "english": "We argue for a longer break at school because students need time to rest and eat.",
+            "korean": "우리는 학생들이 쉬고 식사할 시간이 필요하므로 학교에서 더 긴 휴식 시간을 주장해요."
+          },
+          {
+            "english": "We argue for a longer break at school because students need time to rest and eat, which may help them concentrate in class.",
+            "korean": "우리는 학생들이 쉬고 식사할 시간이 필요하며 그 시간이 수업 집중에 도움이 될 수 있으므로 학교에서 더 긴 휴식 시간을 주장해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈɑrɡ.juː/",
+          "stress": "AR-gue",
+          "usage": "근거를 들어 의견을 주장할 때 argue that을 씁니다.",
+          "partners": [
+            "argue that",
+            "argue for a change",
+            "argue against a proposal"
+          ],
+          "example": "The students argue for a longer lunch break.",
+          "translation": "학생들은 더 긴 점심시간이 필요하다고 주장해요.",
+          "contrast": "argue는 논거를 들어 주장하는 뜻도 있고, quarrel은 말다툼에 더 초점이 있어요.",
+          "family": "argument(논거·논쟁), argumentative(논쟁을 좋아하는)",
+          "mistake": "They argue for that the break is too short.",
+          "correction": "They argue that the break is too short.",
+          "why": "argue 뒤에 주장하는 내용을 that절로 표현할 수 있어요."
+        }
+      },
+      {
+        "id": "assume",
+        "word": "assume",
+        "meaning": "가정하다, 추정하다",
+        "tip": "확인하지 않은 사실을 일단 그렇다고 전제하거나 추정하는 동사입니다.",
+        "steps": [
+          {
+            "english": "I assume that it works.",
+            "korean": "저는 그것이 작동한다고 가정해요."
+          },
+          {
+            "english": "I assume that the device works.",
+            "korean": "저는 그 장치가 작동한다고 가정해요."
+          },
+          {
+            "english": "I assume that the new device works correctly.",
+            "korean": "저는 새 장치가 제대로 작동한다고 가정해요."
+          },
+          {
+            "english": "I assume that the new device works correctly until we test it.",
+            "korean": "저는 시험하기 전까지 새 장치가 제대로 작동한다고 가정해요."
+          },
+          {
+            "english": "I assume that the new device works correctly until we test it and find a problem.",
+            "korean": "저는 시험해서 문제가 발견되기 전까지 새 장치가 제대로 작동한다고 가정해요."
+          },
+          {
+            "english": "In our experiment, we assume that the new device works correctly until we test it and find evidence of a problem.",
+            "korean": "우리의 실험에서는 시험을 통해 문제의 증거를 발견하기 전까지 새 장치가 제대로 작동한다고 가정해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈsuːm/",
+          "stress": "as-SUME",
+          "usage": "확인하지 않은 사실을 일단 그렇다고 전제하거나 추정하는 동사입니다.",
+          "partners": [
+            "assume that",
+            "assume responsibility",
+            "wrongly assume"
+          ],
+          "example": "Don't assume that everyone knows the rule.",
+          "translation": "모두가 그 규칙을 안다고 가정하지 마세요.",
+          "contrast": "assume은 증명 없이 전제, know는 알고 있는 사실을 말합니다.",
+          "family": "assumption(가정), assumed(가정된)",
+          "mistake": "I assume him is right.",
+          "correction": "I assume that he is right.",
+          "why": "that절 안에 주어 he와 동사 is가 필요합니다."
+        }
+      },
+      {
+        "id": "imply",
+        "word": "imply",
+        "meaning": "암시하다",
+        "tip": "명시적으로 말하지 않고 뜻을 내포하거나 암시하는 동사입니다.",
+        "steps": [
+          {
+            "english": "The words imply doubt.",
+            "korean": "그 말은 의심을 암시해요."
+          },
+          {
+            "english": "The words imply doubt about the plan.",
+            "korean": "그 말은 계획에 대한 의심을 암시해요."
+          },
+          {
+            "english": "The writer's words imply doubt about the plan.",
+            "korean": "글쓴이의 말은 계획에 대한 의심을 암시해요."
+          },
+          {
+            "english": "The writer's words imply doubt about the plan without stating it directly.",
+            "korean": "글쓴이의 말은 직접 언급하지 않고 계획에 대한 의심을 암시해요."
+          },
+          {
+            "english": "The writer's words imply doubt about the plan even though the introduction sounds positive.",
+            "korean": "서론은 긍정적으로 들리지만 글쓴이의 말은 계획에 대한 의심을 암시해요."
+          },
+          {
+            "english": "The writer's words imply doubt about the plan even though the introduction sounds positive, so readers should examine the details carefully.",
+            "korean": "서론은 긍정적으로 들리지만 글쓴이의 말은 계획에 대한 의심을 암시하므로 독자는 세부 사항을 자세히 살펴봐야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ɪmˈplaɪ/",
+          "stress": "im-PLY",
+          "usage": "명시적으로 말하지 않고 뜻을 내포하거나 암시하는 동사입니다.",
+          "partners": [
+            "imply that",
+            "strongly imply",
+            "imply criticism"
+          ],
+          "example": "Her silence may imply that she disagrees.",
+          "translation": "그녀의 침묵은 동의하지 않는다는 뜻을 암시할 수 있어요.",
+          "contrast": "imply는 말하거나 글을 쓴 사람이 암시, infer는 듣거나 읽는 사람이 추론하는 뜻이에요.",
+          "family": "implication(함의), implied(암시된)",
+          "mistake": "The author implies to that the plan may fail.",
+          "correction": "The author implies that the plan may fail.",
+          "why": "imply 뒤에는 to 없이 that절을 붙일 수 있어요."
+        }
+      },
+      {
+        "id": "conclude",
+        "word": "conclude",
+        "meaning": "결론을 내리다",
+        "tip": "조사나 토론 끝에 판단을 내릴 때 conclude that을 씁니다.",
+        "steps": [
+          {
+            "english": "We conclude that it works.",
+            "korean": "우리는 이것이 효과가 있다는 결론을 내립니다."
+          },
+          {
+            "english": "We conclude that the method works.",
+            "korean": "우리는 그 방법이 효과가 있다는 결론을 내립니다."
+          },
+          {
+            "english": "We conclude that the new method works better.",
+            "korean": "우리는 새 방법이 더 효과적이라는 결론을 내립니다."
+          },
+          {
+            "english": "We conclude that the new method works better after comparing the results.",
+            "korean": "우리는 결과를 비교한 후 새 방법이 더 효과적이라고 결론을 내립니다."
+          },
+          {
+            "english": "We conclude that the new method works better after comparing the results of three trials.",
+            "korean": "우리는 세 차례 실험의 결과를 비교한 후 새 방법이 더 효과적이라고 결론을 내립니다."
+          },
+          {
+            "english": "We conclude that the new method works better under these conditions after comparing the results of three trials, although further tests are needed.",
+            "korean": "우리는 추가 실험이 필요하지만 세 차례 실험의 결과를 비교한 후 이 조건에서는 새 방법이 더 효과적이라고 결론을 내립니다."
+          }
+        ],
+        "detail": {
+          "ipa": "/kənˈkluːd/",
+          "stress": "con-CLUDE",
+          "usage": "조사나 토론 끝에 판단을 내릴 때 conclude that을 씁니다.",
+          "partners": [
+            "conclude that",
+            "conclude from evidence",
+            "conclude a discussion"
+          ],
+          "example": "We conclude that more research is needed.",
+          "translation": "우리는 더 많은 연구가 필요하다는 결론을 내립니다.",
+          "contrast": "conclude는 검토 뒤의 결론, summarize는 핵심 내용을 간략히 정리하는 뜻입니다.",
+          "family": "conclusion(결론), conclusive(결정적인)",
+          "mistake": "We conclude to that the test failed.",
+          "correction": "We conclude that the test failed.",
+          "why": "결론의 내용을 that절로 연결하고 to를 넣지 않아요."
+        }
+      },
+      {
+        "id": "evidence",
+        "word": "evidence",
+        "meaning": "증거, 근거",
+        "tip": "주장을 뒷받침하는 정보나 자료를 뜻하며 보통 불가산명사입니다.",
+        "steps": [
+          {
+            "english": "We need evidence.",
+            "korean": "우리는 근거가 필요해요."
+          },
+          {
+            "english": "We need evidence for our claim.",
+            "korean": "우리는 주장에 대한 근거가 필요해요."
+          },
+          {
+            "english": "We need reliable evidence for our claim.",
+            "korean": "우리는 주장에 대한 믿을 만한 근거가 필요해요."
+          },
+          {
+            "english": "We need reliable evidence for our claim before the debate.",
+            "korean": "우리는 토론 전에 주장에 대한 믿을 만한 근거가 필요해요."
+          },
+          {
+            "english": "We need reliable evidence for our claim before the debate because opinions alone are not enough.",
+            "korean": "의견만으로는 충분하지 않으므로 우리는 토론 전에 주장에 대한 믿을 만한 근거가 필요해요."
+          },
+          {
+            "english": "We need reliable evidence from several sources before the debate because opinions alone cannot establish that our claim is true.",
+            "korean": "의견만으로는 주장이 사실임을 입증할 수 없으므로 우리는 토론 전에 여러 출처의 믿을 만한 근거가 필요해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈev.ɪ.dəns/",
+          "stress": "EV-i-dence",
+          "usage": "주장을 뒷받침하는 정보나 자료를 뜻하며 보통 불가산명사입니다.",
+          "partners": [
+            "strong evidence",
+            "provide evidence",
+            "a piece of evidence"
+          ],
+          "example": "The chart provides evidence for the claim.",
+          "translation": "도표는 그 주장에 대한 근거를 제시해요.",
+          "contrast": "evidence는 주장을 뒷받침하는 근거, proof는 사실을 확정할 만한 증명에 가깝습니다.",
+          "family": "evident(명백한), evidently(분명히)",
+          "mistake": "We found many evidences.",
+          "correction": "We found a lot of evidence.",
+          "why": "일반적으로 evidence는 불가산명사이므로 복수형이나 many를 쓰지 않아요."
+        }
+      },
+      {
+        "id": "accurate",
+        "word": "accurate",
+        "meaning": "정확한",
+        "tip": "정보나 계산이 실제 사실 또는 값과 맞을 때 사용합니다.",
+        "steps": [
+          {
+            "english": "The answer is accurate.",
+            "korean": "답이 정확해요."
+          },
+          {
+            "english": "The answer is accurate this time.",
+            "korean": "이번에는 답이 정확해요."
+          },
+          {
+            "english": "The answer is accurate according to the chart.",
+            "korean": "도표에 따르면 답이 정확해요."
+          },
+          {
+            "english": "The answer is accurate according to the chart because the numbers match.",
+            "korean": "수치가 일치하므로 도표에 따르면 답이 정확해요."
+          },
+          {
+            "english": "The answer is accurate according to the chart because the numbers match the original data.",
+            "korean": "수치가 원자료와 일치하므로 도표에 따르면 답이 정확해요."
+          },
+          {
+            "english": "We can check whether the answer is accurate by comparing the numbers in the chart with the original data.",
+            "korean": "도표의 수치를 원자료와 비교하여 답이 정확한지 확인할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈæk.jɚ.ət/",
+          "stress": "AC-cu-rate",
+          "usage": "정보나 계산이 실제 사실 또는 값과 맞을 때 사용합니다.",
+          "partners": [
+            "accurate information",
+            "accurate measurement",
+            "highly accurate"
+          ],
+          "example": "This map is accurate and easy to read.",
+          "translation": "이 지도는 정확하고 읽기 쉬워요.",
+          "contrast": "accurate는 실제 값이나 사실에 맞음, precise는 세부적으로 정밀함을 강조해요.",
+          "family": "accuracy(정확성), accurately(정확하게)",
+          "mistake": "We measured it accurate.",
+          "correction": "We measured it accurately.",
+          "why": "동사 measured를 꾸미려면 부사 accurately를 사용합니다."
+        }
+      },
+      {
+        "id": "relevant",
+        "word": "relevant",
+        "meaning": "관련 있는, 적절한",
+        "tip": "현재 주제나 목적과 직접 관계가 있을 때 relevant to를 씁니다.",
+        "steps": [
+          {
+            "english": "This example is relevant.",
+            "korean": "이 예는 관련이 있어요."
+          },
+          {
+            "english": "This example is relevant to the topic.",
+            "korean": "이 예는 주제와 관련이 있어요."
+          },
+          {
+            "english": "This example is relevant to the topic of school safety.",
+            "korean": "이 예는 학교 안전이라는 주제와 관련이 있어요."
+          },
+          {
+            "english": "This example is relevant to the topic of school safety because it shows a real problem.",
+            "korean": "실제 문제를 보여 주므로 이 예는 학교 안전이라는 주제와 관련이 있어요."
+          },
+          {
+            "english": "This example is relevant to the topic of school safety because it shows a real problem that students face each day.",
+            "korean": "학생들이 매일 겪는 실제 문제를 보여 주므로 이 예는 학교 안전이라는 주제와 관련이 있어요."
+          },
+          {
+            "english": "When writing your essay, choose an example that is relevant to the topic and clearly shows a real problem that students face each day.",
+            "korean": "글을 쓸 때에는 주제와 관련되고 학생들이 매일 겪는 실제 문제를 분명히 보여 주는 예를 고르세요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈrel.ə.vənt/",
+          "stress": "REL-e-vant",
+          "usage": "현재 주제나 목적과 직접 관계가 있을 때 relevant to를 씁니다.",
+          "partners": [
+            "relevant information",
+            "relevant to the topic",
+            "relevant experience"
+          ],
+          "example": "Choose examples that are relevant to the question.",
+          "translation": "질문과 관련된 예를 고르세요.",
+          "contrast": "relevant는 주제와 관련됨, important는 중요함을 말해요.",
+          "family": "relevance(관련성), irrelevant(관련 없는)",
+          "mistake": "This fact is relevant with the topic.",
+          "correction": "This fact is relevant to the topic.",
+          "why": "관련 주제를 연결할 때 relevant to가 일반적입니다."
+        }
+      },
+      {
+        "id": "contradict",
+        "word": "contradict",
+        "meaning": "반박하다, 모순되다",
+        "tip": "다른 진술과 반대되거나 그 진술이 옳지 않다고 보여 줄 때 씁니다.",
+        "steps": [
+          {
+            "english": "The facts contradict his story.",
+            "korean": "사실은 그의 이야기와 모순돼요."
+          },
+          {
+            "english": "The new facts contradict his story.",
+            "korean": "새로운 사실은 그의 이야기와 모순돼요."
+          },
+          {
+            "english": "The new facts contradict his story about the event.",
+            "korean": "새로운 사실은 그 사건에 대한 그의 이야기와 모순돼요."
+          },
+          {
+            "english": "The new facts contradict his story about the event in several ways.",
+            "korean": "새로운 사실은 그 사건에 대한 그의 이야기와 여러 면에서 모순돼요."
+          },
+          {
+            "english": "The new facts contradict his story about the event in several ways, including the time it happened.",
+            "korean": "새로운 사실은 사건 발생 시간을 비롯해 여러 면에서 그의 이야기와 모순돼요."
+          },
+          {
+            "english": "Although the story sounds convincing, the new facts contradict it in several ways, including the time and place of the event.",
+            "korean": "그 이야기가 그럴듯하게 들리지만 새로운 사실은 사건의 시간과 장소 등 여러 면에서 그 이야기와 모순돼요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌkɑn.trəˈdɪkt/",
+          "stress": "con-tra-DICT",
+          "usage": "다른 진술과 반대되거나 그 진술이 옳지 않다고 보여 줄 때 씁니다.",
+          "partners": [
+            "contradict a statement",
+            "contradict the evidence",
+            "directly contradict"
+          ],
+          "example": "The new facts contradict the earlier report.",
+          "translation": "새 사실은 앞선 보고서의 내용과 모순됩니다.",
+          "contrast": "contradict는 서로 반대되는 사실이나 주장을 나타내며, disagree는 의견의 불일치도 나타냅니다.",
+          "family": "contradiction(모순), contradictory(모순되는)",
+          "mistake": "The results contradict with the theory.",
+          "correction": "The results contradict the theory.",
+          "why": "contradict는 반박하는 대상을 바로 목적어로 받습니다."
+        }
+      },
+      {
+        "id": "justify",
+        "word": "justify",
+        "meaning": "정당화하다, 타당성을 설명하다",
+        "tip": "행동이나 판단이 타당하다는 근거를 제시할 때 씁니다.",
+        "steps": [
+          {
+            "english": "Can you justify that?",
+            "korean": "그것이 타당하다고 설명할 수 있나요?"
+          },
+          {
+            "english": "Can you justify your choice?",
+            "korean": "네 선택이 타당하다고 설명할 수 있나요?"
+          },
+          {
+            "english": "Can you justify your choice with evidence?",
+            "korean": "근거를 들어 네 선택이 타당하다고 설명할 수 있나요?"
+          },
+          {
+            "english": "Can you justify your choice with evidence from the text?",
+            "korean": "글에서 찾은 근거를 들어 네 선택이 타당하다고 설명할 수 있나요?"
+          },
+          {
+            "english": "Can you justify your choice with evidence from the text instead of relying on your opinion?",
+            "korean": "자신의 의견에만 의존하지 않고 글에서 찾은 근거로 네 선택이 타당하다고 설명할 수 있나요?"
+          },
+          {
+            "english": "During the discussion, you should justify your choice with evidence from the text so that others can understand your reasoning.",
+            "korean": "토론할 때 다른 사람들이 네 논리를 이해하도록 글에서 찾은 근거로 네 선택의 타당성을 설명해야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈdʒʌs.tə.faɪ/",
+          "stress": "JUS-ti-fy",
+          "usage": "행동이나 판단이 타당하다는 근거를 제시할 때 씁니다.",
+          "partners": [
+            "justify a decision",
+            "justify the cost",
+            "justify doing something"
+          ],
+          "example": "Can you justify your choice with evidence?",
+          "translation": "근거를 들어 자신의 선택을 설명할 수 있나요?",
+          "contrast": "justify는 정당한 이유를 제시, explain은 단순히 원인이나 과정을 설명할 수도 있어요.",
+          "family": "justification(정당화·근거), justified(정당한)",
+          "mistake": "Can you justify to spend more money?",
+          "correction": "Can you justify spending more money?",
+          "why": "justify 뒤에 행동을 붙일 때 동명사 형태가 자연스럽습니다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "society-environment",
+    "title": "사회·환경",
+    "desc": "사회와 환경 문제를 읽고 일상의 해결책을 표현하기",
+    "lessons": [
+      {
+        "id": "conserve",
+        "word": "conserve",
+        "meaning": "보존하다, 아끼다",
+        "tip": "자원이나 에너지를 낭비하지 않고 가능한 한 보존할 때 씁니다.",
+        "steps": [
+          {
+            "english": "We conserve water.",
+            "korean": "우리는 물을 아껴요."
+          },
+          {
+            "english": "We conserve water at home.",
+            "korean": "우리는 집에서 물을 아껴요."
+          },
+          {
+            "english": "We conserve water at home by taking shorter showers.",
+            "korean": "우리는 샤워 시간을 줄여 집에서 물을 아껴요."
+          },
+          {
+            "english": "We conserve water at home by taking shorter showers and fixing leaks.",
+            "korean": "우리는 샤워 시간을 줄이고 새는 곳을 고쳐 집에서 물을 아껴요."
+          },
+          {
+            "english": "We conserve water at home by taking shorter showers and fixing leaks, especially during dry periods.",
+            "korean": "우리는 특히 건조한 시기에 샤워 시간을 줄이고 새는 곳을 고쳐 집에서 물을 아껴요."
+          },
+          {
+            "english": "If more households conserve water by taking shorter showers and fixing leaks, the community can better cope with dry periods.",
+            "korean": "더 많은 가정이 샤워 시간을 줄이고 새는 곳을 고쳐 물을 절약하면 지역사회는 건조한 시기에 더 잘 대처할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kənˈsɝːv/",
+          "stress": "con-SERVE",
+          "usage": "자원이나 에너지를 낭비하지 않고 가능한 한 보존할 때 씁니다.",
+          "partners": [
+            "conserve water",
+            "conserve energy",
+            "conserve natural resources"
+          ],
+          "example": "Turn off the tap to conserve water.",
+          "translation": "물을 아끼려면 수도꼭지를 잠그세요.",
+          "contrast": "conserve는 자원 절약과 보존, protect는 위험에서 보호하는 뜻을 강조해요.",
+          "family": "conservation(보존), conservationist(환경보호론자)",
+          "mistake": "We conserve of water.",
+          "correction": "We conserve water.",
+          "why": "conserve는 보존하는 대상을 직접 목적어로 받습니다."
+        }
+      },
+      {
+        "id": "recycle",
+        "word": "recycle",
+        "meaning": "재활용하다",
+        "tip": "사용한 물건을 원료로 다시 처리하여 사용할 때 씁니다.",
+        "steps": [
+          {
+            "english": "We recycle paper.",
+            "korean": "우리는 종이를 재활용해요."
+          },
+          {
+            "english": "We recycle paper at school.",
+            "korean": "우리는 학교에서 종이를 재활용해요."
+          },
+          {
+            "english": "We recycle used paper at school every week.",
+            "korean": "우리는 매주 학교에서 사용한 종이를 재활용해요."
+          },
+          {
+            "english": "We recycle used paper at school every week by sorting it from other waste.",
+            "korean": "우리는 매주 학교에서 사용한 종이를 다른 쓰레기와 분리해 재활용해요."
+          },
+          {
+            "english": "We recycle used paper at school every week by sorting it from other waste before it goes into the bins.",
+            "korean": "우리는 매주 학교에서 사용한 종이를 쓰레기통에 넣기 전에 다른 쓰레기와 분리해 재활용해요."
+          },
+          {
+            "english": "If all students recycle used paper correctly by sorting it from other waste, the school can send less trash to landfills.",
+            "korean": "모든 학생이 사용한 종이를 다른 쓰레기와 분리해 올바르게 재활용하면 학교는 매립지로 보내는 쓰레기를 줄일 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌriːˈsaɪ.kəl/",
+          "stress": "re-CY-cle",
+          "usage": "사용한 물건을 원료로 다시 처리하여 사용할 때 씁니다.",
+          "partners": [
+            "recycle paper",
+            "recycle plastic",
+            "recycle household waste"
+          ],
+          "example": "We recycle empty cans after lunch.",
+          "translation": "우리는 점심 후 빈 캔을 재활용해요.",
+          "contrast": "recycle은 자원으로 재처리, reuse는 그대로 또는 다른 용도로 다시 사용한다는 뜻입니다.",
+          "family": "recycling(재활용), recyclable(재활용 가능한)",
+          "mistake": "This bottle can recycle easily.",
+          "correction": "This bottle can be recycled easily.",
+          "why": "병이 재활용되는 대상이므로 수동태 can be recycled가 필요합니다."
+        }
+      },
+      {
+        "id": "pollution",
+        "word": "pollution",
+        "meaning": "오염",
+        "tip": "환경에 해로운 물질이나 소음 등으로 환경이 더러워지는 현상을 뜻하는 불가산명사입니다.",
+        "steps": [
+          {
+            "english": "Pollution is harmful.",
+            "korean": "오염은 해로워요."
+          },
+          {
+            "english": "Air pollution is harmful.",
+            "korean": "대기 오염은 해로워요."
+          },
+          {
+            "english": "Air pollution is harmful to our health.",
+            "korean": "대기 오염은 건강에 해로워요."
+          },
+          {
+            "english": "Air pollution is harmful to our health, especially in crowded cities.",
+            "korean": "대기 오염은 특히 혼잡한 도시에서 건강에 해로워요."
+          },
+          {
+            "english": "Air pollution is harmful to our health, especially in crowded cities where traffic is heavy.",
+            "korean": "대기 오염은 특히 교통량이 많은 혼잡한 도시에서 건강에 해로워요."
+          },
+          {
+            "english": "Because air pollution is harmful to our health, cities with heavy traffic should invest in cleaner forms of transport.",
+            "korean": "대기 오염은 건강에 해로우므로 교통량이 많은 도시는 더 깨끗한 교통수단에 투자해야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/pəˈluː.ʃən/",
+          "stress": "pol-LU-tion",
+          "usage": "환경에 해로운 물질이나 소음 등으로 환경이 더러워지는 현상을 뜻하는 불가산명사입니다.",
+          "partners": [
+            "air pollution",
+            "water pollution",
+            "reduce pollution"
+          ],
+          "example": "Air pollution can harm our health.",
+          "translation": "대기 오염은 건강에 해를 끼칠 수 있어요.",
+          "contrast": "pollution은 오염 그 자체, pollutant는 오염을 일으키는 물질이에요.",
+          "family": "pollute(오염시키다), pollutant(오염 물질)",
+          "mistake": "There are many pollutions in the air.",
+          "correction": "There is a lot of air pollution.",
+          "why": "pollution은 일반적으로 불가산명사입니다."
+        }
+      },
+      {
+        "id": "resource",
+        "word": "resource",
+        "meaning": "자원, 자료",
+        "tip": "필요할 때 사용할 수 있는 물질·돈·시간·정보 등의 자원을 뜻합니다.",
+        "steps": [
+          {
+            "english": "Water is a resource.",
+            "korean": "물은 자원이에요."
+          },
+          {
+            "english": "Fresh water is a resource.",
+            "korean": "담수는 자원이에요."
+          },
+          {
+            "english": "Fresh water is a valuable resource.",
+            "korean": "담수는 귀중한 자원이에요."
+          },
+          {
+            "english": "Fresh water is a valuable resource that we must use carefully.",
+            "korean": "담수는 우리가 신중하게 사용해야 하는 귀중한 자원이에요."
+          },
+          {
+            "english": "Fresh water is a valuable resource that we must use carefully because it is limited in some regions.",
+            "korean": "담수는 일부 지역에서 제한적이므로 우리가 신중하게 사용해야 하는 귀중한 자원이에요."
+          },
+          {
+            "english": "Since fresh water is a limited resource in some regions, communities must find ways to manage and share it fairly.",
+            "korean": "담수는 일부 지역에서 제한적인 자원이므로 지역사회는 이를 공평하게 관리하고 나눌 방법을 찾아야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈriː.sɔrs/",
+          "stress": "RE-source",
+          "usage": "필요할 때 사용할 수 있는 물질·돈·시간·정보 등의 자원을 뜻합니다.",
+          "partners": [
+            "natural resources",
+            "learning resources",
+            "scarce resources"
+          ],
+          "example": "A dictionary is a useful learning resource.",
+          "translation": "사전은 유용한 학습 자료예요.",
+          "contrast": "resource는 활용할 수 있는 자원, source는 정보나 물질이 비롯된 출처를 말합니다.",
+          "family": "resources(자원들), resourceful(수완 있는)",
+          "mistake": "We have many useful resource.",
+          "correction": "We have many useful resources.",
+          "why": "many는 셀 수 있는 명사의 복수형과 함께 사용합니다."
+        }
+      },
+      {
+        "id": "sustainable",
+        "word": "sustainable",
+        "meaning": "지속 가능한",
+        "tip": "환경·사회 등에 과도한 부담을 주지 않고 장기간 유지할 수 있음을 뜻합니다.",
+        "steps": [
+          {
+            "english": "We need sustainable choices.",
+            "korean": "지속 가능한 선택이 필요해요."
+          },
+          {
+            "english": "We need sustainable transport.",
+            "korean": "지속 가능한 교통수단이 필요해요."
+          },
+          {
+            "english": "We need more sustainable transport in our city.",
+            "korean": "우리 도시에 더 지속 가능한 교통수단이 필요해요."
+          },
+          {
+            "english": "We need more sustainable transport in our city so fewer people rely on cars.",
+            "korean": "더 적은 사람이 자동차에 의존하도록 우리 도시에 더 지속 가능한 교통수단이 필요해요."
+          },
+          {
+            "english": "We need more sustainable transport in our city, such as safer bicycle paths and reliable buses.",
+            "korean": "우리 도시에 더 안전한 자전거 도로나 믿을 수 있는 버스 같은 지속 가능한 교통수단이 필요해요."
+          },
+          {
+            "english": "By investing in safe cycling paths and reliable public transport, cities can create a more sustainable transport system for everyone.",
+            "korean": "안전한 자전거 도로와 믿을 수 있는 대중교통에 투자하면 도시는 모두를 위한 더 지속 가능한 교통 체계를 만들 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/səˈsteɪ.nə.bəl/",
+          "stress": "sus-TAIN-a-ble",
+          "usage": "환경·사회 등에 과도한 부담을 주지 않고 장기간 유지할 수 있음을 뜻합니다.",
+          "partners": [
+            "sustainable development",
+            "sustainable transport",
+            "sustainable lifestyle"
+          ],
+          "example": "We need more sustainable ways to travel.",
+          "translation": "더 지속 가능한 여행 방법이 필요해요.",
+          "contrast": "sustainable은 장기간 유지 가능함, renewable은 자원이 재생 가능함을 강조해요.",
+          "family": "sustain(유지하다), sustainability(지속 가능성)",
+          "mistake": "We should live more sustainable.",
+          "correction": "We should live more sustainably.",
+          "why": "동사 live를 꾸미려면 부사 sustainably를 써요."
+        }
+      },
+      {
+        "id": "habitat",
+        "word": "habitat",
+        "meaning": "서식지",
+        "tip": "동식물이 자연스럽게 살아가는 환경이나 장소를 뜻합니다.",
+        "steps": [
+          {
+            "english": "This is a habitat.",
+            "korean": "이곳은 서식지예요."
+          },
+          {
+            "english": "This is a habitat for frogs.",
+            "korean": "이곳은 개구리의 서식지예요."
+          },
+          {
+            "english": "This wetland is a habitat for many frogs.",
+            "korean": "이 습지는 많은 개구리의 서식지예요."
+          },
+          {
+            "english": "This wetland is a habitat for many frogs because it provides water and food.",
+            "korean": "이 습지는 물과 먹이를 제공하므로 많은 개구리의 서식지예요."
+          },
+          {
+            "english": "This wetland is a habitat for many frogs because it provides water, food, and shelter throughout the year.",
+            "korean": "이 습지는 일 년 내내 물과 먹이, 은신처를 제공하므로 많은 개구리의 서식지예요."
+          },
+          {
+            "english": "If this wetland disappears, the frogs may lose their natural habitat, which provides them with water, food, and shelter.",
+            "korean": "이 습지가 사라지면 개구리들은 물과 먹이, 은신처를 제공하는 자연 서식지를 잃을 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈhæb.ə.tæt/",
+          "stress": "HAB-i-tat",
+          "usage": "동식물이 자연스럽게 살아가는 환경이나 장소를 뜻합니다.",
+          "partners": [
+            "natural habitat",
+            "wildlife habitat",
+            "habitat loss"
+          ],
+          "example": "The wetland is a habitat for many birds.",
+          "translation": "습지는 많은 새들의 서식지예요.",
+          "contrast": "habitat는 생물의 생활 공간, ecosystem은 생물과 주변 환경이 상호작용하는 체계예요.",
+          "family": "habitats(서식지들), inhabit(서식하다)",
+          "mistake": "Many bird live in this habitat.",
+          "correction": "Many birds live in this habitat.",
+          "why": "many 뒤에 셀 수 있는 명사는 복수형으로 씁니다."
+        }
+      },
+      {
+        "id": "climate",
+        "word": "climate",
+        "meaning": "기후",
+        "tip": "한 지역에서 장기간 관찰되는 일반적인 날씨 특성을 뜻합니다.",
+        "steps": [
+          {
+            "english": "The climate is changing.",
+            "korean": "기후가 변화하고 있어요."
+          },
+          {
+            "english": "The local climate is changing.",
+            "korean": "지역 기후가 변화하고 있어요."
+          },
+          {
+            "english": "The local climate is changing over time.",
+            "korean": "지역 기후가 시간이 흐르며 변화하고 있어요."
+          },
+          {
+            "english": "The local climate is changing over time, affecting the plants that grow here.",
+            "korean": "지역 기후가 시간이 흐르며 변화하여 이곳에서 자라는 식물에 영향을 주고 있어요."
+          },
+          {
+            "english": "The local climate is changing over time, affecting the plants that grow here and the crops that farmers can raise.",
+            "korean": "지역 기후가 시간이 흐르며 변화하여 이곳의 식물과 농부들이 재배할 수 있는 작물에 영향을 주고 있어요."
+          },
+          {
+            "english": "As the local climate changes over time, farmers may need to choose crops that can survive different temperature and rainfall patterns.",
+            "korean": "지역 기후가 시간이 흐르며 변화함에 따라 농부들은 달라진 기온과 강수 양상에서도 살아남을 작물을 선택해야 할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈklaɪ.mət/",
+          "stress": "CLI-mate",
+          "usage": "한 지역에서 장기간 관찰되는 일반적인 날씨 특성을 뜻합니다.",
+          "partners": [
+            "climate change",
+            "tropical climate",
+            "global climate"
+          ],
+          "example": "The climate here is dry for most of the year.",
+          "translation": "이곳은 일 년 중 대부분의 기간에 기후가 건조해요.",
+          "contrast": "climate는 장기간의 날씨 경향, weather는 특정 시점의 날씨예요.",
+          "family": "climatic(기후의), climatology(기후학)",
+          "mistake": "Today's climate is rainy.",
+          "correction": "Today's weather is rainy.",
+          "why": "오늘처럼 특정 시점의 날씨는 weather라고 합니다."
+        }
+      },
+      {
+        "id": "consume",
+        "word": "consume",
+        "meaning": "소비하다, 먹다",
+        "tip": "에너지나 식량 등 자원을 사용하거나 음식·음료를 섭취한다는 뜻입니다.",
+        "steps": [
+          {
+            "english": "We consume energy.",
+            "korean": "우리는 에너지를 소비해요."
+          },
+          {
+            "english": "We consume energy every day.",
+            "korean": "우리는 매일 에너지를 소비해요."
+          },
+          {
+            "english": "We consume energy every day in our homes.",
+            "korean": "우리는 매일 가정에서 에너지를 소비해요."
+          },
+          {
+            "english": "We consume energy every day in our homes when we cook and use electricity.",
+            "korean": "우리는 요리하고 전기를 쓸 때 매일 가정에서 에너지를 소비해요."
+          },
+          {
+            "english": "We may consume more energy at home in winter because heating systems run for longer periods.",
+            "korean": "난방 장치가 더 오래 작동하기 때문에 겨울에는 집에서 더 많은 에너지를 소비할 수 있어요."
+          },
+          {
+            "english": "By improving insulation and using efficient appliances, households can consume less energy while keeping their homes comfortable.",
+            "korean": "단열을 개선하고 효율적인 가전제품을 사용하면 가정은 집을 쾌적하게 유지하면서 에너지를 덜 소비할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kənˈsuːm/",
+          "stress": "con-SUME",
+          "usage": "에너지나 식량 등 자원을 사용하거나 음식·음료를 섭취한다는 뜻입니다.",
+          "partners": [
+            "consume energy",
+            "consume food",
+            "consume less fuel"
+          ],
+          "example": "These lights consume less electricity.",
+          "translation": "이 조명들은 전기를 덜 소비해요.",
+          "contrast": "consume은 사용해서 소모함을 강조하고 use는 보다 폭넓은 사용을 뜻해요.",
+          "family": "consumer(소비자), consumption(소비)",
+          "mistake": "We consume too many energy.",
+          "correction": "We consume too much energy.",
+          "why": "energy는 불가산명사이므로 much를 사용합니다."
+        }
+      },
+      {
+        "id": "equality",
+        "word": "equality",
+        "meaning": "평등",
+        "tip": "사람들이 동등한 권리나 기회를 가지는 상태를 뜻합니다.",
+        "steps": [
+          {
+            "english": "We value equality.",
+            "korean": "우리는 평등을 중시해요."
+          },
+          {
+            "english": "We value equality in education.",
+            "korean": "우리는 교육에서의 평등을 중시해요."
+          },
+          {
+            "english": "We value equality of opportunity in education.",
+            "korean": "우리는 교육에서 기회의 평등을 중시해요."
+          },
+          {
+            "english": "We value equality of opportunity in education because every student deserves a chance to learn.",
+            "korean": "모든 학생은 배울 기회를 누릴 자격이 있으므로 우리는 교육에서 기회의 평등을 중시해요."
+          },
+          {
+            "english": "We value equality of opportunity in education, regardless of a student's family income.",
+            "korean": "학생의 가정 소득에 관계없이 우리는 교육에서 기회의 평등을 중시해요."
+          },
+          {
+            "english": "To promote equality of opportunity in education, schools can provide extra learning support to students who need it.",
+            "korean": "교육에서 기회의 평등을 증진하기 위해 학교는 필요한 학생들에게 추가 학습 지원을 제공할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/iˈkwɑː.lə.ti/",
+          "stress": "e-QUAL-i-ty",
+          "usage": "사람들이 동등한 권리나 기회를 가지는 상태를 뜻합니다.",
+          "partners": [
+            "equality of opportunity",
+            "promote equality",
+            "social equality"
+          ],
+          "example": "Schools should promote equality of opportunity.",
+          "translation": "학교는 기회의 평등을 증진해야 해요.",
+          "contrast": "equality는 동등한 권리나 기회, equity는 각자의 상황을 고려한 공정성을 강조해요.",
+          "family": "equal(동등한), equally(동등하게)",
+          "mistake": "Every student should have an equality access.",
+          "correction": "Every student should have equal access.",
+          "why": "명사 access를 꾸밀 때 형용사 equal을 사용합니다."
+        }
+      },
+      {
+        "id": "preserve",
+        "word": "preserve",
+        "meaning": "보존하다",
+        "tip": "가치 있는 것을 원래 상태나 좋은 상태로 유지하도록 지키는 뜻입니다.",
+        "steps": [
+          {
+            "english": "We preserve history.",
+            "korean": "우리는 역사를 보존해요."
+          },
+          {
+            "english": "We preserve local history.",
+            "korean": "우리는 지역 역사를 보존해요."
+          },
+          {
+            "english": "We preserve local history through stories and photographs.",
+            "korean": "우리는 이야기와 사진을 통해 지역 역사를 보존해요."
+          },
+          {
+            "english": "We preserve local history through stories and photographs collected from older residents.",
+            "korean": "우리는 나이 든 주민들에게서 수집한 이야기와 사진을 통해 지역 역사를 보존해요."
+          },
+          {
+            "english": "We preserve local history through stories and photographs collected from older residents so younger people can understand the past.",
+            "korean": "젊은 사람들이 과거를 이해할 수 있도록 우리는 나이 든 주민에게서 수집한 이야기와 사진을 통해 지역 역사를 보존해요."
+          },
+          {
+            "english": "By collecting and sharing stories from older residents, young people can help preserve local history for future generations.",
+            "korean": "나이 든 주민의 이야기를 수집하고 공유함으로써 젊은 사람들은 미래 세대를 위해 지역 역사를 보존하는 데 도움을 줄 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/prɪˈzɝːv/",
+          "stress": "pre-SERVE",
+          "usage": "가치 있는 것을 원래 상태나 좋은 상태로 유지하도록 지키는 뜻입니다.",
+          "partners": [
+            "preserve historic buildings",
+            "preserve traditions",
+            "preserve biodiversity"
+          ],
+          "example": "The museum helps preserve local history.",
+          "translation": "박물관은 지역 역사를 보존하는 데 도움이 됩니다.",
+          "contrast": "preserve는 좋은 상태를 유지하며 보존, save는 위험에서 구하거나 낭비를 막는다는 뜻에도 쓰여요.",
+          "family": "preservation(보존), preserved(보존된)",
+          "mistake": "We preserve to the old building.",
+          "correction": "We preserve the old building.",
+          "why": "preserve는 보존하는 대상 앞에 to를 붙이지 않아요."
+        }
+      }
+    ]
+  },
+  {
+    "id": "daily-consumption",
+    "title": "소비 영어 · 일상 생활과 소비",
+    "desc": "구매와 예약, 합리적인 소비를 위한 표현",
+    "lessons": [
+      {
+        "id": "afford",
+        "word": "afford",
+        "meaning": "감당할 여유가 있다",
+        "tip": "afford a ticket를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I can afford it.",
+            "korean": "저는 그걸 살 형편이 돼요."
+          },
+          {
+            "english": "I can afford this book.",
+            "korean": "저는 이 책을 살 형편이 돼요."
+          },
+          {
+            "english": "I can afford this book with my allowance.",
+            "korean": "용돈으로 이 책을 살 수 있어요."
+          },
+          {
+            "english": "I can afford this book if I save a little more.",
+            "korean": "조금 더 모으면 이 책을 살 형편이 돼요."
+          },
+          {
+            "english": "I can afford this book without borrowing money if I save a little more.",
+            "korean": "조금 더 모으면 돈을 빌리지 않고 이 책을 살 수 있어요."
+          },
+          {
+            "english": "Since I want to stay within my budget, I'll buy the book only when I can afford it.",
+            "korean": "예산을 지키고 싶으므로 그 책을 살 여유가 생겼을 때만 살 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈfɔrd/",
+          "stress": "af-FORD",
+          "usage": "can afford + 명사 또는 to부정사로 금전적·시간적 여유를 말해요.",
+          "partners": [
+            "afford a ticket",
+            "afford the rent",
+            "afford to travel"
+          ],
+          "example": "We can't afford to replace the fridge yet.",
+          "translation": "아직 냉장고를 교체할 형편이 안 돼요.",
+          "contrast": "afford는 감당할 여유, pay는 돈을 실제로 지불하는 행동이에요.",
+          "family": "affordable(감당할 수 있는), affordability(경제적 부담 가능성)",
+          "mistake": "I can't afford buying it.",
+          "correction": "I can't afford to buy it.",
+          "why": "afford 뒤에 동작이 올 때는 to부정사를 써요."
+        }
+      },
+      {
+        "id": "spend",
+        "word": "spend",
+        "meaning": "돈·시간을 쓰다",
+        "tip": "spend money on clothes를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I spend money.",
+            "korean": "저는 돈을 써요."
+          },
+          {
+            "english": "I spend money on snacks.",
+            "korean": "저는 간식에 돈을 써요."
+          },
+          {
+            "english": "I spend money on snacks after school.",
+            "korean": "방과 후 간식에 돈을 써요."
+          },
+          {
+            "english": "I spend less money on snacks than before.",
+            "korean": "예전보다 간식에 돈을 덜 써요."
+          },
+          {
+            "english": "I spend less money on snacks because I bring food from home.",
+            "korean": "집에서 먹을 것을 가져와 간식비를 줄여요."
+          },
+          {
+            "english": "By planning ahead, I can spend less money on snacks and save more for the trip.",
+            "korean": "미리 계획하면 간식비를 줄이고 여행을 위해 돈을 더 모을 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/spend/",
+          "stress": "SPEND",
+          "usage": "돈은 spend money on, 시간은 spend time doing 형태로 자주 써요.",
+          "partners": [
+            "spend money on clothes",
+            "spend time reading",
+            "spend less"
+          ],
+          "example": "I spend an hour walking every evening.",
+          "translation": "저녁마다 한 시간씩 걸어요.",
+          "contrast": "spend는 돈이나 시간을 소비하고, cost는 물건·행동에 드는 비용이나 시간을 말해요.",
+          "family": "spent(과거·과거분사), spending(지출)",
+          "mistake": "I spend an hour to walk.",
+          "correction": "I spend an hour walking.",
+          "why": "spend time 뒤의 행동은 -ing형이 자연스러워요."
+        }
+      },
+      {
+        "id": "borrow",
+        "word": "borrow",
+        "meaning": "빌리다",
+        "tip": "borrow a book를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I borrow books.",
+            "korean": "저는 책을 빌려요."
+          },
+          {
+            "english": "I borrow books from the library.",
+            "korean": "저는 도서관에서 책을 빌려요."
+          },
+          {
+            "english": "I borrow books from the library on Fridays.",
+            "korean": "금요일마다 도서관에서 책을 빌려요."
+          },
+          {
+            "english": "I borrow books from the library rather than buying them.",
+            "korean": "책을 사기보다 도서관에서 빌려요."
+          },
+          {
+            "english": "I borrow books from the library rather than buying them, especially when I need them for one assignment.",
+            "korean": "특히 한 과제에만 필요할 때는 사지 않고 도서관에서 책을 빌려요."
+          },
+          {
+            "english": "Whenever I borrow books from the library, I write down the due date so that I can return them on time.",
+            "korean": "도서관에서 책을 빌릴 때마다 제때 반납할 수 있도록 반납일을 적어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈbɑr.oʊ/",
+          "stress": "BOR-row",
+          "usage": "borrow는 다른 사람의 물건을 일정 기간 쓰고 돌려주기 위해 받는 뜻이에요.",
+          "partners": [
+            "borrow a book",
+            "borrow from a friend",
+            "borrow money"
+          ],
+          "example": "May I borrow your umbrella for the afternoon?",
+          "translation": "오후 동안 우산을 빌려도 될까요?",
+          "contrast": "borrow는 빌리는 사람 중심, lend는 빌려주는 사람 중심이에요.",
+          "family": "borrower(빌리는 사람), borrowed(빌린)",
+          "mistake": "Can you borrow me your pen?",
+          "correction": "Can you lend me your pen?",
+          "why": "상대가 나에게 빌려주는 상황이므로 lend를 씁니다."
+        }
+      },
+      {
+        "id": "lend",
+        "word": "lend",
+        "meaning": "빌려주다",
+        "tip": "lend someone a pen를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I lend my notes.",
+            "korean": "저는 필기를 빌려줘요."
+          },
+          {
+            "english": "I lend my notes to friends.",
+            "korean": "친구들에게 필기를 빌려줘요."
+          },
+          {
+            "english": "I lend my notes to friends who miss class.",
+            "korean": "수업을 빠진 친구들에게 필기를 빌려줘요."
+          },
+          {
+            "english": "I usually lend my notes to friends who miss class.",
+            "korean": "보통 수업을 빠진 친구들에게 필기를 빌려줘요."
+          },
+          {
+            "english": "I usually lend my notes to friends who miss class so that they can catch up.",
+            "korean": "수업을 빠진 친구들이 진도를 따라잡을 수 있도록 보통 필기를 빌려줘요."
+          },
+          {
+            "english": "I'm happy to lend my notes to friends who miss class as long as they return them before the next lesson.",
+            "korean": "다음 수업 전에 돌려준다면 수업을 빠진 친구들에게 기꺼이 필기를 빌려줄게요."
+          }
+        ],
+        "detail": {
+          "ipa": "/lend/",
+          "stress": "LEND",
+          "usage": "lend + 사람 + 물건 또는 lend + 물건 + to + 사람으로 쓰며 과거형은 lent예요.",
+          "partners": [
+            "lend someone a pen",
+            "lend a hand",
+            "lend money"
+          ],
+          "example": "I'll lend my calculator to you until Thursday.",
+          "translation": "목요일까지 계산기를 빌려줄게요.",
+          "contrast": "lend는 남에게 잠시 주고, borrow는 잠시 받는 관점이에요.",
+          "family": "lent(과거·과거분사), lender(빌려주는 사람)",
+          "mistake": "I lent a pen from him.",
+          "correction": "I borrowed a pen from him.",
+          "why": "그 사람에게서 빌린 것이므로 borrowed from이 맞아요."
+        }
+      },
+      {
+        "id": "exchange",
+        "word": "exchange",
+        "meaning": "교환하다",
+        "tip": "exchange a shirt를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I'd like to exchange it.",
+            "korean": "이것을 교환하고 싶어요."
+          },
+          {
+            "english": "I'd like to exchange this jacket.",
+            "korean": "이 재킷을 교환하고 싶어요."
+          },
+          {
+            "english": "I'd like to exchange this jacket for another color.",
+            "korean": "이 재킷을 다른 색상으로 교환하고 싶어요."
+          },
+          {
+            "english": "I'd like to exchange this jacket for another color because it doesn't match my pants.",
+            "korean": "바지와 색이 안 맞아서 재킷을 다른 색상으로 교환하고 싶어요."
+          },
+          {
+            "english": "I'd like to exchange this jacket for another color if the store has it in stock.",
+            "korean": "매장에 재고가 있다면 이 재킷을 다른 색상으로 교환하고 싶어요."
+          },
+          {
+            "english": "Before asking to exchange this jacket for another color, I'll check whether the store requires a receipt.",
+            "korean": "재킷을 다른 색상으로 교환해 달라고 요청하기 전에 매장에서 영수증이 필요한지 확인할 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ɪksˈtʃeɪndʒ/",
+          "stress": "ex-CHANGE",
+          "usage": "exchange A for B는 A 대신 B를 받는다는 뜻이에요.",
+          "partners": [
+            "exchange a shirt",
+            "exchange A for B",
+            "exchange ideas"
+          ],
+          "example": "Can I exchange this pair of shoes for a larger size?",
+          "translation": "이 신발을 더 큰 사이즈로 교환할 수 있을까요?",
+          "contrast": "exchange는 서로 바꾸거나 대체품을 받고, refund는 지불한 돈을 돌려주는 상황이에요.",
+          "family": "exchange(교환), exchangeable(교환 가능한)",
+          "mistake": "Can I exchange this shirt to a larger one?",
+          "correction": "Can I exchange this shirt for a larger one?",
+          "why": "다른 상품으로 바꿀 때는 for를 써요."
+        }
+      },
+      {
+        "id": "order",
+        "word": "order",
+        "meaning": "주문하다",
+        "tip": "order food를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I'll order lunch.",
+            "korean": "점심을 주문할게요."
+          },
+          {
+            "english": "I'll order lunch online.",
+            "korean": "온라인으로 점심을 주문할게요."
+          },
+          {
+            "english": "I'll order lunch online before noon.",
+            "korean": "정오 전에 온라인으로 점심을 주문할게요."
+          },
+          {
+            "english": "I'll order lunch online before noon to avoid the rush.",
+            "korean": "혼잡한 시간을 피하려고 정오 전에 온라인으로 점심을 주문할게요."
+          },
+          {
+            "english": "I'll order lunch online before noon so that we won't have to wait long.",
+            "korean": "오래 기다리지 않도록 정오 전에 온라인으로 점심을 주문할게요."
+          },
+          {
+            "english": "If everyone sends me their choices by eleven, I'll order lunch online before noon so that we can eat together on time.",
+            "korean": "모두 11시까지 메뉴를 보내주면 정오 전에 온라인으로 점심을 주문해서 제때 함께 먹을 수 있게 할게요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈɔr.dɚ/",
+          "stress": "OR-der",
+          "usage": "음식·상품을 주문하거나 어떤 행동을 명령한다는 뜻도 있어요.",
+          "partners": [
+            "order food",
+            "order online",
+            "order a meal"
+          ],
+          "example": "We ordered two sandwiches to go.",
+          "translation": "샌드위치 두 개를 포장 주문했어요.",
+          "contrast": "order는 주문을 넣고, buy는 구매를 완료하는 것에 초점이 있어요.",
+          "family": "order(주문), ordered(주문한)",
+          "mistake": "I ordered for a sandwich.",
+          "correction": "I ordered a sandwich.",
+          "why": "음식을 주문할 때는 order 뒤에 음식 이름을 바로 써요."
+        }
+      },
+      {
+        "id": "reserve",
+        "word": "reserve",
+        "meaning": "예약하다",
+        "tip": "reserve a table를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "Let's reserve a table.",
+            "korean": "테이블을 예약해요."
+          },
+          {
+            "english": "Let's reserve a table for four.",
+            "korean": "네 명이 앉을 테이블을 예약해요."
+          },
+          {
+            "english": "Let's reserve a table for four at seven.",
+            "korean": "7시에 네 명이 앉을 테이블을 예약해요."
+          },
+          {
+            "english": "Let's reserve a table for four at seven because the restaurant gets busy.",
+            "korean": "식당이 붐비니까 7시에 네 명이 앉을 테이블을 예약해요."
+          },
+          {
+            "english": "Let's reserve a table for four at seven near the window if possible.",
+            "korean": "가능하면 창가 쪽에 7시에 네 명이 앉을 테이블을 예약해요."
+          },
+          {
+            "english": "Since it's a popular restaurant, let's reserve a table for four at seven before all the seats are taken.",
+            "korean": "인기 있는 식당이니 자리가 모두 차기 전에 7시에 네 명이 앉을 테이블을 예약해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/rɪˈzɝv/",
+          "stress": "re-SERVE",
+          "usage": "reserve는 나중에 사용하거나 방문할 수 있도록 자리를 미리 확보해 두는 뜻이에요.",
+          "partners": [
+            "reserve a table",
+            "reserve a seat",
+            "reserve a room"
+          ],
+          "example": "I'd like to reserve a table for three.",
+          "translation": "세 명이 앉을 테이블을 예약하고 싶어요.",
+          "contrast": "reserve는 자리를 확보, book은 숙소·교통편·행사 등을 예약할 때 폭넓게 써요.",
+          "family": "reservation(예약), reserved(예약된)",
+          "mistake": "I reserve for a table.",
+          "correction": "I reserve a table.",
+          "why": "예약할 대상을 목적어로 직접 써요."
+        }
+      },
+      {
+        "id": "budget",
+        "word": "budget",
+        "meaning": "예산을 세우다",
+        "tip": "budget for food를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I budget carefully.",
+            "korean": "저는 신중하게 예산을 세워요."
+          },
+          {
+            "english": "I budget for food.",
+            "korean": "저는 식비 예산을 세워요."
+          },
+          {
+            "english": "I budget for food at the start of each month.",
+            "korean": "매달 초에 식비 예산을 세워요."
+          },
+          {
+            "english": "I budget for food at the start of each month to avoid overspending.",
+            "korean": "과소비하지 않으려고 매달 초에 식비 예산을 세워요."
+          },
+          {
+            "english": "I budget for food and transport before spending money on entertainment.",
+            "korean": "여가 활동에 돈을 쓰기 전에 식비와 교통비 예산을 먼저 세워요."
+          },
+          {
+            "english": "If I budget for essential expenses first, I can enjoy my free time without worrying about running out of money.",
+            "korean": "꼭 필요한 지출부터 예산을 세우면 돈이 떨어질 걱정 없이 여가를 즐길 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈbʌdʒ.ɪt/",
+          "stress": "BUD-get",
+          "usage": "동사 budget은 사용할 금액이나 시간을 미리 배정하고 관리한다는 뜻이에요.",
+          "partners": [
+            "budget for food",
+            "budget carefully",
+            "budget money"
+          ],
+          "example": "We budget for unexpected expenses every month.",
+          "translation": "매달 예상치 못한 지출에 대비해 예산을 잡아요.",
+          "contrast": "budget은 미리 지출을 배정하고, save는 실제로 돈을 모으는 행위예요.",
+          "family": "budget(예산), budgeting(예산 관리)",
+          "mistake": "We budget to unexpected costs.",
+          "correction": "We budget for unexpected costs.",
+          "why": "비용에 대비해 예산을 잡는다는 뜻이면 budget for를 써요."
+        }
+      },
+      {
+        "id": "rent",
+        "word": "rent",
+        "meaning": "빌리다·임대하다",
+        "tip": "rent a bike를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "We rent bikes.",
+            "korean": "우리는 자전거를 빌려요."
+          },
+          {
+            "english": "We rent bikes near the park.",
+            "korean": "공원 근처에서 자전거를 빌려요."
+          },
+          {
+            "english": "We rent bikes near the park on weekends.",
+            "korean": "주말마다 공원 근처에서 자전거를 빌려요."
+          },
+          {
+            "english": "We rent bikes near the park when the weather is nice.",
+            "korean": "날씨가 좋을 때 공원 근처에서 자전거를 빌려요."
+          },
+          {
+            "english": "We rent bikes for two hours instead of taking a taxi around the park.",
+            "korean": "공원 근처에서 택시를 타는 대신 자전거를 두 시간 빌려요."
+          },
+          {
+            "english": "Whenever our friends visit, we rent bikes near the park so that we can explore the neighborhood together.",
+            "korean": "친구들이 놀러 올 때마다 공원 근처에서 자전거를 빌려 함께 동네를 둘러봐요."
+          }
+        ],
+        "detail": {
+          "ipa": "/rent/",
+          "stress": "RENT",
+          "usage": "rent는 돈을 내고 일정 기간 물건이나 공간을 빌리는 뜻이에요.",
+          "partners": [
+            "rent a bike",
+            "rent an apartment",
+            "rent a car"
+          ],
+          "example": "They rent a small apartment near the station.",
+          "translation": "그들은 역 근처의 작은 아파트를 임차하고 있어요.",
+          "contrast": "rent는 보통 비용을 내고 빌리는 것, borrow는 대가 없이 빌리는 상황이 흔해요.",
+          "family": "rent(임대료), rental(임대·대여), renter(임차인)",
+          "mistake": "We rent a bike free from a friend.",
+          "correction": "We borrow a bike from a friend.",
+          "why": "친구에게 무상으로 빌리는 상황은 borrow가 자연스러워요."
+        }
+      },
+      {
+        "id": "purchase",
+        "word": "purchase",
+        "meaning": "구매하다",
+        "tip": "purchase a ticket를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "We purchase tickets.",
+            "korean": "우리는 표를 구입해요."
+          },
+          {
+            "english": "We purchase tickets online.",
+            "korean": "인터넷으로 표를 구입해요."
+          },
+          {
+            "english": "We purchase tickets online before the concert.",
+            "korean": "공연 전에 인터넷으로 표를 구입해요."
+          },
+          {
+            "english": "We purchase tickets online before the concert to avoid long lines.",
+            "korean": "긴 줄을 피하려고 공연 전에 인터넷으로 표를 구입해요."
+          },
+          {
+            "english": "We purchase tickets online only after checking the date and seat numbers.",
+            "korean": "날짜와 좌석 번호를 확인한 뒤에만 인터넷으로 표를 구입해요."
+          },
+          {
+            "english": "Before we purchase tickets online, we always check the refund policy in case our plans change.",
+            "korean": "인터넷으로 표를 구입하기 전에 계획이 바뀔 경우를 대비해 항상 환불 규정을 확인해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈpɝ.tʃəs/",
+          "stress": "PUR-chase",
+          "usage": "purchase는 buy보다 격식 있는 표현으로 상품이나 서비스 구입에 사용해요.",
+          "partners": [
+            "purchase a ticket",
+            "purchase a product",
+            "purchase online"
+          ],
+          "example": "You can purchase tickets at the entrance.",
+          "translation": "입구에서 표를 구입할 수 있어요.",
+          "contrast": "purchase는 격식 있는 구매, buy는 일상적인 구매 표현이에요.",
+          "family": "purchase(구매), purchaser(구매자)",
+          "mistake": "I purchased a ticket to my sister.",
+          "correction": "I purchased a ticket for my sister.",
+          "why": "누구를 위해 구매하는지를 나타낼 때는 for를 써요."
+        }
+      }
+    ]
+  },
+  {
+    "id": "relationships-emotions",
+    "title": "관계 영어 · 관계와 감정",
+    "desc": "감정과 관계, 배려를 전달하는 표현",
+    "lessons": [
+      {
+        "id": "apologize",
+        "word": "apologize",
+        "meaning": "사과하다",
+        "tip": "apologize to a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I want to apologize.",
+            "korean": "저는 사과하고 싶어요."
+          },
+          {
+            "english": "I want to apologize to my friend.",
+            "korean": "친구에게 사과하고 싶어요."
+          },
+          {
+            "english": "I want to apologize to my friend for being late.",
+            "korean": "늦은 것에 대해 친구에게 사과하고 싶어요."
+          },
+          {
+            "english": "I want to apologize to my friend for being late without making excuses.",
+            "korean": "핑계를 대지 않고 늦은 것에 대해 친구에게 사과하고 싶어요."
+          },
+          {
+            "english": "I want to apologize to my friend for being late before we talk about our plans.",
+            "korean": "계획에 관해 이야기하기 전에 늦은 것에 대해 친구에게 사과하고 싶어요."
+          },
+          {
+            "english": "Even if I had a good reason for being late, I still want to apologize to my friend for making her wait.",
+            "korean": "늦은 데 타당한 이유가 있더라도 친구를 기다리게 했으니 여전히 사과하고 싶어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈpɑ.lə.dʒaɪz/",
+          "stress": "a-POL-o-gize",
+          "usage": "apologize to + 사람, for + 이유를 써요.",
+          "partners": [
+            "apologize to a friend",
+            "apologize for being late",
+            "apologize sincerely"
+          ],
+          "example": "I apologized to my neighbor for the noise.",
+          "translation": "소음 때문에 이웃에게 사과했어요.",
+          "contrast": "apologize는 잘못에 대한 사과, say sorry는 좀 더 일상적인 표현이에요.",
+          "family": "apology(사과), apologetic(미안해하는)",
+          "mistake": "I apologized my friend.",
+          "correction": "I apologized to my friend.",
+          "why": "사과를 받는 사람 앞에는 to를 써요."
+        }
+      },
+      {
+        "id": "forgive",
+        "word": "forgive",
+        "meaning": "용서하다",
+        "tip": "forgive a mistake를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I can forgive you.",
+            "korean": "당신을 용서할 수 있어요."
+          },
+          {
+            "english": "I can forgive you for that mistake.",
+            "korean": "그 실수에 대해 당신을 용서할 수 있어요."
+          },
+          {
+            "english": "I can forgive you for that mistake if you are honest with me.",
+            "korean": "솔직하게 말해 준다면 그 실수에 대해 용서할 수 있어요."
+          },
+          {
+            "english": "I can forgive you for that mistake, but I need some time.",
+            "korean": "그 실수를 용서할 수 있지만 시간이 좀 필요해요."
+          },
+          {
+            "english": "I can forgive you for that mistake without pretending it never happened.",
+            "korean": "그 일이 없었던 척하지 않고도 그 실수를 용서할 수 있어요."
+          },
+          {
+            "english": "Although it may take me some time to forgive you for that mistake, I hope we can rebuild our friendship.",
+            "korean": "그 실수를 용서하는 데 시간이 걸릴 수 있지만 우정을 회복할 수 있길 바라요."
+          }
+        ],
+        "detail": {
+          "ipa": "/fɚˈɡɪv/",
+          "stress": "for-GIVE",
+          "usage": "forgive + 사람 + for + 명사/-ing로 잘못을 용서하는 상황을 말해요.",
+          "partners": [
+            "forgive a mistake",
+            "forgive someone for something",
+            "forgive yourself"
+          ],
+          "example": "She forgave me for forgetting her birthday.",
+          "translation": "그녀는 생일을 잊은 저를 용서했어요.",
+          "contrast": "forgive는 잘못에 대한 원망을 놓는 것, forget은 기억하지 못하는 것이에요.",
+          "family": "forgave(과거형), forgiven(과거분사), forgiveness(용서)",
+          "mistake": "She forgave to me.",
+          "correction": "She forgave me.",
+          "why": "forgive 뒤에는 사람을 바로 목적어로 두어요."
+        }
+      },
+      {
+        "id": "trust",
+        "word": "trust",
+        "meaning": "신뢰하다",
+        "tip": "trust a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I trust her.",
+            "korean": "그녀를 믿어요."
+          },
+          {
+            "english": "I trust her advice.",
+            "korean": "그녀의 조언을 신뢰해요."
+          },
+          {
+            "english": "I trust her advice when I face a difficult choice.",
+            "korean": "어려운 선택에 직면할 때 그녀의 조언을 신뢰해요."
+          },
+          {
+            "english": "I trust her advice because she always listens carefully.",
+            "korean": "늘 세심하게 들어주기 때문에 그녀의 조언을 신뢰해요."
+          },
+          {
+            "english": "I trust her advice, even when it is not what I want to hear.",
+            "korean": "듣고 싶은 말이 아니어도 그녀의 조언을 신뢰해요."
+          },
+          {
+            "english": "Because she cares about me enough to be honest, I trust her advice even when we disagree.",
+            "korean": "솔직하게 말해 줄 만큼 저를 아껴 주기에 의견이 달라도 그녀의 조언을 신뢰해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/trʌst/",
+          "stress": "TRUST",
+          "usage": "trust + 사람 또는 trust + 사람 + to부정사로 신뢰하는 대상을 표현해요.",
+          "partners": [
+            "trust a friend",
+            "trust someone's judgment",
+            "trust someone to help"
+          ],
+          "example": "I trust her to keep our conversation private.",
+          "translation": "그녀가 우리 대화를 비밀로 지킬 거라고 믿어요.",
+          "contrast": "trust는 신뢰하는 관계, believe는 말이나 사실을 참이라고 받아들이는 뜻이에요.",
+          "family": "trust(신뢰), trustworthy(신뢰할 만한)",
+          "mistake": "I trust on him.",
+          "correction": "I trust him.",
+          "why": "사람을 신뢰한다는 뜻에서 trust 뒤에는 목적어를 바로 써요."
+        }
+      },
+      {
+        "id": "encourage",
+        "word": "encourage",
+        "meaning": "격려하다·장려하다",
+        "tip": "encourage a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I encourage him.",
+            "korean": "저는 그를 격려해요."
+          },
+          {
+            "english": "I encourage him to try again.",
+            "korean": "그가 다시 도전하도록 격려해요."
+          },
+          {
+            "english": "I encourage him to try again after a setback.",
+            "korean": "실패했을 때 다시 도전하도록 격려해요."
+          },
+          {
+            "english": "I encourage him to try again because mistakes are part of learning.",
+            "korean": "실수도 배움의 일부이기 때문에 다시 도전하도록 격려해요."
+          },
+          {
+            "english": "I encourage him to try again without comparing himself to others.",
+            "korean": "다른 사람과 자신을 비교하지 않고 다시 도전하도록 격려해요."
+          },
+          {
+            "english": "Whenever he feels discouraged, I encourage him to try again by reminding him of how far he has come.",
+            "korean": "그가 낙담할 때마다 지금까지 얼마나 성장했는지 알려 주며 다시 도전하도록 격려해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ɪnˈkɝ.ɪdʒ/",
+          "stress": "en-COUR-age",
+          "usage": "encourage + 사람 + to부정사로 상대의 시도를 북돋아요.",
+          "partners": [
+            "encourage a friend",
+            "encourage someone to try",
+            "encourage participation"
+          ],
+          "example": "My teacher encouraged me to enter the contest.",
+          "translation": "선생님이 대회에 참가하도록 격려해 주셨어요.",
+          "contrast": "encourage는 용기나 의욕을 북돋고, persuade는 설득하여 행동하게 하는 데 초점이 있어요.",
+          "family": "encouragement(격려), encouraging(고무적인)",
+          "mistake": "She encouraged me doing my best.",
+          "correction": "She encouraged me to do my best.",
+          "why": "encourage + 사람 + to부정사 구조를 써요."
+        }
+      },
+      {
+        "id": "appreciate",
+        "word": "appreciate",
+        "meaning": "감사히 여기다·가치를 알아주다",
+        "tip": "appreciate your help를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I appreciate it.",
+            "korean": "정말 고마워요."
+          },
+          {
+            "english": "I appreciate your help.",
+            "korean": "도와주셔서 감사해요."
+          },
+          {
+            "english": "I appreciate your help with my homework.",
+            "korean": "숙제를 도와주셔서 감사해요."
+          },
+          {
+            "english": "I appreciate your help with my homework when I get stuck.",
+            "korean": "숙제가 막힐 때 도와주셔서 감사해요."
+          },
+          {
+            "english": "I appreciate your help with my homework because you explain things patiently.",
+            "korean": "참을성 있게 설명해 주며 숙제를 도와주셔서 감사해요."
+          },
+          {
+            "english": "Rather than taking your kindness for granted, I want you to know how much I appreciate your help.",
+            "korean": "친절을 당연하게 여기지 않고, 도와주신 것이 얼마나 고마운지 알아주셨으면 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈpriː.ʃi.eɪt/",
+          "stress": "ap-PRE-ci-ate",
+          "usage": "appreciate 뒤에 도움, 노력 또는 -ing형을 쓰면 고마움이나 가치를 표현할 수 있어요.",
+          "partners": [
+            "appreciate your help",
+            "appreciate someone's effort",
+            "appreciate art"
+          ],
+          "example": "I appreciate your taking the time to listen.",
+          "translation": "시간을 내서 들어주셔서 감사해요.",
+          "contrast": "appreciate는 도움이나 가치를 고맙게 여김, thank는 상대에게 직접 감사 인사를 함이에요.",
+          "family": "appreciation(감사·감상), appreciative(감사하는)",
+          "mistake": "I appreciate to have your help.",
+          "correction": "I appreciate having your help.",
+          "why": "appreciate 뒤의 행동은 -ing형을 사용해요."
+        }
+      },
+      {
+        "id": "admire",
+        "word": "admire",
+        "meaning": "존경하다·감탄하다",
+        "tip": "admire someone's courage를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I admire him.",
+            "korean": "저는 그를 존경해요."
+          },
+          {
+            "english": "I admire his patience.",
+            "korean": "그의 인내심을 존경해요."
+          },
+          {
+            "english": "I admire his patience with younger students.",
+            "korean": "어린 학생들에게 인내심을 보이는 그의 모습을 존경해요."
+          },
+          {
+            "english": "I admire his patience with younger students, even when they make mistakes.",
+            "korean": "어린 학생들이 실수를 해도 인내하는 그의 모습을 존경해요."
+          },
+          {
+            "english": "I admire his patience with younger students because he never makes them feel embarrassed.",
+            "korean": "어린 학생들이 창피함을 느끼지 않게 인내하는 그의 모습을 존경해요."
+          },
+          {
+            "english": "The more I watch him teach, the more I admire his patience with students who need extra help.",
+            "korean": "그가 가르치는 모습을 볼수록 도움이 더 필요한 학생들에게 인내하는 그의 모습이 더욱 존경스러워요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ədˈmaɪr/",
+          "stress": "ad-MIRE",
+          "usage": "사람의 성품이나 능력, 아름다운 대상에 감탄할 때 쓰는 동사예요.",
+          "partners": [
+            "admire someone's courage",
+            "admire a leader",
+            "admire the view"
+          ],
+          "example": "I admire her willingness to speak up.",
+          "translation": "용기 내어 의견을 말하려는 그녀의 자세를 존경해요.",
+          "contrast": "admire는 훌륭한 점에 대한 존경·감탄, respect는 가치와 권리를 인정하는 태도예요.",
+          "family": "admiration(존경·감탄), admirable(존경할 만한)",
+          "mistake": "I admire to her.",
+          "correction": "I admire her.",
+          "why": "admire 뒤에는 감탄하거나 존경하는 대상을 바로 써요."
+        }
+      },
+      {
+        "id": "comfort",
+        "word": "comfort",
+        "meaning": "위로하다",
+        "tip": "comfort a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I comfort my friend.",
+            "korean": "저는 친구를 위로해요."
+          },
+          {
+            "english": "I comfort my friend when she feels sad.",
+            "korean": "친구가 슬퍼할 때 위로해요."
+          },
+          {
+            "english": "I comfort my friend by listening to her.",
+            "korean": "친구의 이야기를 들어주며 위로해요."
+          },
+          {
+            "english": "I comfort my friend by listening without judging her.",
+            "korean": "친구를 판단하지 않고 이야기를 들어주며 위로해요."
+          },
+          {
+            "english": "I try to comfort my friend by listening instead of immediately offering advice.",
+            "korean": "바로 조언하기보다 이야기를 들어주며 친구를 위로하려고 해요."
+          },
+          {
+            "english": "When I don't know what to say, I try to comfort my friend simply by staying beside her and listening.",
+            "korean": "무슨 말을 해야 할지 모를 때는 친구 곁에 머물며 이야기를 들어주는 것만으로라도 위로하려고 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈkʌm.fɚt/",
+          "stress": "COM-fort",
+          "usage": "슬프거나 불안한 사람을 안심시키고 위로할 때 써요.",
+          "partners": [
+            "comfort a friend",
+            "comfort a child",
+            "offer comfort"
+          ],
+          "example": "He comforted his sister after she lost her pet.",
+          "translation": "그는 반려동물을 잃은 여동생을 위로했어요.",
+          "contrast": "comfort는 아픈 감정을 덜어주고, encourage는 새로운 시도를 북돋아요.",
+          "family": "comfort(위로·편안함), comforting(위로가 되는)",
+          "mistake": "She comforted to me.",
+          "correction": "She comforted me.",
+          "why": "comfort는 타동사로 사람을 바로 목적어로 받아요."
+        }
+      },
+      {
+        "id": "depend",
+        "word": "depend",
+        "meaning": "의지하다·달려 있다",
+        "tip": "depend on a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "We depend on each other.",
+            "korean": "우리는 서로 의지해요."
+          },
+          {
+            "english": "We depend on each other during difficult times.",
+            "korean": "힘든 시기에 서로 의지해요."
+          },
+          {
+            "english": "We depend on each other when we need advice or support.",
+            "korean": "조언이나 도움이 필요할 때 서로 의지해요."
+          },
+          {
+            "english": "We depend on each other without expecting the other person to solve every problem.",
+            "korean": "상대가 모든 문제를 해결해 주길 바라지는 않으면서 서로 의지해요."
+          },
+          {
+            "english": "We can depend on each other because we respect each other's limits.",
+            "korean": "서로의 한계를 존중하기 때문에 서로 의지할 수 있어요."
+          },
+          {
+            "english": "Even though we live far apart, we can depend on each other because we make time to stay in touch.",
+            "korean": "멀리 떨어져 살지만 연락할 시간을 마련하기 때문에 서로 의지할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/dɪˈpend/",
+          "stress": "de-PEND",
+          "usage": "depend on + 명사/대상을 써서 의존 또는 조건에 좌우됨을 표현해요.",
+          "partners": [
+            "depend on a friend",
+            "depend on the weather",
+            "depend on each other"
+          ],
+          "example": "Our picnic depends on the weather.",
+          "translation": "소풍 여부는 날씨에 달려 있어요.",
+          "contrast": "depend on은 필요하거나 조건에 좌우됨, rely on은 믿고 의지함에 강조점이 있어요.",
+          "family": "dependent(의존하는), dependence(의존), dependable(믿을 만한)",
+          "mistake": "I depend my family.",
+          "correction": "I depend on my family.",
+          "why": "의지하는 대상 앞에는 on을 써요."
+        }
+      },
+      {
+        "id": "misunderstand",
+        "word": "misunderstand",
+        "meaning": "오해하다",
+        "tip": "misunderstand a message를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I sometimes misunderstand people.",
+            "korean": "저는 가끔 사람들의 말뜻을 오해해요."
+          },
+          {
+            "english": "I sometimes misunderstand people in text messages.",
+            "korean": "문자 메시지에서는 가끔 사람들의 말뜻을 오해해요."
+          },
+          {
+            "english": "I sometimes misunderstand people when their tone is unclear.",
+            "korean": "말투가 분명하지 않을 때 가끔 상대를 오해해요."
+          },
+          {
+            "english": "I sometimes misunderstand people when their tone is unclear, especially in text messages.",
+            "korean": "특히 문자 메시지에서 말투가 분명하지 않으면 가끔 상대를 오해해요."
+          },
+          {
+            "english": "To avoid conflict, I ask for clarification whenever I think I might misunderstand someone.",
+            "korean": "갈등을 피하려고 누군가를 오해할 가능성이 있다고 생각할 때는 설명을 요청해요."
+          },
+          {
+            "english": "Since written messages lack facial expressions and tone of voice, I try not to misunderstand others by checking what they mean first.",
+            "korean": "글로 된 메시지에는 표정과 목소리의 말투가 없으므로 먼저 뜻을 확인해 다른 사람을 오해하지 않으려고 노력해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌmɪs.ʌn.dɚˈstænd/",
+          "stress": "mis-un-der-STAND",
+          "usage": "말이나 행동의 뜻을 잘못 이해할 때 써요. 과거형은 misunderstood예요.",
+          "partners": [
+            "misunderstand a message",
+            "misunderstand someone's intention",
+            "misunderstand each other"
+          ],
+          "example": "I misunderstood what she meant by that message.",
+          "translation": "그녀가 그 메시지로 무슨 뜻을 전하려는지 오해했어요.",
+          "contrast": "misunderstand는 잘못 이해함, disagree는 이해하더라도 의견이 다름이에요.",
+          "family": "misunderstood(과거·과거분사), misunderstanding(오해)",
+          "mistake": "I misunderstood about your meaning.",
+          "correction": "I misunderstood what you meant.",
+          "why": "misunderstand의 이해 대상은 바로 목적어로 표현해요."
+        }
+      },
+      {
+        "id": "disappoint",
+        "word": "disappoint",
+        "meaning": "실망시키다",
+        "tip": "disappoint a friend를 묶어 익히고 한국어만 보고 영어로 말해 보세요.",
+        "steps": [
+          {
+            "english": "I don't want to disappoint you.",
+            "korean": "당신을 실망시키고 싶지 않아요."
+          },
+          {
+            "english": "I don't want to disappoint my team.",
+            "korean": "팀원들을 실망시키고 싶지 않아요."
+          },
+          {
+            "english": "I don't want to disappoint my team by missing practice.",
+            "korean": "연습에 빠져 팀원들을 실망시키고 싶지 않아요."
+          },
+          {
+            "english": "I don't want to disappoint my team, so I'll tell them if I can't come.",
+            "korean": "팀원들을 실망시키고 싶지 않아서 못 가면 알려줄 거예요."
+          },
+          {
+            "english": "I don't want to disappoint my team, but I know I can't meet every expectation.",
+            "korean": "팀원들을 실망시키고 싶지 않지만 모든 기대를 충족할 수는 없다는 것을 알아요."
+          },
+          {
+            "english": "Although I may disappoint others sometimes, I'll be honest about what I can do instead of making promises I cannot keep.",
+            "korean": "때로는 다른 사람을 실망시킬 수도 있지만 지킬 수 없는 약속을 하는 대신 할 수 있는 일을 솔직하게 말할 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌdɪs.əˈpɔɪnt/",
+          "stress": "dis-ap-POINT",
+          "usage": "사람의 기대를 저버릴 때 쓰며 실망을 느끼면 be disappointed를 사용해요.",
+          "partners": [
+            "disappoint a friend",
+            "disappoint someone's expectations",
+            "feel disappointed"
+          ],
+          "example": "I'm sorry if my decision disappointed you.",
+          "translation": "제 결정 때문에 실망하셨다면 미안해요.",
+          "contrast": "disappoint는 실망하게 만들고, disappointed는 실망한 사람의 감정을 나타내요.",
+          "family": "disappointment(실망), disappointed(실망한), disappointing(실망스러운)",
+          "mistake": "I disappoint with the result.",
+          "correction": "I'm disappointed with the result.",
+          "why": "결과에 대한 자신의 감정은 be disappointed with로 말해요."
+        }
+      }
+    ]
+  },
+  {
+    "id": "career",
+    "title": "실무·커리어 · 일과 성장",
+    "desc": "회의, 업무 분담, 채용과 직장 생활에서 사용하는 핵심 표현",
+    "lessons": [
+      {
+        "word": "recruit",
+        "id": "recruit",
+        "meaning": "모집하다, 채용하다",
+        "tip": "‘recruit new employees’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We recruit volunteers.",
+            "korean": "우리는 자원봉사자를 모집해요."
+          },
+          {
+            "english": "We recruit volunteers for events.",
+            "korean": "우리는 행사를 위한 자원봉사자를 모집해요."
+          },
+          {
+            "english": "We recruit volunteers for school events every semester.",
+            "korean": "우리는 매 학기 교내 행사를 위한 자원봉사자를 모집해요."
+          },
+          {
+            "english": "This semester, we need to recruit volunteers who enjoy working with children.",
+            "korean": "이번 학기에는 아이들과 함께 활동하는 것을 좋아하는 자원봉사자를 모집해야 해요."
+          },
+          {
+            "english": "We will recruit volunteers through an online form so more students can apply.",
+            "korean": "더 많은 학생이 지원할 수 있도록 온라인 양식을 통해 자원봉사자를 모집할 거예요."
+          },
+          {
+            "english": "If we recruit enough volunteers by Friday, everyone will have time to learn their role before the event.",
+            "korean": "금요일까지 충분한 자원봉사자를 모집하면 모두 행사 전에 자신의 역할을 익힐 시간이 생길 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/rɪˈkruːt/",
+          "stress": "re-CRUIT",
+          "usage": "기업이나 단체가 필요한 사람을 모집할 때 씁니다.",
+          "partners": [
+            "recruit new employees",
+            "recruit volunteers",
+            "recruit a specialist"
+          ],
+          "example": "The club plans to recruit five volunteers.",
+          "translation": "동아리는 자원봉사자 다섯 명을 모집할 계획이에요.",
+          "contrast": "recruit는 필요한 사람을 모집하는 활동, hire는 실제 고용하는 것을 가리켜요.",
+          "family": "recruitment(채용), recruiter(채용 담당자)",
+          "mistake": "We recruit for five volunteers.",
+          "correction": "We recruit five volunteers.",
+          "why": "recruit 뒤에 모집하는 사람이 바로 목적어로 올 수 있어요."
+        }
+      },
+      {
+        "word": "delegate",
+        "id": "delegate",
+        "meaning": "위임하다, 맡기다",
+        "tip": "‘delegate tasks’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I delegate tasks.",
+            "korean": "저는 업무를 위임해요."
+          },
+          {
+            "english": "I delegate tasks to my teammates.",
+            "korean": "저는 팀원들에게 업무를 위임해요."
+          },
+          {
+            "english": "I delegate simple tasks to my teammates before a busy event.",
+            "korean": "저는 바쁜 행사를 앞두고 팀원들에게 간단한 업무를 맡겨요."
+          },
+          {
+            "english": "I delegate tasks based on what each person does well.",
+            "korean": "저는 각 사람이 잘하는 일에 따라 업무를 위임해요."
+          },
+          {
+            "english": "I delegate tasks so that I can focus on decisions only I can make.",
+            "korean": "저만 내릴 수 있는 결정에 집중할 수 있도록 업무를 위임해요."
+          },
+          {
+            "english": "Before I delegate a task, I make sure the person has enough time and knows what success looks like.",
+            "korean": "업무를 맡기기 전에 그 사람에게 시간이 충분하고 어떤 결과를 내야 하는지 아는지 확인해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈdel.ə.ɡeɪt/",
+          "stress": "DEL-e-gate",
+          "usage": "권한이나 책임이 있는 사람이 특정 업무를 다른 사람에게 맡기는 동사입니다.",
+          "partners": [
+            "delegate tasks",
+            "delegate responsibility",
+            "delegate a task to someone"
+          ],
+          "example": "A good leader knows when to delegate tasks.",
+          "translation": "좋은 리더는 언제 업무를 위임해야 할지 알아요.",
+          "contrast": "delegate는 책임과 함께 일을 맡기는 것이고 assign은 일을 배정하는 넓은 표현이에요.",
+          "family": "delegation(위임), delegated(위임된)",
+          "mistake": "I delegate to the task.",
+          "correction": "I delegate the task.",
+          "why": "맡기는 업무를 직접 목적어로 쓰고 사람을 지정할 때 to를 붙여요."
+        }
+      },
+      {
+        "word": "approve",
+        "id": "approve",
+        "meaning": "승인하다, 찬성하다",
+        "tip": "‘approve a request’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "They approve the plan.",
+            "korean": "그들은 계획을 승인해요."
+          },
+          {
+            "english": "They approve the plan after a meeting.",
+            "korean": "그들은 회의 후에 계획을 승인해요."
+          },
+          {
+            "english": "They approve the plan only after checking the cost.",
+            "korean": "그들은 비용을 확인한 뒤에만 계획을 승인해요."
+          },
+          {
+            "english": "The teacher will approve our plan if it follows the school rules.",
+            "korean": "계획이 학교 규칙에 맞으면 선생님이 승인하실 거예요."
+          },
+          {
+            "english": "We cannot book the tickets until the teacher agrees to approve our plan.",
+            "korean": "선생님이 계획 승인에 동의하실 때까지는 표를 예약할 수 없어요."
+          },
+          {
+            "english": "Once the committee members approve the plan, we can publish the schedule and ask everyone to sign up.",
+            "korean": "위원회 구성원이 계획을 승인하면 일정을 공개하고 모두에게 신청해 달라고 요청할 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈpruːv/",
+          "stress": "ap-PROVE",
+          "usage": "권한을 가진 사람이 공식적으로 허락할 때는 approve + 대상, 찬성할 때는 approve of를 써요.",
+          "partners": [
+            "approve a request",
+            "approve a budget",
+            "approve of an idea"
+          ],
+          "example": "The manager approved our request yesterday.",
+          "translation": "관리자가 어제 우리의 요청을 승인했어요.",
+          "contrast": "approve는 공식 승인 또는 찬성, accept는 제안이나 사실을 받아들임에 초점.",
+          "family": "approval(승인), approved(승인된)",
+          "mistake": "The manager approved to our request.",
+          "correction": "The manager approved our request.",
+          "why": "요청을 공식 승인할 때 approve 뒤에 바로 목적어를 놓아요."
+        }
+      },
+      {
+        "word": "postpone",
+        "id": "postpone",
+        "meaning": "연기하다",
+        "tip": "‘postpone a meeting’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "Let's postpone the meeting.",
+            "korean": "회의를 연기해요."
+          },
+          {
+            "english": "Let's postpone the meeting until tomorrow.",
+            "korean": "회의를 내일까지 연기해요."
+          },
+          {
+            "english": "Let's postpone the meeting until tomorrow because two members are absent.",
+            "korean": "팀원 두 명이 결석했으니 회의를 내일까지 연기해요."
+          },
+          {
+            "english": "We may have to postpone the meeting if the report isn't ready.",
+            "korean": "보고서가 준비되지 않으면 회의를 연기해야 할 수도 있어요."
+          },
+          {
+            "english": "Rather than rush through the discussion, we should postpone the meeting until we have the facts.",
+            "korean": "토론을 서둘러 끝내기보다 사실을 확보할 때까지 회의를 연기하는 것이 좋겠어요."
+          },
+          {
+            "english": "Although we need an answer soon, it would be wiser to postpone the meeting until everyone can attend.",
+            "korean": "곧 답이 필요하긴 하지만 모두 참석할 수 있을 때까지 회의를 연기하는 편이 더 현명할 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/poʊstˈpoʊn/",
+          "stress": "post-PONE",
+          "usage": "예정된 일의 시점을 뒤로 미룰 때 사용합니다.",
+          "partners": [
+            "postpone a meeting",
+            "postpone a decision",
+            "postpone until Friday"
+          ],
+          "example": "We postponed the trip because of a storm.",
+          "translation": "폭풍 때문에 여행을 연기했어요.",
+          "contrast": "postpone은 예정된 일의 시점을 미루는 것, cancel은 일을 아예 취소하는 것.",
+          "family": "postponement(연기), postponed(연기된)",
+          "mistake": "We postponed to leave.",
+          "correction": "We postponed leaving.",
+          "why": "postpone 뒤에 행동을 붙일 때는 동명사(-ing)를 써요."
+        }
+      },
+      {
+        "word": "attend",
+        "id": "attend",
+        "meaning": "참석하다, 출석하다",
+        "tip": "‘attend a meeting’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I attend meetings.",
+            "korean": "저는 회의에 참석해요."
+          },
+          {
+            "english": "I attend team meetings every Monday.",
+            "korean": "저는 월요일마다 팀 회의에 참석해요."
+          },
+          {
+            "english": "I attend team meetings every Monday to hear about new tasks.",
+            "korean": "새로운 업무에 대해 듣기 위해 월요일마다 팀 회의에 참석해요."
+          },
+          {
+            "english": "I try to attend every meeting even when I have a busy schedule.",
+            "korean": "일정이 바빠도 모든 회의에 참석하려고 노력해요."
+          },
+          {
+            "english": "If I cannot attend a meeting, I ask a teammate to send me the main points.",
+            "korean": "회의에 참석할 수 없으면 팀원에게 주요 내용을 보내 달라고 요청해요."
+          },
+          {
+            "english": "I attend the monthly meeting not just to receive information but also to ask questions about our team's goals.",
+            "korean": "정보를 받는 것뿐 아니라 팀의 목표에 대해 질문하기 위해 월간 회의에 참석해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈtend/",
+          "stress": "at-TEND",
+          "usage": "수업, 행사, 회의 등에 직접 참석할 때 씁니다.",
+          "partners": [
+            "attend a meeting",
+            "attend class",
+            "attend a workshop"
+          ],
+          "example": "I attended a workshop on public speaking.",
+          "translation": "저는 대중 앞에서 말하는 법에 관한 워크숍에 참석했어요.",
+          "contrast": "attend는 자리에 참석함, participate는 활동에 적극적으로 참여함.",
+          "family": "attendance(출석), attendee(참석자)",
+          "mistake": "I attended to the meeting.",
+          "correction": "I attended the meeting.",
+          "why": "회의에 참석하다는 뜻의 attend는 바로 목적어를 받습니다. attend to는 돌보거나 처리하다는 뜻이에요."
+        }
+      },
+      {
+        "word": "participate",
+        "id": "participate",
+        "meaning": "참여하다",
+        "tip": "‘participate in a discussion’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I participate in discussions.",
+            "korean": "저는 토론에 참여해요."
+          },
+          {
+            "english": "I participate in group discussions in class.",
+            "korean": "저는 수업 시간에 모둠 토론에 참여해요."
+          },
+          {
+            "english": "I participate in group discussions by sharing my ideas.",
+            "korean": "제 생각을 공유하면서 모둠 토론에 참여해요."
+          },
+          {
+            "english": "I want to participate in a debate even though I'm nervous.",
+            "korean": "긴장되지만 토론에 참여하고 싶어요."
+          },
+          {
+            "english": "When everyone can participate in a discussion, we hear more points of view.",
+            "korean": "모두가 토론에 참여할 수 있을 때 우리는 더 많은 관점을 들을 수 있어요."
+          },
+          {
+            "english": "The teacher encourages quiet students to participate in discussions by giving them time to think before answering.",
+            "korean": "선생님은 조용한 학생들이 대답 전에 생각할 시간을 주어 토론에 참여하도록 격려해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/pɑrˈtɪs.ə.peɪt/",
+          "stress": "par-TI-ci-pate",
+          "usage": "어떤 활동이나 논의에 참여할 때 participate in을 사용합니다.",
+          "partners": [
+            "participate in a discussion",
+            "participate actively",
+            "participate in an event"
+          ],
+          "example": "Students can participate in a debate after class.",
+          "translation": "학생들은 수업 후 토론에 참여할 수 있어요.",
+          "contrast": "participate는 활동에 참여, attend는 참석하는 사실 자체를 강조해요.",
+          "family": "participation(참여), participant(참여자)",
+          "mistake": "I participate the workshop.",
+          "correction": "I participate in the workshop.",
+          "why": "참여하는 활동 앞에 in을 붙여요."
+        }
+      },
+      {
+        "word": "collaborate",
+        "id": "collaborate",
+        "meaning": "협력하다, 공동 작업하다",
+        "tip": "‘collaborate with a team’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We collaborate.",
+            "korean": "우리는 협력해요."
+          },
+          {
+            "english": "We collaborate on a project.",
+            "korean": "우리는 한 프로젝트에서 공동 작업해요."
+          },
+          {
+            "english": "We collaborate on a project with another class.",
+            "korean": "우리는 다른 학급과 프로젝트를 함께 진행해요."
+          },
+          {
+            "english": "We collaborate with students who have different skills.",
+            "korean": "우리는 서로 다른 기술을 가진 학생들과 협력해요."
+          },
+          {
+            "english": "We collaborate online so we can exchange ideas even when we are at home.",
+            "korean": "집에서도 아이디어를 주고받을 수 있도록 온라인에서 공동 작업해요."
+          },
+          {
+            "english": "When people collaborate on a challenging project, each person can contribute knowledge that the others do not have.",
+            "korean": "사람들이 어려운 프로젝트에서 협력하면 각자 다른 사람에게 없는 지식을 보탤 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kəˈlæb.ə.reɪt/",
+          "stress": "col-LAB-o-rate",
+          "usage": "다른 사람과 함께 무언가를 만들거나 목표를 이루는 동사입니다.",
+          "partners": [
+            "collaborate with a team",
+            "collaborate on a project",
+            "collaborate closely"
+          ],
+          "example": "Two classes collaborated on a science exhibition.",
+          "translation": "두 학급은 과학 전시를 공동으로 준비했어요.",
+          "contrast": "collaborate는 공동 작업의 과정, cooperate는 서로 협조하여 목적을 이루는 더 넓은 표현이에요.",
+          "family": "collaboration(협력), collaborative(협력적인)",
+          "mistake": "We collaborate the project.",
+          "correction": "We collaborate on the project.",
+          "why": "공동 작업의 주제 앞에는 on, 사람 앞에는 with를 써요."
+        }
+      },
+      {
+        "word": "assign",
+        "id": "assign",
+        "meaning": "배정하다, 맡기다",
+        "tip": "‘assign homework’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We assign roles.",
+            "korean": "우리는 역할을 배정해요."
+          },
+          {
+            "english": "We assign roles to team members.",
+            "korean": "우리는 팀원들에게 역할을 배정해요."
+          },
+          {
+            "english": "We assign roles to team members at our first meeting.",
+            "korean": "우리는 첫 회의에서 팀원들에게 역할을 배정해요."
+          },
+          {
+            "english": "We assign roles according to each team member's strengths.",
+            "korean": "각 팀원의 강점에 따라 역할을 배정해요."
+          },
+          {
+            "english": "We assign roles early so that everyone knows what to do.",
+            "korean": "모두 자신이 할 일을 알도록 일찍 역할을 배정해요."
+          },
+          {
+            "english": "Before we assign roles, we listen to each person's interests and check how much time they can offer.",
+            "korean": "역할을 배정하기 전에 각자의 관심사를 듣고 얼마나 시간을 낼 수 있는지 확인해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/əˈsaɪn/",
+          "stress": "as-SIGN",
+          "usage": "특정 사람에게 일이나 역할을 정해서 맡길 때 씁니다.",
+          "partners": [
+            "assign homework",
+            "assign a task to someone",
+            "assign a seat"
+          ],
+          "example": "The teacher assigned a role to each student.",
+          "translation": "선생님은 학생마다 역할을 하나씩 배정했어요.",
+          "contrast": "assign은 일이나 자리를 정해 배정함, allocate는 한정된 자원이나 시간을 여러 곳에 배분하는 표현이에요.",
+          "family": "assignment(과제·배정), assigned(배정된)",
+          "mistake": "She assigned the task for me.",
+          "correction": "She assigned the task to me.",
+          "why": "사람에게 업무를 배정하는 형태는 assign a task to someone이에요."
+        }
+      },
+      {
+        "word": "allocate",
+        "id": "allocate",
+        "meaning": "할당하다, 배분하다",
+        "tip": "‘allocate time’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We allocate time.",
+            "korean": "우리는 시간을 배분해요."
+          },
+          {
+            "english": "We allocate time for each task.",
+            "korean": "우리는 각 업무에 시간을 배정해요."
+          },
+          {
+            "english": "We allocate time for each task before the work begins.",
+            "korean": "업무가 시작되기 전에 각 업무에 시간을 배정해요."
+          },
+          {
+            "english": "We allocate extra time for tasks that require careful checking.",
+            "korean": "꼼꼼한 확인이 필요한 업무에는 추가 시간을 배정해요."
+          },
+          {
+            "english": "We allocate our limited budget carefully so we can buy the materials we need.",
+            "korean": "필요한 재료를 살 수 있도록 제한된 예산을 신중하게 배분해요."
+          },
+          {
+            "english": "If we allocate too much time to one task, we may have to delay other important parts of the project.",
+            "korean": "한 업무에 너무 많은 시간을 배정하면 프로젝트의 다른 중요한 부분을 미뤄야 할 수도 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈæl.ə.keɪt/",
+          "stress": "AL-lo-cate",
+          "usage": "한정된 시간이나 예산, 인력 등을 용도에 맞게 나누어 배정합니다.",
+          "partners": [
+            "allocate time",
+            "allocate resources",
+            "allocate a budget"
+          ],
+          "example": "We allocate ten minutes for questions.",
+          "translation": "우리는 질문을 위해 10분을 배정해요.",
+          "contrast": "allocate는 자원을 배분하는 데 초점, assign은 특정 사람에게 일이나 역할을 정하는 데 초점.",
+          "family": "allocation(할당), allocated(할당된)",
+          "mistake": "We allocate ten minutes to answer questions yesterday.",
+          "correction": "We allocated ten minutes to answer questions yesterday.",
+          "why": "완료된 어제의 일을 말하면 과거형 allocated를 써요."
+        }
+      },
+      {
+        "word": "resolve",
+        "id": "resolve",
+        "meaning": "해결하다",
+        "tip": "‘resolve an issue’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We resolve issues.",
+            "korean": "우리는 문제를 해결해요."
+          },
+          {
+            "english": "We resolve issues through conversation.",
+            "korean": "우리는 대화로 문제를 해결해요."
+          },
+          {
+            "english": "We resolve issues through honest conversation with each other.",
+            "korean": "우리는 서로 솔직하게 대화하며 문제를 해결해요."
+          },
+          {
+            "english": "We try to resolve disagreements before they affect our teamwork.",
+            "korean": "의견 차이가 팀워크에 영향을 주기 전에 해결하려고 해요."
+          },
+          {
+            "english": "We can resolve the disagreement if both sides explain what they need.",
+            "korean": "양쪽이 필요한 것을 설명하면 의견 충돌을 해결할 수 있어요."
+          },
+          {
+            "english": "Rather than blame one another, we should find a way to resolve the issue that everyone can accept.",
+            "korean": "서로를 탓하기보다 모두가 받아들일 수 있는 해결 방법을 찾아야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/rɪˈzɑlv/",
+          "stress": "re-SOLVE",
+          "usage": "갈등, 불만, 어려움 등을 끝내거나 해결하는 동사입니다.",
+          "partners": [
+            "resolve an issue",
+            "resolve a dispute",
+            "resolve a misunderstanding"
+          ],
+          "example": "We resolved the misunderstanding by talking calmly.",
+          "translation": "우리는 차분히 대화해서 오해를 해결했어요.",
+          "contrast": "resolve는 갈등이나 문제를 종결하는 데 초점, solve는 정답이나 해결책을 찾아내는 데도 자주 씁니다.",
+          "family": "resolution(해결·결의), unresolved(미해결의)",
+          "mistake": "We resolved about the problem.",
+          "correction": "We resolved the problem.",
+          "why": "resolve 뒤에는 해결하려는 대상이 직접 목적어로 와요."
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-tech",
+    "title": "디지털·기술 · 스마트한 생활",
+    "desc": "기기, 앱, 온라인 정보와 자동화에 관한 기본 영어 표현",
+    "lessons": [
+      {
+        "word": "install",
+        "id": "install",
+        "meaning": "설치하다",
+        "tip": "‘install an app’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I install apps.",
+            "korean": "저는 앱을 설치해요."
+          },
+          {
+            "english": "I install useful apps on my phone.",
+            "korean": "휴대폰에 유용한 앱을 설치해요."
+          },
+          {
+            "english": "I install useful apps on my phone to help me study.",
+            "korean": "공부에 도움이 되도록 휴대폰에 유용한 앱을 설치해요."
+          },
+          {
+            "english": "I only install apps from sources I trust.",
+            "korean": "제가 신뢰하는 곳에서만 앱을 설치해요."
+          },
+          {
+            "english": "Before I install a new app, I check what information it asks to use.",
+            "korean": "새 앱을 설치하기 전에 앱에서 어떤 정보를 사용하려는지 확인해요."
+          },
+          {
+            "english": "If I install too many apps, my device may run out of storage, so I remove the ones I no longer use.",
+            "korean": "앱을 너무 많이 설치하면 기기의 저장 공간이 부족해질 수 있어서 더 이상 쓰지 않는 앱을 삭제해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ɪnˈstɔl/",
+          "stress": "in-STALL",
+          "usage": "앱이나 프로그램을 사용할 수 있도록 기기에 설치한다는 뜻입니다.",
+          "partners": [
+            "install an app",
+            "install software",
+            "install an update"
+          ],
+          "example": "I installed a dictionary app on my phone.",
+          "translation": "휴대폰에 사전 앱을 설치했어요.",
+          "contrast": "install은 사용 가능하도록 설치함, download는 파일을 기기에 내려받는 것.",
+          "family": "installation(설치), installer(설치 프로그램)",
+          "mistake": "I installed the app in yesterday.",
+          "correction": "I installed the app yesterday.",
+          "why": "yesterday 앞에는 in을 쓰지 않아요."
+        }
+      },
+      {
+        "word": "download",
+        "id": "download",
+        "meaning": "다운로드하다, 내려받다",
+        "tip": "‘download a file’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I download files.",
+            "korean": "저는 파일을 내려받아요."
+          },
+          {
+            "english": "I download learning materials.",
+            "korean": "저는 학습 자료를 내려받아요."
+          },
+          {
+            "english": "I download learning materials before class.",
+            "korean": "저는 수업 전에 학습 자료를 내려받아요."
+          },
+          {
+            "english": "I download learning materials so I can read them without internet access.",
+            "korean": "인터넷에 접속하지 않고 읽을 수 있도록 학습 자료를 내려받아요."
+          },
+          {
+            "english": "Before I download an attachment, I check whether I know the sender.",
+            "korean": "첨부 파일을 내려받기 전에 발신자를 아는지 확인해요."
+          },
+          {
+            "english": "I will download the lesson videos at home because the internet connection on the train can be unreliable.",
+            "korean": "기차 안에서는 인터넷 연결이 불안정할 수 있으므로 집에서 수업 영상을 내려받을 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌdaʊnˈloʊd/",
+          "stress": "down-LOAD",
+          "usage": "온라인에 있는 파일을 내 기기로 내려받는 동사입니다.",
+          "partners": [
+            "download a file",
+            "download an app",
+            "download from a website"
+          ],
+          "example": "I downloaded the worksheet from the class website.",
+          "translation": "수업 사이트에서 학습지를 내려받았어요.",
+          "contrast": "download는 온라인에서 기기로 가져옴, upload는 기기에서 온라인으로 올림.",
+          "family": "download(다운로드), downloadable(내려받을 수 있는)",
+          "mistake": "I download the file to the website.",
+          "correction": "I download the file from the website.",
+          "why": "사이트에서 파일을 내려받는다는 뜻은 from을 사용해요."
+        }
+      },
+      {
+        "word": "upload",
+        "id": "upload",
+        "meaning": "업로드하다, 올리다",
+        "tip": "‘upload a photo’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I upload photos.",
+            "korean": "저는 사진을 업로드해요."
+          },
+          {
+            "english": "I upload photos to a shared album.",
+            "korean": "공유 앨범에 사진을 올려요."
+          },
+          {
+            "english": "I upload photos to a shared album after a trip.",
+            "korean": "여행 후 공유 앨범에 사진을 올려요."
+          },
+          {
+            "english": "I upload only the photos that my friends agree to share.",
+            "korean": "친구들이 공유에 동의한 사진만 업로드해요."
+          },
+          {
+            "english": "Before I upload a document, I check that it does not contain private information.",
+            "korean": "문서를 업로드하기 전에 개인 정보가 들어 있지 않은지 확인해요."
+          },
+          {
+            "english": "If we upload our project files to the shared folder, all team members will be able to work with the latest version.",
+            "korean": "프로젝트 파일을 공유 폴더에 올리면 모든 팀원이 최신 버전으로 작업할 수 있을 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˌʌpˈloʊd/",
+          "stress": "up-LOAD",
+          "usage": "내 기기의 파일을 사이트나 서버로 전송하는 동사입니다.",
+          "partners": [
+            "upload a photo",
+            "upload a document",
+            "upload to the cloud"
+          ],
+          "example": "Please upload your assignment by midnight.",
+          "translation": "자정까지 과제를 업로드해 주세요.",
+          "contrast": "upload는 기기에서 온라인으로 올림, download는 온라인에서 기기로 내려받음.",
+          "family": "upload(업로드), uploaded(업로드된)",
+          "mistake": "I uploaded the file from the class website.",
+          "correction": "I uploaded the file to the class website.",
+          "why": "사이트에 파일을 올린다는 뜻은 to를 사용해요."
+        }
+      },
+      {
+        "word": "update",
+        "id": "update",
+        "meaning": "갱신하다, 업데이트하다",
+        "tip": "‘update software’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I update apps.",
+            "korean": "저는 앱을 업데이트해요."
+          },
+          {
+            "english": "I update apps on my tablet.",
+            "korean": "태블릿의 앱을 업데이트해요."
+          },
+          {
+            "english": "I update apps on my tablet when new versions are available.",
+            "korean": "새 버전이 나오면 태블릿의 앱을 업데이트해요."
+          },
+          {
+            "english": "I update the shared schedule whenever a deadline changes.",
+            "korean": "마감일이 바뀔 때마다 공유 일정을 갱신해요."
+          },
+          {
+            "english": "I update the document so that everyone has the correct information.",
+            "korean": "모두가 정확한 정보를 갖도록 문서를 갱신해요."
+          },
+          {
+            "english": "Before we update the software on all the computers, we should test the new version on one device.",
+            "korean": "모든 컴퓨터의 소프트웨어를 업데이트하기 전에 기기 한 대에서 새 버전을 시험해 봐야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ʌpˈdeɪt/",
+          "stress": "up-DATE",
+          "usage": "정보나 소프트웨어를 최신 상태로 바꾸는 뜻입니다.",
+          "partners": [
+            "update software",
+            "update a profile",
+            "update a schedule"
+          ],
+          "example": "I updated my contact information online.",
+          "translation": "온라인에서 제 연락처 정보를 수정했어요.",
+          "contrast": "update는 최신으로 바꾸는 것, upgrade는 더 높은 버전이나 성능으로 개선하는 것.",
+          "family": "update(업데이트), updated(갱신된)",
+          "mistake": "I update my software last night.",
+          "correction": "I updated my software last night.",
+          "why": "last night처럼 끝난 시점을 말할 때는 과거형 updated를 사용해요."
+        }
+      },
+      {
+        "word": "encrypt",
+        "id": "encrypt",
+        "meaning": "암호화하다",
+        "tip": "‘encrypt data’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We encrypt data.",
+            "korean": "우리는 데이터를 암호화해요."
+          },
+          {
+            "english": "We encrypt sensitive data.",
+            "korean": "우리는 민감한 데이터를 암호화해요."
+          },
+          {
+            "english": "We encrypt sensitive data before storing it.",
+            "korean": "민감한 데이터를 저장하기 전에 암호화해요."
+          },
+          {
+            "english": "We encrypt private messages to protect the people who send them.",
+            "korean": "메시지를 보낸 사람을 보호하기 위해 개인 메시지를 암호화해요."
+          },
+          {
+            "english": "Even when we encrypt our files, we still need secure passwords and careful access control.",
+            "korean": "파일을 암호화하더라도 안전한 비밀번호와 신중한 접근 권한 관리가 여전히 필요해요."
+          },
+          {
+            "english": "If companies encrypt personal data and limit who can access it, they can reduce some risks of unauthorized disclosure.",
+            "korean": "기업이 개인 데이터를 암호화하고 접근할 사람을 제한하면 무단 공개의 일부 위험을 줄일 수 있어요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ɪnˈkrɪpt/",
+          "stress": "en-CRYPT",
+          "usage": "권한 없는 사람이 정보를 읽지 못하도록 암호화할 때 씁니다.",
+          "partners": [
+            "encrypt data",
+            "encrypt a file",
+            "encrypt messages"
+          ],
+          "example": "The app encrypts messages before sending them.",
+          "translation": "앱은 메시지를 보내기 전에 암호화해요.",
+          "contrast": "encrypt는 읽을 수 없게 암호화, encode는 특정 방식으로 데이터를 표현하는 넓은 뜻이에요.",
+          "family": "encryption(암호화), encrypted(암호화된)",
+          "mistake": "The app encrypt the data.",
+          "correction": "The app encrypts the data.",
+          "why": "현재형에서 주어가 3인칭 단수이면 encrypts를 써요."
+        }
+      },
+      {
+        "word": "access",
+        "id": "access",
+        "meaning": "접근하다, 이용하다",
+        "tip": "‘access a website’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I access my notes.",
+            "korean": "저는 메모를 이용해요."
+          },
+          {
+            "english": "I access my notes on my phone.",
+            "korean": "휴대폰에서 메모를 이용해요."
+          },
+          {
+            "english": "I access my notes on my phone when I am away from home.",
+            "korean": "집 밖에 있을 때 휴대폰에서 메모를 이용해요."
+          },
+          {
+            "english": "I can access my notes as long as I have the right password.",
+            "korean": "올바른 비밀번호만 있으면 메모에 접근할 수 있어요."
+          },
+          {
+            "english": "Students who cannot access the online materials should contact their teacher.",
+            "korean": "온라인 자료에 접근할 수 없는 학생은 선생님께 연락해야 해요."
+          },
+          {
+            "english": "We should make sure that students with different devices can access the learning materials without unnecessary difficulty.",
+            "korean": "서로 다른 기기를 사용하는 학생들이 불필요한 어려움 없이 학습 자료에 접근할 수 있도록 해야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈæk.ses/",
+          "stress": "AC-cess",
+          "usage": "정보, 서비스, 공간 등을 이용하거나 접근할 때 쓰는 동사입니다.",
+          "partners": [
+            "access a website",
+            "access information",
+            "access an account"
+          ],
+          "example": "You can access the notes from any device.",
+          "translation": "어떤 기기에서든 메모를 이용할 수 있어요.",
+          "contrast": "동사 access는 바로 목적어를 받지만 명사 access 뒤에는 to를 써요.",
+          "family": "access(접근·이용 권한), accessible(이용 가능한)",
+          "mistake": "I can access to the website.",
+          "correction": "I can access the website.",
+          "why": "동사 access 뒤에는 to 없이 목적어를 놓아요. 명사라면 have access to라고 해요."
+        }
+      },
+      {
+        "word": "connect",
+        "id": "connect",
+        "meaning": "연결하다, 연결되다",
+        "tip": "‘connect to Wi-Fi’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I connect to Wi-Fi.",
+            "korean": "와이파이에 연결해요."
+          },
+          {
+            "english": "I connect to Wi-Fi at home.",
+            "korean": "집에서 와이파이에 연결해요."
+          },
+          {
+            "english": "I connect to Wi-Fi at home to watch lessons.",
+            "korean": "수업 영상을 보기 위해 집에서 와이파이에 연결해요."
+          },
+          {
+            "english": "I connect my headphones to my laptop before an online class.",
+            "korean": "온라인 수업 전에 헤드폰을 노트북에 연결해요."
+          },
+          {
+            "english": "If I cannot connect to the internet, I try restarting my device.",
+            "korean": "인터넷에 연결할 수 없으면 기기를 다시 시작해 봐요."
+          },
+          {
+            "english": "Before I connect my laptop to an unfamiliar network, I check whether it is safe to use.",
+            "korean": "낯선 네트워크에 노트북을 연결하기 전에 안전하게 사용할 수 있는지 확인해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kəˈnekt/",
+          "stress": "con-NECT",
+          "usage": "기기나 네트워크 또는 사람과 사람을 연결합니다.",
+          "partners": [
+            "connect to Wi-Fi",
+            "connect a cable",
+            "connect with people"
+          ],
+          "example": "Connect your phone to the Wi-Fi network.",
+          "translation": "휴대폰을 와이파이 네트워크에 연결하세요.",
+          "contrast": "connect는 연결, attach는 파일을 첨부하거나 물건을 물리적으로 붙이는 뜻에 초점.",
+          "family": "connection(연결), connected(연결된)",
+          "mistake": "My laptop connects the Wi-Fi.",
+          "correction": "My laptop connects to the Wi-Fi.",
+          "why": "기기가 네트워크에 연결된다는 뜻에서는 connect to를 사용해요."
+        }
+      },
+      {
+        "word": "configure",
+        "id": "configure",
+        "meaning": "설정하다, 구성하다",
+        "tip": "‘configure a device’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I configure devices.",
+            "korean": "저는 기기를 설정해요."
+          },
+          {
+            "english": "I configure devices for online learning.",
+            "korean": "온라인 학습에 맞게 기기를 설정해요."
+          },
+          {
+            "english": "I configure devices for online learning before school starts.",
+            "korean": "학교가 시작되기 전에 온라인 학습에 맞게 기기를 설정해요."
+          },
+          {
+            "english": "I configure the app to send fewer notifications.",
+            "korean": "알림을 더 적게 보내도록 앱을 설정해요."
+          },
+          {
+            "english": "When I configure a new device, I check the privacy settings before signing in to my accounts.",
+            "korean": "새 기기를 설정할 때 계정에 로그인하기 전에 개인 정보 보호 설정을 확인해요."
+          },
+          {
+            "english": "If we configure all the tablets in the same way, students will have an easier time following the teacher's instructions.",
+            "korean": "태블릿을 모두 같은 방식으로 설정하면 학생들이 선생님의 지시에 따르기 더 쉬울 거예요."
+          }
+        ],
+        "detail": {
+          "ipa": "/kənˈfɪɡ.jɚ/",
+          "stress": "con-FIG-ure",
+          "usage": "프로그램이나 기기가 원하는 방식으로 작동하도록 설정을 조정합니다.",
+          "partners": [
+            "configure a device",
+            "configure settings",
+            "configure an app"
+          ],
+          "example": "We configured the printer for wireless printing.",
+          "translation": "무선 인쇄가 되도록 프린터를 설정했어요.",
+          "contrast": "configure는 여러 설정을 구성하는 기술적 표현, set up은 설치와 초기 설정을 포함하는 일상적인 표현이에요.",
+          "family": "configuration(설정·구성), configurable(설정 가능한)",
+          "mistake": "I configured to the settings.",
+          "correction": "I configured the settings.",
+          "why": "configure 뒤에는 설정하는 대상이 직접 와요."
+        }
+      },
+      {
+        "word": "troubleshoot",
+        "id": "troubleshoot",
+        "meaning": "문제를 진단하고 해결하다",
+        "tip": "‘troubleshoot a problem’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "I troubleshoot problems.",
+            "korean": "저는 문제를 진단하고 해결해요."
+          },
+          {
+            "english": "I troubleshoot problems with my computer.",
+            "korean": "컴퓨터에서 발생한 문제를 진단하고 해결해요."
+          },
+          {
+            "english": "I troubleshoot problems with my computer by checking the connections.",
+            "korean": "연결 상태를 확인하면서 컴퓨터 문제를 진단하고 해결해요."
+          },
+          {
+            "english": "Before I ask for help, I try to troubleshoot the problem myself.",
+            "korean": "도움을 요청하기 전에 스스로 문제의 원인을 찾아 해결하려고 해요."
+          },
+          {
+            "english": "When we troubleshoot a device, we change one setting at a time to see what helps.",
+            "korean": "기기 문제를 해결할 때 어떤 변경이 도움이 되는지 확인하려고 설정을 하나씩 바꿔요."
+          },
+          {
+            "english": "If we troubleshoot the same problem repeatedly, we should record what we have tried instead of starting from the beginning each time.",
+            "korean": "같은 문제를 반복해서 진단한다면 매번 처음부터 시작하지 말고 시도한 내용을 기록해야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈtrʌb.əl.ʃuːt/",
+          "stress": "TROU-ble-shoot",
+          "usage": "기기나 시스템에서 생긴 문제의 원인을 찾아 해결을 시도하는 동사입니다.",
+          "partners": [
+            "troubleshoot a problem",
+            "troubleshoot a device",
+            "troubleshoot a connection"
+          ],
+          "example": "I helped my friend troubleshoot her printer.",
+          "translation": "친구가 프린터 문제를 진단하고 해결하도록 도왔어요.",
+          "contrast": "troubleshoot는 기술 문제를 체계적으로 진단하는 과정, repair는 실제로 고치는 행위에 초점.",
+          "family": "troubleshooting(문제 해결), troubleshooter(문제 해결 담당자)",
+          "mistake": "We troubleshoot about the problem.",
+          "correction": "We troubleshoot the problem.",
+          "why": "troubleshoot는 문제를 직접 목적어로 받을 수 있어요."
+        }
+      },
+      {
+        "word": "automate",
+        "id": "automate",
+        "meaning": "자동화하다",
+        "tip": "‘automate a task’를 한 덩어리로 익힌 뒤 영어 문장을 단계별로 확장해 보세요.",
+        "steps": [
+          {
+            "english": "We automate tasks.",
+            "korean": "우리는 업무를 자동화해요."
+          },
+          {
+            "english": "We automate repetitive tasks.",
+            "korean": "우리는 반복적인 업무를 자동화해요."
+          },
+          {
+            "english": "We automate repetitive tasks to save time.",
+            "korean": "시간을 절약하려고 반복 업무를 자동화해요."
+          },
+          {
+            "english": "We automate simple tasks so we can focus on creative work.",
+            "korean": "창의적인 업무에 집중하려고 단순한 업무를 자동화해요."
+          },
+          {
+            "english": "Before we automate a process, we check that every step is clearly defined.",
+            "korean": "절차를 자동화하기 전에 모든 단계가 명확하게 정의되어 있는지 확인해요."
+          },
+          {
+            "english": "Although we can automate many routine tasks, people should still check the results when important decisions depend on them.",
+            "korean": "많은 일상 업무를 자동화할 수 있더라도 결과에 중요한 결정이 달려 있다면 사람이 여전히 확인해야 해요."
+          }
+        ],
+        "detail": {
+          "ipa": "/ˈɑ.t̬ə.meɪt/",
+          "stress": "AU-to-mate",
+          "usage": "사람이 반복하던 작업을 시스템이나 프로그램이 자동으로 처리하게 만듭니다.",
+          "partners": [
+            "automate a task",
+            "automate a process",
+            "automate repetitive work"
+          ],
+          "example": "We automated the weekly file backup.",
+          "translation": "우리는 주간 파일 백업을 자동화했어요.",
+          "contrast": "automate는 자동으로 실행되도록 만드는 것, simplify는 절차를 더 간단하게 만드는 것.",
+          "family": "automation(자동화), automated(자동화된)",
+          "mistake": "We automate to the report process.",
+          "correction": "We automate the report process.",
+          "why": "자동화하는 대상을 직접 목적어로 써요."
+        }
+      }
+    ]
+  }
+]
