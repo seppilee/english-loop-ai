@@ -5,6 +5,8 @@ import type {MovieDetail} from '@/lib/movie-learning';
 import type {Detail} from '@/lib/ladder-detail';
 import Link from 'next/link';
 import { LadderArt } from '../../ladder-art';
+import {parsePracticeChecks,practiceKey} from '@/lib/ladder-progress';
+import {businessTransfer} from '@/lib/transfer-practice';
 
 export function LadderPractice({lesson,detail,movie,section,previous,next,basePath='/ladder/',sequence}:{lesson:LadderLesson;detail?:Detail;movie?:MovieDetail;section:string;previous?:string;next?:string;basePath?:string;sequence?:{id:string;word:string}[]}){
   const [repeat,setRepeat]=useState(3);
@@ -14,14 +16,21 @@ export function LadderPractice({lesson,detail,movie,section,previous,next,basePa
   const [hidden,setHidden]=useState(false);
   const [revealed,setRevealed]=useState<number[]>([]);
   const [checked,setChecked]=useState<number[]>([]);
+  const [saveError,setSaveError]=useState(false);
   const [quiz,setQuiz]=useState<'mistake'|'correct'|''>('');
   const [partner,setPartner]=useState('');
   const [movieAnswer,setMovieAnswer]=useState('');
   const audio=useRef<HTMLAudioElement|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const token=useRef(0);
-  const storageKey='english-ladder-practice-v1:'+lesson.id;
-  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))setChecked(saved.filter((n:unknown)=>Number.isInteger(n)&&Number(n)>=0&&Number(n)<lesson.steps.length));}catch{}return ()=>{token.current++;if(timer.current)clearTimeout(timer.current);audio.current?.pause()}},[storageKey,lesson.steps.length]);
+  const storageKey=practiceKey(lesson.id);
+  const transfer=businessTransfer[lesson.id];
+  useEffect(()=>{
+    function refresh(){try{setChecked(parsePracticeChecks(localStorage.getItem(storageKey),lesson.steps.length));setSaveError(false)}catch{setChecked([]);setSaveError(true)}}
+    function onStorage(event:StorageEvent){if(event.key===storageKey||event.key===null)refresh()}
+    refresh();window.addEventListener('storage',onStorage);
+    return ()=>{window.removeEventListener('storage',onStorage);token.current++;if(timer.current)clearTimeout(timer.current);audio.current?.pause()}
+  },[storageKey,lesson.steps.length]);
   function stop(){token.current++;if(timer.current)clearTimeout(timer.current);audio.current?.pause();setPlaying('');setStatus('')}
   function play(clips:string[]){
     stop();const current=token.current;let index=0,pass=0;
@@ -36,7 +45,11 @@ export function LadderPractice({lesson,detail,movie,section,previous,next,basePa
       speaker.onerror=fail;speaker.play().catch(fail);
     };advance();
   }
-  function toggleCheck(i:number){setChecked(old=>{const updated=old.includes(i)?old.filter(j=>j!==i):[...old,i];try{localStorage.setItem(storageKey,JSON.stringify(updated))}catch{}return updated})}
+  function toggleCheck(i:number){
+    const toggle=(old:number[])=>old.includes(i)?old.filter(j=>j!==i):[...old,i];
+    try{const old=parsePracticeChecks(localStorage.getItem(storageKey),lesson.steps.length);const updated=toggle(old);localStorage.setItem(storageKey,JSON.stringify(updated));setChecked(updated);setSaveError(false)}
+    catch{setChecked(toggle(checked));setSaveError(true)}
+  }
   return <main className="ladder-practice ladder-story">
     <Link className="ladder-back" href="/">← English Ladder 전체</Link>
     <header className="ladder-hero ladder-story-hero"><div className="ladder-story-title"><span>{section}</span><h1 lang="en">{lesson.word}</h1><p>{lesson.meaning}</p><button type="button" className="ladder-button" onClick={()=>play(['word'])} aria-pressed={playing==='word'}>▶ 표제어 듣기</button><p className="ladder-tip">{lesson.tip}</p>{(movie||lesson.steps.length===3)?<p className="ladder-tip">학습을 위해 자체 제작한 예문과 음성입니다.</p>:null}</div><LadderArt word={lesson.word} cinema={!!movie||lesson.steps.length===3}/></header>
@@ -77,7 +90,7 @@ export function LadderPractice({lesson,detail,movie,section,previous,next,basePa
         <label><input type="checkbox" checked={checked.includes(i)} onChange={()=>toggleCheck(i)}/> 소리 내어 복습했어요</label></div>
       </div>
     </li>)}</ol>
-    <p className="ladder-tip">복습 체크는 이 기기에만 저장됩니다.</p>
+    <p className="ladder-tip" role={saveError?'alert':undefined}>{saveError?'이 기기에 복습 체크를 저장하지 못했습니다. 새로고침하면 사라질 수 있어요.':'복습 체크는 이 기기에만 저장됩니다.'}</p>
     {movie&&<div className="ladder-detail-top">
       <section className="ladder-detail-card wide movie-dialogue" id="dialogue"><span className="ladder-detail-kicker">04 · CONNECTED DIALOGUE</span><h2>미니 대화 · A와 B</h2><p>같은 상황에서 상대의 말을 듣고 자연스럽게 반응하세요. A와 B를 번갈아 소리 내어 연습하세요.</p>{[2,3].map((i)=><div key={i} className={'movie-bubble '+(i===3?'reply':'')}><b>{i===2?'A':'B'}</b><div lang="en">{lesson.steps[i].english}</div><p>{lesson.steps[i].korean}</p><button className="ladder-button" onClick={()=>play([String(i+1)])}>▶ 듣기</button></div>)}<button className="ladder-button primary" onClick={()=>play(['3','4'])}>▶ A → B 대화 이어 듣기</button></section>
       <section className="ladder-detail-card wide" id="application"><span className="ladder-detail-kicker">05 · TRANSFER</span><h2>다른 상황에서 응용하기</h2><p>같은 표현을 일상이나 직장에서도 사용할 수 있어요.</p><div className="ladder-detail-example"><b lang="en">{movie.example}</b><p>{movie.translation}</p><button className="ladder-button" onClick={()=>play(['example'])}>▶ 응용 예문 반복 듣기</button></div></section>
@@ -92,6 +105,7 @@ export function LadderPractice({lesson,detail,movie,section,previous,next,basePa
         <div className="ladder-exercise"><h3>3. 한국어를 보고 영어로 말한 뒤 써 보세요.</h3><p>{detail.translation}</p><textarea className="ladder-answer-input" rows={2} aria-label="영작 연습" placeholder="영어 문장 입력" lang="en"/><details><summary>예시 문장 보기</summary><p lang="en">{detail.example}</p><button className="ladder-button" onClick={()=>play(['example'])}>▶ 모범 문장 듣기</button></details></div>
       </section>
     </div>}
+    {transfer&&<section className="ladder-detail-card" aria-label="실무 응용 영작"><span className="ladder-detail-kicker">EXTRA · WORKPLACE TRANSFER</span><h2>실무 응용 영작</h2><p>오늘 배운 표현을 실제 업무처럼 활용해 보세요. 추가 문제는 텍스트 연습이며 자동 채점하지 않습니다.</p><p><b>{transfer.prompt}</b></p><details><summary>힌트 보기</summary><p lang="en">{transfer.hint}</p></details><textarea className="ladder-answer-input" rows={2} aria-label="실무 응용 영작 입력" placeholder="영어로 먼저 써 보세요" lang="en"/><details><summary>예시 답안 보기</summary><p lang="en">{transfer.answer}</p><p>같은 뜻을 전달하는 다른 표현도 가능해요.</p></details></section>}
     <nav className="ladder-navigation">{previous?<Link href={basePath+previous}>← 이전 레슨</Link>:<Link href="/">← 전체 학습</Link>}{next?<Link href={basePath+next}>다음 레슨 →</Link>:<Link href="/">전체 주제 →</Link>}</nav>
   </main>;
 }

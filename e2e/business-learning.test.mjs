@@ -330,7 +330,7 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(base);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
-    await page.locator('a[href="/ladder/practice"]').click();
+    await page.locator('#course-everyday a[href="/ladder/practice"]').click();
     await page.waitForURL('**/ladder/practice');
     assert.equal(await page.locator('.ladder-steps li').count(),6);
     assert.equal(await page.locator('#partners .ladder-partners span').count(),3);
@@ -428,4 +428,31 @@ test('learning navigation: direct words and films, expandable film links, supple
    assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
    assert.equal(await menu.getByText(/보호자|적립금/).count(),0);
  } finally{await context.close()}
+});
+
+test('review dashboard resumes real incomplete checks and offers text-only workplace transfer exercises',{timeout:60000},async()=>{
+  const {context,page}=await makePage();
+  try{
+    await page.goto(base);
+    const panel=page.getByLabel('내 복습 현황');
+    await panel.getByText('0/128개 레슨 전체 체크').waitFor();
+    await panel.getByRole('link',{name:'새 레슨 시작 →'}).click();
+    await page.waitForURL('**/ladder/practice');
+    await page.getByRole('checkbox').first().check();
+    await page.getByRole('link',{name:'← English Ladder 전체'}).click();
+    await panel.getByText('문장 1/584단계 체크',{exact:false}).waitFor();
+    await panel.getByRole('link',{name:'미완료 레슨 이어하기 →'}).click();
+    await page.waitForURL('**/ladder/practice');
+    await page.waitForFunction(()=>document.querySelector('.ladder-steps input[type=checkbox]')?.checked===true);
+    assert.ok(await page.getByRole('checkbox').first().isChecked());
+    for(const box of await page.getByRole('checkbox').all())await box.check();
+    await page.getByRole('link',{name:'← English Ladder 전체'}).click();
+    await panel.getByText('1/128개 레슨 전체 체크').waitFor();
+    await page.goto(base+'/ladder/arrange');
+    const task=page.getByLabel('실무 응용 영작',{exact:true});
+    await task.getByLabel('실무 응용 영작 입력').fill('I will arrange training.');
+    await task.getByText('예시 답안 보기').click();
+    await task.getByText('I will arrange training for the new employees on Friday afternoon.',{exact:true}).waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }finally{await context.close()}
 });
