@@ -1,6 +1,7 @@
+import {expandedWordGroups} from './word-expansion';
 // Editorial, original English learning material. IPA is general American;
 // collocations are illustrative, not corpus-ranked or claimed to be frequency data.
-export type Detail={ipa:string;stress:string;usage:string;partners:string[];example:string;translation:string;contrast:string;family:string;mistake:string;correction:string;why:string};
+export type Detail={pos?:string;ipa:string;stress:string;usage:string;partners:string[];example:string;translation:string;contrast:string;family:string;mistake:string;correction:string;why:string};
 const rows=`
 practice|/ˈpræk.tɪs/|PRAC-tice|반복해서 기술을 익힐 때 쓰며, 미국 영어는 명사와 동사 모두 practice예요.|practice speaking;practice the piano;daily practice|I practice speaking English with a friend.|친구와 영어 말하기를 연습해요.|practice는 반복 훈련, study는 지식을 배우는 활동에 초점이 있어요.|practice(연습), practical(실용적인)|I practice to speak English.|I practice speaking English.|practice 뒤에 또 다른 동사가 오면 보통 -ing형을 써요.
 prepare|/prɪˈper/|pre-PARE|무엇을 미리 준비하거나 어떤 일에 대비할 때 씁니다.|prepare a meal;prepare for a test;prepare to leave|We prepare for the meeting together.|우리는 함께 회의를 준비해요.|prepare는 사전 준비, arrange는 구체적인 일정이나 배치를 마련하는 것.|preparation(준비), prepared(준비된)|I prepare the test tomorrow.|I prepare for the test tomorrow.|시험에 대비한다는 뜻이면 prepare for를 써요. prepare a test는 시험지를 준비하는 의미가 될 수 있어요.
@@ -53,7 +54,9 @@ coordinate|/koʊˈɔr.dən.eɪt/|co-OR-di-nate|여러 사람이나 일의 움직
 submit|/səbˈmɪt/|sub-MIT|검토나 승인을 위해 문서, 신청서, 결과물을 제출합니다.|submit a report;submit an application;submit on time|Please submit your application by Friday.|금요일까지 지원서를 제출해 주세요.|submit은 정식 제출, send는 일반적인 전송.|submission(제출), submitted(제출된)|Please submit by the report.|Please submit the report.|제출 대상은 바로 목적어로 두고 by 뒤에는 마감 시점을 써요.
 provide|/prəˈvaɪd/|pro-VIDE|필요한 물건, 정보, 서비스를 공급하거나 제공합니다.|provide information;provide support;provide someone with something|The team provided us with useful information.|팀이 우리에게 유용한 정보를 제공했어요.|provide는 필요한 것을 공급, offer는 상대에게 선택할 기회를 제안.|provider(공급자), provision(제공)|They provided us useful information.|They provided us with useful information.|provide + 사람 + with + 대상이 기본 구조입니다.
 `.trim().split('\n');
-export const ladderDetails:Record<string,Detail>=Object.fromEntries(rows.map(row=>{
+const originalDetails:Record<string,Detail>=Object.fromEntries(rows.map(row=>{
   const [id,ipa,stress,usage,partners,example,translation,contrast,family,mistake,correction,why]=row.split('|');
   return [id,{ipa,stress,usage,partners:partners.split(';'),example,translation,contrast,family,mistake,correction,why}];
 }));
+
+export const ladderDetails:Record<string,Detail>={...originalDetails,...Object.fromEntries(expandedWordGroups.flatMap(group=>group.lessons.map(lesson=>[lesson.id,lesson.detail])))};

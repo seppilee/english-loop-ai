@@ -1,10 +1,12 @@
 import { LadderArt } from './ladder-art';
+import { LadderProgressPanel } from './ladder-progress-panel';
 import { movieDetails } from '@/lib/movie-learning';
 import { ladderDetails } from '@/lib/ladder-detail';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
 import { ladderSections, publicMovieSections, allLadderLessons } from '@/lib/ladder-data';
 import { ArrowUpRight, AudioLines, BookOpen, Clapperboard, Headphones, MessagesSquare, Repeat2, Sparkles, Target, TrendingUp } from 'lucide-react';
 
+const movieNumber=String(ladderSections.length+2).padStart(2,"0");
 const topicIcons = [Headphones, MessagesSquare, BookOpen, TrendingUp, Target];
 const stressCount=vocabularyLessons.length+1;
 const vocabularyCount=stressCount+ladderSections.reduce((sum,s)=>sum+s.lessons.length,0);
@@ -47,6 +49,7 @@ export function LadderHome(){
         <a className="ladder-stat-card" href="#course-cinema"><span className="stat-caption"><Clapperboard size={18} aria-hidden="true"/> 영화 영어 과정</span><strong>{publicMovieSections.length}<small>편</small></strong><span className="stat-detail">{movieCards}개 카드 · 고유 표현 {publicMovieLessons.length}개</span></a>
       </div>
     </div>
+    <LadderProgressPanel/>
     <nav className="ladder-course-quick" aria-label="학습 과정 바로가기">
       <div className="ladder-course-quick-intro"><strong>원하는 과정으로 바로 시작</strong><span>각 과정 카드를 눌러 단어를 골라 보세요.</span></div>
       <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>
@@ -69,12 +72,12 @@ export function LadderHome(){
     <section id="course-cinema" className="ladder-cinema-group" aria-labelledby="cinema-group-title">
       <header className="ladder-cinema-group-header">
         <span className="ladder-cinema-group-icon"><Clapperboard size={25} aria-hidden="true"/></span>
-        <div><small>07 · MOVIE ENGLISH</small><h3 id="cinema-group-title">영화 영어</h3><p>영화의 상황에서 표현 10개를 이어 배우고, 문장을 키워 실제 대화처럼 3번 따라 말해 보세요.</p></div>
+        <div><small>{movieNumber} · MOVIE ENGLISH</small><h3 id="cinema-group-title">영화 영어</h3><p>영화의 상황에서 표현 10개를 이어 배우고, 문장을 키워 실제 대화처럼 3번 따라 말해 보세요.</p></div>
         <span className="ladder-cinema-group-total">{publicMovieSections.length}개 테마 · {publicMovieSections.reduce((n,s)=>n+s.lessons.length,0)}개 카드</span>
       </header>
       <div className="ladder-cinema-themes">
     {publicMovieSections.map((movie,i)=><details key={movie.id} id={'movie-'+movie.id} className="ladder-category cinema-category" data-topic={movie.id}>
-      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{'07-'+String(i+1)}</b></span><span><strong>{movie.title}</strong><small>{movie.desc.replace(/^영화 영어 · /,'')+' · 10개 핵심 표현'}</small><span className="ladder-card-example"><b>{movie.lessons[2].word}</b><em>{movie.lessons[2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
+      <summary><span className="ladder-number"><Clapperboard size={21} aria-hidden="true"/><b>{movieNumber+'-'+String(i+1)}</b></span><span><strong>{movie.title}</strong><small>{movie.desc.replace(/^영화 영어 · /,'')+' · 10개 핵심 표현'}</small><span className="ladder-card-example"><b>{movie.lessons[2].word}</b><em>{movie.lessons[2].meaning}</em></span></span><span className="ladder-count">{movie.lessons.length}</span></summary>
       <div className="ladder-category-body">
         {movie.theme&&<div className="movie-course-intro"><p>{movie.theme}</p><p><small>{movie.age}</small> · <a href={movie.source} target="_blank" rel="noreferrer">Netflix 작품 정보 ↗</a></p><a className="ladder-start movie-start" href={'/ladder/'+movie.id+'/'+movie.lessons[0].id}>첫 표현부터 이야기 시작 ↗</a></div>}
         <p className="ladder-cinema-note">학습을 위해 자체 제작한 예문입니다. 실제 영화 대본과 음성을 사용하지 않습니다. 이미 익힌 표현도 다른 테마에서 반복해 보세요.</p>

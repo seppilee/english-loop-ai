@@ -264,20 +264,33 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),14);
+    assert.equal(await page.locator('.ladder-category').count(),20);
     const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
     assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
-    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','650단계','1055개','8편']);
-    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),7);
+    assert.deepEqual(await metrics.locator('strong').allTextContents(),['121개','1010단계','1595개','8편']);
+    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),13);
     await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
     assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
     await page.locator('#course-everyday summary').click();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    for(const [group,word] of [['reading-argument','claim'],['society-environment','conserve'],['daily-consumption','afford'],['relationships-emotions','apologize'],['career','recruit'],['digital-tech','install']]){
+      const section=page.locator('[data-topic="'+group+'"]');
+      await section.locator('summary').click();
+      assert.equal(await section.locator('.ladder-word-grid a').count(),10);
+      await section.locator('a[href="/ladder/'+word+'"]').click();
+      await page.waitForURL('**/ladder/'+word);
+      assert.equal(await page.locator('.ladder-steps li').count(),6);
+      assert.equal(await page.locator('#partners .ladder-partners span').count(),3);
+      const lengths=await page.evaluate(async word=>{const ctx=new AudioContext();try{return await Promise.all(['word','1','2','3','4','5','6','example','correct'].map(async clip=>(await ctx.decodeAudioData(await (await fetch('/audio/ladder/v1/'+word+'/'+clip+'.mp3')).arrayBuffer())).duration));}finally{await ctx.close()}},word);
+      assert.ok(lengths.every(x=>x>0.4));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(base);
+    }
 
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
     assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),8);
     assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),80);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),130);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),190);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
     assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
@@ -330,7 +343,7 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(base);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
-    await page.locator('a[href="/ladder/practice"]').click();
+    await page.locator('#course-everyday a[href="/ladder/practice"]').click();
     await page.waitForURL('**/ladder/practice');
     assert.equal(await page.locator('.ladder-steps li').count(),6);
     assert.equal(await page.locator('#partners .ladder-partners span').count(),3);
@@ -428,4 +441,31 @@ test('learning navigation: direct words and films, expandable film links, supple
    assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
    assert.equal(await menu.getByText(/보호자|적립금/).count(),0);
  } finally{await context.close()}
+});
+
+test('review dashboard resumes real incomplete checks and offers text-only workplace transfer exercises',{timeout:60000},async()=>{
+  const {context,page}=await makePage();
+  try{
+    await page.goto(base);
+    const panel=page.getByLabel('내 복습 현황');
+    await panel.getByText('0/188개 레슨 전체 체크').waitFor();
+    await panel.getByRole('link',{name:'새 레슨 시작 →'}).click();
+    await page.waitForURL('**/ladder/practice');
+    await page.getByRole('checkbox').first().check();
+    await page.getByRole('link',{name:'← English Ladder 전체'}).click();
+    await panel.getByText('문장 1/944단계 체크',{exact:false}).waitFor();
+    await panel.getByRole('link',{name:'미완료 레슨 이어하기 →'}).click();
+    await page.waitForURL('**/ladder/practice');
+    await page.waitForFunction(()=>document.querySelector('.ladder-steps input[type=checkbox]')?.checked===true);
+    assert.ok(await page.getByRole('checkbox').first().isChecked());
+    for(const box of await page.getByRole('checkbox').all())await box.check();
+    await page.getByRole('link',{name:'← English Ladder 전체'}).click();
+    await panel.getByText('1/188개 레슨 전체 체크').waitFor();
+    await page.goto(base+'/ladder/arrange');
+    const task=page.getByLabel('실무 응용 영작',{exact:true});
+    await task.getByLabel('실무 응용 영작 입력').fill('I will arrange training.');
+    await task.getByText('예시 답안 보기').click();
+    await task.getByText('I will arrange training for the new employees on Friday afternoon.',{exact:true}).waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }finally{await context.close()}
 });
