@@ -379,7 +379,6 @@ export default function Home(){
     <div className="content" id="learning-home">
       {saveError?<p className="message error" role="alert">{saveError}</p>:null}
 
-      {section==='learn'?<a href="/surprise-words" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'14px 18px',marginBottom:16,borderRadius:16,background:'#e4f3eb',color:'#19594e',border:'1px solid #b3cec5'}}><span><strong>반전 영단어 · 생활 속 단어의 두 가지 뜻</strong><br/><small>100개 단어 · 예문 속 반전 뜻 맞혀보기</small></span><ChevronRight size={20} aria-hidden="true"/></a>:null}
       {section==='learn'?<LadderHome/>:null}
       {section==='learn'?<h2 id="writing-mission" className="ladder-mission-title">추가 학습 · 영작하기 미션</h2>:null}
       {person?<label className="student-theme">학생 테마<select value={theme} onChange={event=>{
