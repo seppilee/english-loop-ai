@@ -493,3 +493,34 @@
  .mobile-nav a small{font-size:10px;font-weight:800;white-space:nowrap}
  .shell .content{padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 }
+
+/* 반전 영단어 shares the English Ladder visual language. */
+.surprise-words .ladder-story-title>span{display:inline-flex;align-items:center;gap:6px}
+.surprise-words .ladder-story-title .ladder-button{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.surprise-demo{display:grid;gap:9px;padding:clamp(14px,3vw,30px);min-width:0}
+.surprise-demo>div{border-radius:15px;padding:14px 18px;background:#d9eaab;box-shadow:0 5px 10px #1d1a2b15;min-width:0}
+.surprise-demo>div:nth-child(2){margin-left:9%;background:#ffda62}
+.surprise-demo>div:nth-child(3){margin-left:18%;background:#ffc0d5}
+.surprise-demo small{display:block;color:#3c4351;font-size:11px;font-weight:800}
+.surprise-demo strong{display:block;font-size:clamp(18px,2.5vw,26px);color:#23366c;overflow-wrap:anywhere}
+.surprise-words .surprise-demo p{color:#28334a;margin:4px 0 0;font-size:14px}
+.surprise-group{scroll-margin-top:20px;margin:26px 0}
+.surprise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.surprise-card h3{font-size:30px;margin:4px 0 14px;line-height:1.2;font-family:'DM Sans',sans-serif;overflow-wrap:anywhere}
+.surprise-known,.surprise-quiz{border-radius:14px;padding:13px;margin:10px 0}
+.surprise-known{background:#e6f2c8}
+.surprise-quiz{background:#fff1c9}
+.surprise-card:nth-child(3n+2) .surprise-known{background:#d9eeff}
+.surprise-card:nth-child(3n+2) .surprise-quiz{background:#ffe1ec}
+.surprise-card:nth-child(3n) .surprise-known{background:#cdeee4}
+.surprise-card:nth-child(3n) .surprise-quiz{background:#ffebd3}
+.surprise-known small,.surprise-quiz small{display:block;color:#35435c;font-weight:900;margin-bottom:4px}
+.surprise-known strong{color:#23366c;font-size:16px}
+.surprise-card .surprise-known p,.surprise-card .surprise-quiz p{margin:5px 0}
+.surprise-card [lang=en]{font-weight:800;overflow-wrap:anywhere}
+.surprise-quiz .ladder-exercise{background:#ffffffb0;margin:10px 0 0;padding:10px;border-radius:10px}
+.surprise-quiz summary{cursor:pointer;min-height:34px;display:list-item;color:#263c9c;font-weight:900}
+.surprise-quiz summary:focus-visible,.surprise-words a:focus-visible{outline:3px solid #2f48bd;outline-offset:3px}
+.surprise-words .ladder-home-flow{flex-wrap:wrap}
+.surprise-words .ladder-section-heading h2{font-size:22px}
+@media(max-width:640px){.surprise-grid{grid-template-columns:1fr;gap:10px}.surprise-demo{padding:0 17px 18px}.surprise-demo>div{padding:10px 14px}.surprise-demo>div:nth-child(2){margin-left:5%}.surprise-demo>div:nth-child(3){margin-left:10%}.surprise-card h3{font-size:27px}}
