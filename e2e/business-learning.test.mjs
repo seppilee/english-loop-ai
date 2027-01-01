@@ -264,11 +264,11 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),14);
+    assert.equal(await page.locator('.ladder-category').count(),15);
     const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
     assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
     assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','650단계','1055개','8편']);
-    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),7);
+    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),8);
     await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
     assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
     await page.locator('#course-everyday summary').click();
@@ -428,4 +428,30 @@ test('learning navigation: direct words and films, expandable film links, supple
    assert.ok(await page.getByLabel('영작 과정 선택').isVisible());
    assert.equal(await menu.getByText(/보호자|적립금/).count(),0);
  } finally{await context.close()}
+});
+
+test('반전 영단어: 기존 학습 메뉴, 100개 카드, 정답 펼치기 및 모바일', {timeout:60000}, async()=>{
+  const {context,page}=await makePage();
+  try{
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(base);
+    await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/반전 영단어/}).click();
+    await page.waitForURL('**/surprise-words');
+    assert.equal(await page.locator('.surprise-card').count(),100);
+    assert.equal(await page.locator('.surprise-quiz details').count(),100);
+    assert.equal(await page.locator('.surprise-group').count(),10);
+    assert.equal(await page.locator('.surprise-demo > div').count(),3);
+    const first=page.locator('.surprise-card').first();
+    await first.locator('summary').click();
+    assert.ok(await first.locator('details').evaluate(el=>el.open));
+    assert.ok(await first.locator('details strong').isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.notEqual(await first.locator('.surprise-known').evaluate(el=>getComputedStyle(el).backgroundColor),await first.locator('.surprise-quiz').evaluate(el=>getComputedStyle(el).backgroundColor));
+    await page.getByRole('link',{name:'← English Ladder 전체'}).click();
+    await page.waitForURL(base+'/');
+    assert.ok(await page.locator('#course-surprise summary').isVisible());
+    await page.locator('#course-surprise summary').click();
+    await page.locator('#course-surprise a[href="/surprise-words"]').click();
+    await page.waitForURL('**/surprise-words');
+  }finally{await context.close()}
 });

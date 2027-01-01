@@ -1,4 +1,5 @@
 import { LadderArt } from './ladder-art';
+import surpriseWords from '@/lib/surprise-words.json';
 import { movieDetails } from '@/lib/movie-learning';
 import { ladderDetails } from '@/lib/ladder-detail';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
@@ -49,11 +50,11 @@ export function LadderHome(){
     </div>
     <nav className="ladder-course-quick" aria-label="학습 과정 바로가기">
       <div className="ladder-course-quick-intro"><strong>원하는 과정으로 바로 시작</strong><span>각 과정 카드를 눌러 단어를 골라 보세요.</span></div>
-      <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>
+      <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}<a href="/surprise-words"><Sparkles size={19} aria-hidden="true"/><span>반전 영단어<small>{surpriseWords.length}개</small></span><ArrowUpRight size={14} aria-hidden="true"/></a></div>
       <a className="ladder-writing-link" href="#writing-mission">추가 학습 · 영작하기 미션 ↓</a>
     </nav>
     <div className="ladder-flow ladder-home-flow"><span><Headphones size={18}/> 듣기</span><span><MessagesSquare size={18}/> 따라 말하기</span><span><TrendingUp size={18}/> 문장 확장</span><span><Repeat2 size={18}/> 반복 복습</span></div>
-    <div id="course-list" className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>카드를 눌러 예시부터 시작해 보세요 · {ladderSections.length+publicMovieSections.length+1}개 테마</small></div>
+    <div id="course-list" className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>카드를 눌러 예시부터 시작해 보세요 · {ladderSections.length+publicMovieSections.length+2}개 테마</small></div>
     <div className="ladder-category-grid">
     <details id="course-stress" className="ladder-category">
       <summary><span className="ladder-number"><AudioLines size={21} aria-hidden="true"/><b>01</b></span><span><strong>명사와 동사 · 강세가 바뀌는 단어</strong><small>11개 단어 · 명사와 동사의 발음 비교</small><span className="ladder-card-example"><b>PROtest → proTEST</b><em>Students joined the protest.</em></span></span><span className="ladder-count">11</span></summary>
@@ -66,6 +67,10 @@ export function LadderHome(){
       <summary><span className="ladder-number"><Icon size={21} aria-hidden="true"/><b>{String(i+2).padStart(2,'0')}</b></span><span><strong>{section.title}</strong><small>{section.desc} · 발음·짝꿍 표현·실수 교정</small><span className="ladder-card-example"><b>{section.lessons[0].word} · {section.lessons[0].meaning}</b><em>{section.lessons[0].steps[0].english}</em></span></span><span className="ladder-count">{section.lessons.length}</span></summary>
       <div className="ladder-category-body"><ul className="ladder-word-grid">{section.lessons.map(lesson=><li key={lesson.id}><a href={`/ladder/${lesson.id}`}><strong>{lesson.word}</strong><small>{lesson.meaning}</small></a></li>)}</ul></div>
     </details>})}
+    <details id="course-surprise" className="ladder-category" data-topic="learning">
+      <summary><span className="ladder-number"><Sparkles size={21} aria-hidden="true"/><b>NEW</b></span><span><strong>반전 영단어 · 아는 단어의 새로운 뜻</strong><small>{surpriseWords.length}개 단어 · {surpriseWords.length*2}개 예문 · 반전 퀴즈</small><span className="ladder-card-example"><b>iron · 철 → 다림질하다</b><em>I iron my shirt.</em></span></span><span className="ladder-count">{surpriseWords.length}</span></summary>
+      <div className="ladder-category-body"><a className="vocabulary-entry" href="/surprise-words"><span>WORD DISCOVERY</span><strong>반전 영단어 시작 ↗</strong><small>생활 주제 10개 · 익숙한 뜻과 반전 뜻을 비교해요.</small></a></div>
+    </details>
     <section id="course-cinema" className="ladder-cinema-group" aria-labelledby="cinema-group-title">
       <header className="ladder-cinema-group-header">
         <span className="ladder-cinema-group-icon"><Clapperboard size={25} aria-hidden="true"/></span>
