@@ -1,0 +1,1702 @@
+[
+  {
+    "category": "집과 생활",
+    "word": "iron",
+    "meanings": [
+      {
+        "meaning": "철",
+        "english": "The gate is made of iron.",
+        "korean": "문은 철로 만들어졌어요."
+      },
+      {
+        "meaning": "다림질하다",
+        "english": "I iron my shirt.",
+        "korean": "셔츠를 다림질해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/iron"
+  },
+  {
+    "category": "집과 생활",
+    "word": "water",
+    "meanings": [
+      {
+        "meaning": "물",
+        "english": "I drink water.",
+        "korean": "물을 마셔요."
+      },
+      {
+        "meaning": "물을 주다",
+        "english": "I water the plants.",
+        "korean": "식물에 물을 줘요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/water"
+  },
+  {
+    "category": "집과 생활",
+    "word": "light",
+    "meanings": [
+      {
+        "meaning": "빛",
+        "english": "The light is bright.",
+        "korean": "빛이 밝아요."
+      },
+      {
+        "meaning": "불을 붙이다",
+        "english": "Light the candle.",
+        "korean": "촛불을 켜요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/light"
+  },
+  {
+    "category": "집과 생활",
+    "word": "fan",
+    "meanings": [
+      {
+        "meaning": "선풍기",
+        "english": "Turn on the fan.",
+        "korean": "선풍기를 켜요."
+      },
+      {
+        "meaning": "팬, 애호가",
+        "english": "I am a baseball fan.",
+        "korean": "저는 야구 팬이에요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/fan"
+  },
+  {
+    "category": "집과 생활",
+    "word": "brush",
+    "meanings": [
+      {
+        "meaning": "솔",
+        "english": "This brush is new.",
+        "korean": "이 솔은 새것이에요."
+      },
+      {
+        "meaning": "솔로 닦다",
+        "english": "Brush your teeth.",
+        "korean": "이를 닦아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/brush"
+  },
+  {
+    "category": "집과 생활",
+    "word": "comb",
+    "meanings": [
+      {
+        "meaning": "빗",
+        "english": "I need a comb.",
+        "korean": "빗이 필요해요."
+      },
+      {
+        "meaning": "빗다",
+        "english": "Comb your hair.",
+        "korean": "머리를 빗어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/comb"
+  },
+  {
+    "category": "집과 생활",
+    "word": "dust",
+    "meanings": [
+      {
+        "meaning": "먼지",
+        "english": "There is dust on the shelf.",
+        "korean": "선반에 먼지가 있어요."
+      },
+      {
+        "meaning": "먼지를 털다",
+        "english": "Dust the shelf.",
+        "korean": "선반의 먼지를 털어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/dust"
+  },
+  {
+    "category": "집과 생활",
+    "word": "mop",
+    "meanings": [
+      {
+        "meaning": "대걸레",
+        "english": "The mop is wet.",
+        "korean": "대걸레가 젖었어요."
+      },
+      {
+        "meaning": "걸레질하다",
+        "english": "Mop the floor.",
+        "korean": "바닥을 걸레질해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/mop"
+  },
+  {
+    "category": "집과 생활",
+    "word": "blanket",
+    "meanings": [
+      {
+        "meaning": "담요",
+        "english": "The blanket is warm.",
+        "korean": "담요가 따뜻해요."
+      },
+      {
+        "meaning": "뒤덮다",
+        "english": "Snow blankets the yard.",
+        "korean": "눈이 마당을 뒤덮어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/blanket"
+  },
+  {
+    "category": "집과 생활",
+    "word": "shower",
+    "meanings": [
+      {
+        "meaning": "샤워",
+        "english": "I take a shower.",
+        "korean": "샤워를 해요."
+      },
+      {
+        "meaning": "소나기",
+        "english": "A shower passed quickly.",
+        "korean": "소나기가 금방 지나갔어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/shower"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "season",
+    "meanings": [
+      {
+        "meaning": "계절",
+        "english": "Spring is my favorite season.",
+        "korean": "봄은 제가 가장 좋아하는 계절이에요."
+      },
+      {
+        "meaning": "간을 하다",
+        "english": "Season the soup with salt.",
+        "korean": "수프에 소금으로 간을 해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/season"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "toast",
+    "meanings": [
+      {
+        "meaning": "구운 빵",
+        "english": "I eat toast for breakfast.",
+        "korean": "아침에 토스트를 먹어요."
+      },
+      {
+        "meaning": "건배하다",
+        "english": "Let's toast our team.",
+        "korean": "우리 팀을 위해 건배해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/toast"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "jam",
+    "meanings": [
+      {
+        "meaning": "잼",
+        "english": "I like strawberry jam.",
+        "korean": "딸기잼을 좋아해요."
+      },
+      {
+        "meaning": "끼어 움직이지 않다",
+        "english": "The door can jam.",
+        "korean": "문이 꽉 끼어 움직이지 않을 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/jam"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "butter",
+    "meanings": [
+      {
+        "meaning": "버터",
+        "english": "Put the butter on the table.",
+        "korean": "버터를 식탁에 놓아요."
+      },
+      {
+        "meaning": "버터를 바르다",
+        "english": "Butter the bread.",
+        "korean": "빵에 버터를 발라요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/butter"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "pepper",
+    "meanings": [
+      {
+        "meaning": "후추",
+        "english": "Add a little pepper.",
+        "korean": "후추를 조금 넣어요."
+      },
+      {
+        "meaning": "후추를 뿌리다",
+        "english": "Pepper the eggs lightly.",
+        "korean": "달걀에 후추를 살짝 뿌려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/pepper"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "milk",
+    "meanings": [
+      {
+        "meaning": "우유",
+        "english": "I drink milk.",
+        "korean": "우유를 마셔요."
+      },
+      {
+        "meaning": "젖을 짜다",
+        "english": "Farmers milk cows.",
+        "korean": "농부들은 소의 젖을 짜요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/milk"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "flour",
+    "meanings": [
+      {
+        "meaning": "밀가루",
+        "english": "We need flour.",
+        "korean": "밀가루가 필요해요."
+      },
+      {
+        "meaning": "밀가루를 뿌리다",
+        "english": "Flour the baking pan.",
+        "korean": "베이킹 팬에 밀가루를 뿌려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/flour"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "spoon",
+    "meanings": [
+      {
+        "meaning": "숟가락",
+        "english": "Here is a spoon.",
+        "korean": "여기 숟가락이 있어요."
+      },
+      {
+        "meaning": "숟가락으로 뜨다",
+        "english": "Spoon the sauce onto the rice.",
+        "korean": "소스를 숟가락으로 밥 위에 떠 올려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/spoon"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "bowl",
+    "meanings": [
+      {
+        "meaning": "그릇",
+        "english": "The bowl is blue.",
+        "korean": "그릇이 파란색이에요."
+      },
+      {
+        "meaning": "볼링을 하다",
+        "english": "We bowl on Saturdays.",
+        "korean": "토요일에 볼링을 해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bowl"
+  },
+  {
+    "category": "음식과 요리",
+    "word": "date",
+    "meanings": [
+      {
+        "meaning": "날짜",
+        "english": "What is today's date?",
+        "korean": "오늘은 며칠이에요?"
+      },
+      {
+        "meaning": "대추야자 열매",
+        "english": "I ate a sweet date.",
+        "korean": "달콤한 대추야자를 먹었어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/date"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "dress",
+    "meanings": [
+      {
+        "meaning": "드레스",
+        "english": "She likes this dress.",
+        "korean": "그녀는 이 드레스를 좋아해요."
+      },
+      {
+        "meaning": "옷을 입다",
+        "english": "Dress warmly today.",
+        "korean": "오늘 따뜻하게 입으세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/dress"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "suit",
+    "meanings": [
+      {
+        "meaning": "정장",
+        "english": "He wore a suit.",
+        "korean": "그는 정장을 입었어요."
+      },
+      {
+        "meaning": "잘 어울리다",
+        "english": "Blue suits you.",
+        "korean": "파란색은 당신에게 잘 어울려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/suit"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "button",
+    "meanings": [
+      {
+        "meaning": "단추",
+        "english": "A button fell off.",
+        "korean": "단추 하나가 떨어졌어요."
+      },
+      {
+        "meaning": "단추를 채우다",
+        "english": "Button your coat.",
+        "korean": "코트 단추를 채우세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/button"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "zip",
+    "meanings": [
+      {
+        "meaning": "지퍼(영국식, 미국식 zipper)",
+        "english": "The zip is broken.",
+        "korean": "지퍼가 고장 났어요."
+      },
+      {
+        "meaning": "지퍼를 잠그다",
+        "english": "Zip up your jacket.",
+        "korean": "재킷 지퍼를 잠가요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/zip"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "tie",
+    "meanings": [
+      {
+        "meaning": "넥타이",
+        "english": "He wears a red tie.",
+        "korean": "그는 빨간 넥타이를 매요."
+      },
+      {
+        "meaning": "묶다",
+        "english": "Tie your shoes.",
+        "korean": "신발 끈을 묶어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/tie"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "pocket",
+    "meanings": [
+      {
+        "meaning": "주머니",
+        "english": "My coat has a pocket.",
+        "korean": "코트에 주머니가 있어요."
+      },
+      {
+        "meaning": "주머니에 넣다",
+        "english": "She pockets the change.",
+        "korean": "그녀는 거스름돈을 주머니에 넣어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/pocket"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "belt",
+    "meanings": [
+      {
+        "meaning": "벨트",
+        "english": "My belt is brown.",
+        "korean": "벨트가 갈색이에요."
+      },
+      {
+        "meaning": "크게 노래하다(belt out)",
+        "english": "He can belt out a song.",
+        "korean": "그는 노래를 큰 소리로 부를 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/belt"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "watch",
+    "meanings": [
+      {
+        "meaning": "손목시계",
+        "english": "My watch is old.",
+        "korean": "손목시계가 오래됐어요."
+      },
+      {
+        "meaning": "지켜보다",
+        "english": "Watch the birds.",
+        "korean": "새들을 지켜봐요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/watch"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "ring",
+    "meanings": [
+      {
+        "meaning": "반지",
+        "english": "This ring is silver.",
+        "korean": "이 반지는 은색이에요."
+      },
+      {
+        "meaning": "울리다",
+        "english": "The bells ring at noon.",
+        "korean": "종이 정오에 울려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/ring"
+  },
+  {
+    "category": "옷과 물건",
+    "word": "match",
+    "meanings": [
+      {
+        "meaning": "성냥",
+        "english": "I found a match.",
+        "korean": "성냥 하나를 찾았어요."
+      },
+      {
+        "meaning": "잘 어울리다",
+        "english": "Your shoes match your bag.",
+        "korean": "신발과 가방이 잘 어울려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/match"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "duck",
+    "meanings": [
+      {
+        "meaning": "오리",
+        "english": "A duck swims in the pond.",
+        "korean": "오리가 연못에서 헤엄쳐요."
+      },
+      {
+        "meaning": "몸을 숙이다",
+        "english": "Duck under the branch.",
+        "korean": "나뭇가지 아래로 몸을 숙여요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/duck"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "fly",
+    "meanings": [
+      {
+        "meaning": "파리",
+        "english": "A fly landed on the window.",
+        "korean": "파리가 창문에 앉았어요."
+      },
+      {
+        "meaning": "날다",
+        "english": "Birds fly in the sky.",
+        "korean": "새는 하늘을 날아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/fly"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "bat",
+    "meanings": [
+      {
+        "meaning": "박쥐",
+        "english": "A bat sleeps upside down.",
+        "korean": "박쥐는 거꾸로 매달려 자요."
+      },
+      {
+        "meaning": "야구 방망이",
+        "english": "My bat is made of wood.",
+        "korean": "제 야구 방망이는 나무로 만들어졌어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bat"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "bark",
+    "meanings": [
+      {
+        "meaning": "나무껍질",
+        "english": "The bark feels rough.",
+        "korean": "나무껍질이 거칠어요."
+      },
+      {
+        "meaning": "짖다",
+        "english": "Dogs bark at strangers.",
+        "korean": "개가 낯선 사람에게 짖어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bark"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "seal",
+    "meanings": [
+      {
+        "meaning": "물범",
+        "english": "A seal rests on the rock.",
+        "korean": "물범이 바위 위에서 쉬어요."
+      },
+      {
+        "meaning": "밀봉하다",
+        "english": "Seal the bag tightly.",
+        "korean": "봉지를 단단히 밀봉해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/seal"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "crane",
+    "meanings": [
+      {
+        "meaning": "두루미",
+        "english": "A crane stands in the water.",
+        "korean": "두루미가 물에 서 있어요."
+      },
+      {
+        "meaning": "기중기",
+        "english": "A crane lifts the steel.",
+        "korean": "기중기가 철재를 들어 올려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/crane"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "fish",
+    "meanings": [
+      {
+        "meaning": "물고기",
+        "english": "The fish is small.",
+        "korean": "물고기가 작아요."
+      },
+      {
+        "meaning": "낚시하다",
+        "english": "We fish by the lake.",
+        "korean": "호숫가에서 낚시해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/fish"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "plant",
+    "meanings": [
+      {
+        "meaning": "식물",
+        "english": "This plant needs sunlight.",
+        "korean": "이 식물은 햇빛이 필요해요."
+      },
+      {
+        "meaning": "심다",
+        "english": "Plant the flowers here.",
+        "korean": "여기에 꽃을 심어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/plant"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "seed",
+    "meanings": [
+      {
+        "meaning": "씨앗",
+        "english": "The seed is tiny.",
+        "korean": "씨앗이 아주 작아요."
+      },
+      {
+        "meaning": "씨를 뿌리다",
+        "english": "Seed the lawn in spring.",
+        "korean": "봄에 잔디밭에 씨를 뿌려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/seed"
+  },
+  {
+    "category": "동물과 자연",
+    "word": "spring",
+    "meanings": [
+      {
+        "meaning": "봄",
+        "english": "I love spring.",
+        "korean": "봄을 좋아해요."
+      },
+      {
+        "meaning": "용수철",
+        "english": "The spring inside the pen is broken.",
+        "korean": "펜 안의 용수철이 고장 났어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/spring"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "book",
+    "meanings": [
+      {
+        "meaning": "책",
+        "english": "This book is funny.",
+        "korean": "이 책은 재미있어요."
+      },
+      {
+        "meaning": "예약하다",
+        "english": "Let's book a hotel.",
+        "korean": "호텔을 예약해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/book"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "park",
+    "meanings": [
+      {
+        "meaning": "공원",
+        "english": "We walk in the park.",
+        "korean": "공원에서 산책해요."
+      },
+      {
+        "meaning": "주차하다",
+        "english": "Park the car here.",
+        "korean": "차를 여기에 주차해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/park"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "train",
+    "meanings": [
+      {
+        "meaning": "기차",
+        "english": "The train is late.",
+        "korean": "기차가 늦어요."
+      },
+      {
+        "meaning": "훈련하다",
+        "english": "We train every morning.",
+        "korean": "매일 아침 훈련해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/train"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "coach",
+    "meanings": [
+      {
+        "meaning": "장거리 버스(주로 영국식)",
+        "english": "We took a coach to the city.",
+        "korean": "시내까지 장거리 버스를 탔어요."
+      },
+      {
+        "meaning": "지도하다",
+        "english": "She coaches our soccer team.",
+        "korean": "그녀는 우리 축구팀을 지도해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/coach"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "board",
+    "meanings": [
+      {
+        "meaning": "판자",
+        "english": "The board is made of wood.",
+        "korean": "판자는 나무로 만들어졌어요."
+      },
+      {
+        "meaning": "탑승하다",
+        "english": "We board the plane at noon.",
+        "korean": "정오에 비행기에 탑승해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/board"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "trip",
+    "meanings": [
+      {
+        "meaning": "여행",
+        "english": "Our trip was fun.",
+        "korean": "우리 여행은 재미있었어요."
+      },
+      {
+        "meaning": "발이 걸려 넘어지다",
+        "english": "Don't trip over the bag.",
+        "korean": "가방에 발이 걸려 넘어지지 않도록 조심해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/trip"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "drive",
+    "meanings": [
+      {
+        "meaning": "운전하다",
+        "english": "I drive to work.",
+        "korean": "차를 몰고 출근해요."
+      },
+      {
+        "meaning": "컴퓨터 저장장치",
+        "english": "Save the file to a USB drive.",
+        "korean": "파일을 USB 저장장치에 저장해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/drive"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "ship",
+    "meanings": [
+      {
+        "meaning": "배",
+        "english": "The ship is huge.",
+        "korean": "배가 아주 커요."
+      },
+      {
+        "meaning": "발송하다",
+        "english": "They ship the books tomorrow.",
+        "korean": "그들은 내일 책을 발송해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/ship"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "ticket",
+    "meanings": [
+      {
+        "meaning": "표",
+        "english": "I bought a ticket.",
+        "korean": "표를 샀어요."
+      },
+      {
+        "meaning": "위반 딱지를 발부하다",
+        "english": "Police ticket cars parked here illegally.",
+        "korean": "경찰은 여기에 불법 주차한 차에 딱지를 발부해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/ticket"
+  },
+  {
+    "category": "여행과 이동",
+    "word": "stop",
+    "meanings": [
+      {
+        "meaning": "멈추다",
+        "english": "Stop at the red light.",
+        "korean": "빨간불에 멈춰요."
+      },
+      {
+        "meaning": "정류장",
+        "english": "This is our bus stop.",
+        "korean": "여기가 우리 버스 정류장이에요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/stop"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "pen",
+    "meanings": [
+      {
+        "meaning": "펜",
+        "english": "I have a black pen.",
+        "korean": "검은 펜이 있어요."
+      },
+      {
+        "meaning": "가축을 넣는 우리",
+        "english": "The sheep are in a pen.",
+        "korean": "양들이 우리 안에 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/pen"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "note",
+    "meanings": [
+      {
+        "meaning": "메모",
+        "english": "I left a note.",
+        "korean": "메모를 남겼어요."
+      },
+      {
+        "meaning": "음표, 음",
+        "english": "Play the first note.",
+        "korean": "첫 음을 연주해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/note"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "point",
+    "meanings": [
+      {
+        "meaning": "점수",
+        "english": "Our team needs one more point.",
+        "korean": "우리 팀은 1점이 더 필요해요."
+      },
+      {
+        "meaning": "가리키다",
+        "english": "Point to the answer.",
+        "korean": "답을 가리켜요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/point"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "mark",
+    "meanings": [
+      {
+        "meaning": "표시",
+        "english": "Make a small mark.",
+        "korean": "작은 표시를 해요."
+      },
+      {
+        "meaning": "채점하다(주로 영국식, 미국식 grade)",
+        "english": "Teachers mark the tests.",
+        "korean": "선생님들이 시험을 채점해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/mark"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "check",
+    "meanings": [
+      {
+        "meaning": "확인하다",
+        "english": "Check your answer.",
+        "korean": "답을 확인해요."
+      },
+      {
+        "meaning": "계산서(미국식)",
+        "english": "Can we have the check?",
+        "korean": "계산서 좀 주시겠어요?"
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/check"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "key",
+    "meanings": [
+      {
+        "meaning": "열쇠",
+        "english": "Where is my key?",
+        "korean": "열쇠가 어디 있어요?"
+      },
+      {
+        "meaning": "핵심",
+        "english": "Practice is key.",
+        "korean": "연습이 핵심이에요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/key"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "mouse",
+    "meanings": [
+      {
+        "meaning": "쥐",
+        "english": "A mouse ran away.",
+        "korean": "쥐가 달아났어요."
+      },
+      {
+        "meaning": "컴퓨터 마우스",
+        "english": "Move the mouse slowly.",
+        "korean": "마우스를 천천히 움직여요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/mouse"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "screen",
+    "meanings": [
+      {
+        "meaning": "화면",
+        "english": "The screen is bright.",
+        "korean": "화면이 밝아요."
+      },
+      {
+        "meaning": "상영하다",
+        "english": "They screen the film tonight.",
+        "korean": "오늘 밤 그 영화를 상영해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/screen"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "file",
+    "meanings": [
+      {
+        "meaning": "파일",
+        "english": "Open the file.",
+        "korean": "파일을 열어요."
+      },
+      {
+        "meaning": "줄로 갈다",
+        "english": "File the rough edge.",
+        "korean": "거친 가장자리를 줄로 갈아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/file"
+  },
+  {
+    "category": "학교와 디지털",
+    "word": "table",
+    "meanings": [
+      {
+        "meaning": "탁자",
+        "english": "The table is round.",
+        "korean": "탁자가 둥글어요."
+      },
+      {
+        "meaning": "표",
+        "english": "Read the table of numbers.",
+        "korean": "숫자가 담긴 표를 읽어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/table"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "head",
+    "meanings": [
+      {
+        "meaning": "머리",
+        "english": "My head hurts.",
+        "korean": "머리가 아파요."
+      },
+      {
+        "meaning": "향하다",
+        "english": "Let's head home.",
+        "korean": "집으로 가요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/head"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "face",
+    "meanings": [
+      {
+        "meaning": "얼굴",
+        "english": "Wash your face.",
+        "korean": "얼굴을 씻어요."
+      },
+      {
+        "meaning": "마주하다",
+        "english": "We face a new challenge.",
+        "korean": "새로운 도전에 직면해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/face"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "hand",
+    "meanings": [
+      {
+        "meaning": "손",
+        "english": "Raise your hand.",
+        "korean": "손을 들어요."
+      },
+      {
+        "meaning": "건네다",
+        "english": "Hand me the pencil.",
+        "korean": "연필 좀 건네줘요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/hand"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "arm",
+    "meanings": [
+      {
+        "meaning": "팔",
+        "english": "My arm is tired.",
+        "korean": "팔이 피곤해요."
+      },
+      {
+        "meaning": "팔걸이",
+        "english": "The arm of the chair is soft.",
+        "korean": "의자의 팔걸이가 부드러워요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/arm"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "back",
+    "meanings": [
+      {
+        "meaning": "등",
+        "english": "My back hurts.",
+        "korean": "등이 아파요."
+      },
+      {
+        "meaning": "지지하다",
+        "english": "I back your idea.",
+        "korean": "당신의 생각을 지지해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/back"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "eye",
+    "meanings": [
+      {
+        "meaning": "눈",
+        "english": "Close one eye.",
+        "korean": "한쪽 눈을 감아요."
+      },
+      {
+        "meaning": "유심히 보다",
+        "english": "The cat eyes the fish.",
+        "korean": "고양이가 물고기를 유심히 봐요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/eye"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "mouth",
+    "meanings": [
+      {
+        "meaning": "입",
+        "english": "Open your mouth.",
+        "korean": "입을 벌려요."
+      },
+      {
+        "meaning": "입 모양으로 말하다",
+        "english": "She mouths the words silently.",
+        "korean": "그녀는 소리 없이 입 모양으로 단어를 말해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/mouth"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "nail",
+    "meanings": [
+      {
+        "meaning": "손톱",
+        "english": "My nail is short.",
+        "korean": "손톱이 짧아요."
+      },
+      {
+        "meaning": "못",
+        "english": "The nail is bent.",
+        "korean": "못이 구부러졌어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/nail"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "shoulder",
+    "meanings": [
+      {
+        "meaning": "어깨",
+        "english": "My shoulder hurts.",
+        "korean": "어깨가 아파요."
+      },
+      {
+        "meaning": "책임을 떠맡다",
+        "english": "We shoulder the responsibility together.",
+        "korean": "우리는 함께 책임을 떠맡아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/shoulder"
+  },
+  {
+    "category": "몸과 행동",
+    "word": "leg",
+    "meanings": [
+      {
+        "meaning": "다리",
+        "english": "My leg is sore.",
+        "korean": "다리가 아파요."
+      },
+      {
+        "meaning": "여정의 한 구간",
+        "english": "The last leg of the trip was short.",
+        "korean": "여행의 마지막 구간이 짧았어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/leg"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "change",
+    "meanings": [
+      {
+        "meaning": "바꾸다",
+        "english": "Change your clothes.",
+        "korean": "옷을 갈아입어요."
+      },
+      {
+        "meaning": "거스름돈",
+        "english": "Keep the change.",
+        "korean": "거스름돈은 가지세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/change"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "bill",
+    "meanings": [
+      {
+        "meaning": "청구서",
+        "english": "I paid the bill.",
+        "korean": "청구서를 지불했어요."
+      },
+      {
+        "meaning": "지폐(미국식)",
+        "english": "Here is a ten-dollar bill.",
+        "korean": "여기 10달러 지폐가 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bill"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "cash",
+    "meanings": [
+      {
+        "meaning": "현금",
+        "english": "I have some cash.",
+        "korean": "현금이 좀 있어요."
+      },
+      {
+        "meaning": "현금으로 바꾸다",
+        "english": "Can I cash this check?",
+        "korean": "이 수표를 현금으로 바꿀 수 있나요?"
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/cash"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "store",
+    "meanings": [
+      {
+        "meaning": "가게",
+        "english": "The store is open.",
+        "korean": "가게가 문을 열었어요."
+      },
+      {
+        "meaning": "보관하다",
+        "english": "Store the milk in the fridge.",
+        "korean": "우유를 냉장고에 보관해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/store"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "save",
+    "meanings": [
+      {
+        "meaning": "저축하다",
+        "english": "I save money.",
+        "korean": "돈을 저축해요."
+      },
+      {
+        "meaning": "구하다",
+        "english": "The lifeguard can save lives.",
+        "korean": "구조대원은 생명을 구할 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/save"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "tip",
+    "meanings": [
+      {
+        "meaning": "조언, 비결",
+        "english": "Thanks for the tip.",
+        "korean": "조언 고마워요."
+      },
+      {
+        "meaning": "끝부분",
+        "english": "The tip of the pencil broke.",
+        "korean": "연필 끝이 부러졌어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/tip"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "charge",
+    "meanings": [
+      {
+        "meaning": "요금을 청구하다",
+        "english": "They charge five dollars.",
+        "korean": "그들은 5달러를 청구해요."
+      },
+      {
+        "meaning": "충전하다",
+        "english": "Charge your phone.",
+        "korean": "휴대전화를 충전해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/charge"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "order",
+    "meanings": [
+      {
+        "meaning": "주문하다",
+        "english": "I'll order pizza.",
+        "korean": "피자를 주문할게요."
+      },
+      {
+        "meaning": "순서",
+        "english": "Put the cards in order.",
+        "korean": "카드를 순서대로 놓아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/order"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "return",
+    "meanings": [
+      {
+        "meaning": "돌아오다",
+        "english": "I'll return soon.",
+        "korean": "곧 돌아올게요."
+      },
+      {
+        "meaning": "반품하다",
+        "english": "Can I return this shirt?",
+        "korean": "이 셔츠를 반품할 수 있나요?"
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/return"
+  },
+  {
+    "category": "쇼핑과 일상",
+    "word": "receipt",
+    "meanings": [
+      {
+        "meaning": "영수증",
+        "english": "Keep your receipt.",
+        "korean": "영수증을 보관해요."
+      },
+      {
+        "meaning": "수령",
+        "english": "Please confirm receipt of the package.",
+        "korean": "소포를 받았는지 확인해 주세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/receipt"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "ball",
+    "meanings": [
+      {
+        "meaning": "공",
+        "english": "Throw the ball.",
+        "korean": "공을 던져요."
+      },
+      {
+        "meaning": "무도회",
+        "english": "They went to a ball.",
+        "korean": "그들은 무도회에 갔어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/ball"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "pool",
+    "meanings": [
+      {
+        "meaning": "수영장",
+        "english": "The pool is warm.",
+        "korean": "수영장이 따뜻해요."
+      },
+      {
+        "meaning": "공동으로 모으다",
+        "english": "Let's pool our money.",
+        "korean": "돈을 함께 모아요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/pool"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "score",
+    "meanings": [
+      {
+        "meaning": "점수",
+        "english": "What is the score?",
+        "korean": "점수가 어떻게 돼요?"
+      },
+      {
+        "meaning": "득점하다",
+        "english": "Our team can score again.",
+        "korean": "우리 팀은 다시 득점할 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/score"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "draw",
+    "meanings": [
+      {
+        "meaning": "그리다",
+        "english": "Draw a circle.",
+        "korean": "동그라미를 그려요."
+      },
+      {
+        "meaning": "무승부로 끝나다",
+        "english": "The two teams often draw.",
+        "korean": "두 팀은 자주 비겨요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/draw"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "pitch",
+    "meanings": [
+      {
+        "meaning": "공을 던지다",
+        "english": "Pitch the ball gently.",
+        "korean": "공을 부드럽게 던져요."
+      },
+      {
+        "meaning": "음의 높이",
+        "english": "The singer has perfect pitch.",
+        "korean": "그 가수는 절대음감을 가지고 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/pitch"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "race",
+    "meanings": [
+      {
+        "meaning": "경주",
+        "english": "She won the race.",
+        "korean": "그녀는 경주에서 이겼어요."
+      },
+      {
+        "meaning": "재빨리 달리다",
+        "english": "Race to the finish line.",
+        "korean": "결승선까지 달려요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/race"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "club",
+    "meanings": [
+      {
+        "meaning": "동아리",
+        "english": "I joined the music club.",
+        "korean": "음악 동아리에 가입했어요."
+      },
+      {
+        "meaning": "골프채",
+        "english": "He chose a golf club.",
+        "korean": "그는 골프채를 골랐어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/club"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "play",
+    "meanings": [
+      {
+        "meaning": "놀다",
+        "english": "The children play outside.",
+        "korean": "아이들이 밖에서 놀아요."
+      },
+      {
+        "meaning": "연극",
+        "english": "We watched a play.",
+        "korean": "연극을 봤어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/play"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "catch",
+    "meanings": [
+      {
+        "meaning": "잡다",
+        "english": "Catch the ball.",
+        "korean": "공을 잡아요."
+      },
+      {
+        "meaning": "타다",
+        "english": "We can catch the next bus.",
+        "korean": "다음 버스를 탈 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/catch"
+  },
+  {
+    "category": "놀이와 스포츠",
+    "word": "run",
+    "meanings": [
+      {
+        "meaning": "달리다",
+        "english": "I run every morning.",
+        "korean": "매일 아침 달려요."
+      },
+      {
+        "meaning": "운영하다",
+        "english": "They run a small cafe.",
+        "korean": "그들은 작은 카페를 운영해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/run"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "bank",
+    "meanings": [
+      {
+        "meaning": "은행",
+        "english": "The bank closes at five.",
+        "korean": "은행은 다섯 시에 문을 닫아요."
+      },
+      {
+        "meaning": "강둑",
+        "english": "We sat on the river bank.",
+        "korean": "강둑에 앉았어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bank"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "bridge",
+    "meanings": [
+      {
+        "meaning": "다리",
+        "english": "We crossed the bridge.",
+        "korean": "다리를 건넜어요."
+      },
+      {
+        "meaning": "차이를 좁히다",
+        "english": "Music can bridge cultures.",
+        "korean": "음악은 문화 간 차이를 좁힐 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/bridge"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "field",
+    "meanings": [
+      {
+        "meaning": "들판",
+        "english": "Cows graze in the field.",
+        "korean": "소들이 들판에서 풀을 뜯어요."
+      },
+      {
+        "meaning": "분야",
+        "english": "She works in the medical field.",
+        "korean": "그녀는 의료 분야에서 일해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/field"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "capital",
+    "meanings": [
+      {
+        "meaning": "수도",
+        "english": "Seoul is the capital of Korea.",
+        "korean": "서울은 한국의 수도예요."
+      },
+      {
+        "meaning": "대문자",
+        "english": "Write your name in capital letters.",
+        "korean": "이름을 대문자로 쓰세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/capital"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "rock",
+    "meanings": [
+      {
+        "meaning": "바위",
+        "english": "The rock is heavy.",
+        "korean": "바위가 무거워요."
+      },
+      {
+        "meaning": "흔들다",
+        "english": "Rock the baby gently.",
+        "korean": "아기를 부드럽게 흔들어 주세요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/rock"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "wave",
+    "meanings": [
+      {
+        "meaning": "파도",
+        "english": "A big wave hit the beach.",
+        "korean": "큰 파도가 해변을 덮쳤어요."
+      },
+      {
+        "meaning": "손을 흔들다",
+        "english": "Wave goodbye.",
+        "korean": "손을 흔들며 작별 인사해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/wave"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "fall",
+    "meanings": [
+      {
+        "meaning": "떨어지다",
+        "english": "Leaves fall from trees.",
+        "korean": "나뭇잎이 나무에서 떨어져요."
+      },
+      {
+        "meaning": "가을(미국식)",
+        "english": "I like the colors of fall.",
+        "korean": "가을의 색깔을 좋아해요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/fall"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "breeze",
+    "meanings": [
+      {
+        "meaning": "산들바람",
+        "english": "A cool breeze blew.",
+        "korean": "시원한 산들바람이 불었어요."
+      },
+      {
+        "meaning": "아주 쉬운 일",
+        "english": "The quiz was a breeze.",
+        "korean": "퀴즈가 정말 쉬웠어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/breeze"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "cloud",
+    "meanings": [
+      {
+        "meaning": "구름",
+        "english": "A cloud covered the sun.",
+        "korean": "구름이 해를 가렸어요."
+      },
+      {
+        "meaning": "흐리게 하다",
+        "english": "Fear can cloud your judgment.",
+        "korean": "두려움은 판단을 흐릴 수 있어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/cloud"
+  },
+  {
+    "category": "세상과 장소",
+    "word": "storm",
+    "meanings": [
+      {
+        "meaning": "폭풍",
+        "english": "A storm is coming.",
+        "korean": "폭풍이 오고 있어요."
+      },
+      {
+        "meaning": "화가 나서 성큼 가다",
+        "english": "He stormed out of the room.",
+        "korean": "그는 화가 나서 방을 성큼성큼 나갔어요."
+      }
+    ],
+    "reference": "https://dictionary.cambridge.org/dictionary/english/storm"
+  }
+]
