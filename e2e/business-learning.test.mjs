@@ -264,10 +264,10 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),22);
+    assert.equal(await page.locator('.ladder-category').count(),23);
     const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
     assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
-    assert.deepEqual(await metrics.locator('strong').allTextContents(),['121개','1010단계','1655개','8편']);
+    assert.deepEqual(await metrics.locator('strong').allTextContents(),['121개','1050단계','1715개','9편']);
     assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),15);
     await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
     assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
@@ -288,9 +288,9 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     }
 
     assert.equal(await page.locator('.ladder-cinema-group').count(),1);
-    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),8);
-    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),80);
-    assert.equal(await page.locator('.ladder-word-grid a').count(),190);
+    assert.equal(await page.locator('.ladder-cinema-group .cinema-category').count(),9);
+    assert.equal(await page.locator('.ladder-cinema-group .ladder-word-grid a').count(),90);
+    assert.equal(await page.locator('.ladder-word-grid a').count(),200);
     assert.ok(await page.locator('.ladder-home').evaluate(el=>el.getBoundingClientRect().top)<await page.locator('.ladder-mission-title').evaluate(el=>el.getBoundingClientRect().top));
     assert.equal(await page.getByText(/보호자/).count(),0);
     assert.equal(await page.getByRole('button',{name:'적립금',exact:true}).count(),0);
@@ -340,6 +340,18 @@ test('English Ladder: themed sections before writing, original audio, repeat and
     assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/dont-say-good-luck/last-minute');
     const newAudioLengths=await page.evaluate(async()=>{const ctx=new AudioContext();try{return await Promise.all(['word','1','2','3','4','example'].map(async x=>(await ctx.decodeAudioData(await (await fetch('/audio/ladder/v1/go-along-with/'+x+'.mp3')).arrayBuffer())).duration));}finally{await ctx.close()}});
     assert.ok(newAudioLengths.every(x=>x>0.4));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.goto(base);
+    await page.locator('[data-topic="ray-gunn"] summary').click();
+    assert.equal(await page.locator('[data-topic="ray-gunn"] .ladder-word-grid a').count(),10);
+    await page.locator('[data-topic="ray-gunn"] .movie-start').click();
+    await page.waitForURL('**/ladder/ray-gunn/get-to-the-bottom-of');
+    assert.equal(await page.locator('.ladder-steps li').count(),4);
+    assert.equal(await page.locator('#dialogue .movie-bubble').count(),2);
+    assert.ok(await page.locator('#movie-recall').isVisible());
+    assert.equal(await page.getByRole('link',{name:'다음 레슨 →'}).getAttribute('href'),'/ladder/ray-gunn/doesnt-add-up');
+    const rayGunnAudioLengths=await page.evaluate(async()=>{const ctx=new AudioContext();try{return await Promise.all(['word','1','2','3','4','example'].map(async x=>(await ctx.decodeAudioData(await (await fetch('/audio/ladder/v1/get-to-the-bottom-of/'+x+'.mp3')).arrayBuffer())).duration));}finally{await ctx.close()}});
+    assert.ok(rayGunnAudioLengths.every(x=>x>0.4));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(base);
     await page.getByText('생활 영어 · 일상과 습관',{exact:true}).click();
@@ -414,7 +426,7 @@ test('learning navigation: direct words and films, expandable film links, supple
    assert.equal(await menu.getByRole('link',{name:/영화 영어/}).getAttribute('aria-current'),'location');
    await page.waitForFunction(()=>document.getElementById('course-cinema')?.getBoundingClientRect().top<100);
    await menu.getByText('영화별 바로가기',{exact:true}).click();
-   assert.equal(await menu.locator('.sidebar-film-links a').count(),8);
+   assert.equal(await menu.locator('.sidebar-film-links a').count(),9);
    await menu.locator('a[href="/#movie-ladies-first"]').click();
    await page.waitForURL('**/#movie-ladies-first');
    await page.waitForFunction(()=>document.getElementById('movie-ladies-first')?.open===true);
@@ -474,19 +486,19 @@ test('review dashboard resumes real incomplete checks and offers text-only workp
   try{
     await page.goto(base);
     const panel=page.getByLabel('내 복습 현황');
-    await panel.getByText('0/188개 레슨 전체 체크').waitFor();
+    await panel.getByText('0/198개 레슨 전체 체크').waitFor();
     await panel.getByRole('link',{name:'새 레슨 시작 →'}).click();
     await page.waitForURL('**/ladder/practice');
     await page.getByRole('checkbox').first().check();
     await page.getByRole('link',{name:'← English Ladder 전체'}).click();
-    await panel.getByText('문장 1/944단계 체크',{exact:false}).waitFor();
+    await panel.getByText('문장 1/984단계 체크',{exact:false}).waitFor();
     await panel.getByRole('link',{name:'미완료 레슨 이어하기 →'}).click();
     await page.waitForURL('**/ladder/practice');
     await page.waitForFunction(()=>document.querySelector('.ladder-steps input[type=checkbox]')?.checked===true);
     assert.ok(await page.getByRole('checkbox').first().isChecked());
     for(const box of await page.getByRole('checkbox').all())await box.check();
     await page.getByRole('link',{name:'← English Ladder 전체'}).click();
-    await panel.getByText('1/188개 레슨 전체 체크').waitFor();
+    await panel.getByText('1/198개 레슨 전체 체크').waitFor();
     await page.goto(base+'/ladder/arrange');
     const task=page.getByLabel('실무 응용 영작',{exact:true});
     await task.getByLabel('실무 응용 영작 입력').fill('I will arrange training.');

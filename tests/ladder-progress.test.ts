@@ -11,8 +11,8 @@ test('existing progress records tolerate invalid JSON, invalid indexes and dupli
 test('home counts public unique expressions only, not legacy routes, shared movies twice or unverified completion',()=>{
   const values=new Map([[practiceKey('practice'),'[0,1,2,3,4,5]'],[practiceKey('hands-tied'),'[0,0,1]'],[practiceKey('take-your-time'),'[0,1,2]']]);
   const summary=summarizePractice({getItem:key=>values.get(key)??null});
-  assert.equal(summary.total,188);
-  assert.equal(summary.totalSteps,944);
+  assert.equal(summary.total,198);
+  assert.equal(summary.totalSteps,984);
   assert.equal(summary.complete,1);
   assert.equal(summary.checked,8);
   assert.deepEqual(summary.partial.map(x=>[x.id,x.checked,x.href]),[['hands-tied',2,'/ladder/bad-day/hands-tied']]);

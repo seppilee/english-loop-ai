@@ -2,11 +2,11 @@ import {movieDetails,newMovieSections} from '../lib/movie-learning';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {allLadderLessons,ladderSections,cinemaSection,movieSections,publicMovieSections} from '../lib/ladder-data';
-test('110 vocabulary lessons in eleven named groups and 8 public movie themes with unique audio',()=>{
+test('110 vocabulary lessons in eleven named groups and 9 public movie themes with unique audio',()=>{
   assert.equal(ladderSections.length,11);
   for(const group of ladderSections){assert.equal(group.lessons.length,10);for(const l of group.lessons){assert.equal(l.steps.length,6);assert.ok(l.steps.every(s=>s.english.toLowerCase().includes(l.word.toLowerCase())&&s.korean));}}
-  assert.equal(publicMovieSections.length,8);
-  assert.equal(new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size,78);
+  assert.equal(publicMovieSections.length,9);
+  assert.equal(new Set(publicMovieSections.flatMap(s=>s.lessons.map(l=>l.id))).size,88);
   assert.equal(cinemaSection.lessons.length,10);
   const latest=publicMovieSections[2];
   assert.equal(latest.id,"office-romance");
@@ -15,8 +15,8 @@ test('110 vocabulary lessons in eleven named groups and 8 public movie themes wi
   assert.ok(latest.lessons.every(l=>!prior.has(l.id)));
   assert.ok(cinemaSection.lessons.every(l=>l.steps.length===3));
   for(const section of movieSections)assert.equal(section.lessons.length,10);
-  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,195);
-  assert.equal(allLadderLessons.length,195);
+  assert.equal(new Set(allLadderLessons.map(l=>l.id)).size,205);
+  assert.equal(allLadderLessons.length,205);
 });
 
 import {ladderDetails} from '../lib/ladder-detail';
@@ -30,7 +30,7 @@ test('every new lesson has all required static MP3 clips',()=>{
     assert.ok(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===0xff,`${lesson.id}/${label} MP3 header`);
     count++;
   }
-  assert.equal(count,1430);
+  assert.equal(count,1490);
 });
 
 test('all 110 word lessons have editorial pronunciation, usage, collocations, contrast, family, example and correction',()=>{
@@ -40,8 +40,8 @@ test('all 110 word lessons have editorial pronunciation, usage, collocations, co
   assert.ok(movieSections.flatMap(s=>s.lessons).every(l=>!ladderDetails[l.id]));
 });
 
-test('five new movies: 50 distinct expressions, rich context, four steps, paired dialogue and original application examples',()=>{
-  assert.equal(newMovieSections.length,5);
+test('six new movies: 60 distinct expressions, rich context, four steps, paired dialogue and original application examples',()=>{
+  assert.equal(newMovieSections.length,6);
   const old=new Set(movieSections.slice(0,4).flatMap(s=>s.lessons.map(l=>l.word.toLowerCase().replace(/[^a-z0-9]/g,''))));
   const found=new Set<string>();
   for(const film of newMovieSections){
@@ -53,7 +53,7 @@ test('five new movies: 50 distinct expressions, rich context, four steps, paired
       const d=movieDetails[lesson.id];assert.ok(d);assert.equal(d.reply,lesson.steps[3].english);assert.equal(d.replyKo,lesson.steps[3].korean);assert.equal(d.partners.length,2);assert.ok(Object.values(d).every(Boolean));assert.notEqual(d.example,lesson.steps[2].english);
     }
   }
-  assert.equal(found.size,50);
+  assert.equal(found.size,60);
 });
 
 import {expandedWordGroups} from '../lib/word-expansion';
