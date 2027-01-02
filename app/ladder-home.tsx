@@ -1,5 +1,6 @@
 import { LadderArt } from './ladder-art';
 import surpriseWords from '@/lib/surprise-words.json';
+import { twoSoundClips, twoSoundWords } from '@/lib/two-sounds';
 import { movieDetails } from '@/lib/movie-learning';
 import { ladderDetails } from '@/lib/ladder-detail';
 import { vocabularyLessons } from '@/lib/vocabulary-lessons';
@@ -12,7 +13,7 @@ const vocabularyCount=stressCount+ladderSections.reduce((sum,s)=>sum+s.lessons.l
 const vocabularySteps=stressCount*6+ladderSections.flatMap(s=>s.lessons).reduce((sum,l)=>sum+l.steps.length,0);
 const publicMovieLessons=[...new Map(publicMovieSections.flatMap(s=>s.lessons).map(l=>[l.id,l])).values()];
 const movieSteps=publicMovieLessons.reduce((sum,l)=>sum+l.steps.length,0);
-const mp3Count=stressCount*15+allLadderLessons.reduce((sum,l)=>sum+l.steps.length+1+(ladderDetails[l.id]?2:0)+(movieDetails[l.id]?1:0),0);
+const mp3Count=stressCount*15+allLadderLessons.reduce((sum,l)=>sum+l.steps.length+1+(ladderDetails[l.id]?2:0)+(movieDetails[l.id]?1:0),0)+twoSoundWords.length*twoSoundClips.length;
 const movieCards=publicMovieSections.reduce((sum,s)=>sum+s.lessons.length,0);
 const courses=[
   {id:'stress',label:'명사·동사 강세',count:stressCount,icon:AudioLines},
@@ -50,11 +51,11 @@ export function LadderHome(){
     </div>
     <nav className="ladder-course-quick" aria-label="학습 과정 바로가기">
       <div className="ladder-course-quick-intro"><strong>원하는 과정으로 바로 시작</strong><span>각 과정 카드를 눌러 단어를 골라 보세요.</span></div>
-      <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}<a href="/surprise-words"><Sparkles size={19} aria-hidden="true"/><span>반전 영단어<small>{surpriseWords.length}개</small></span><ArrowUpRight size={14} aria-hidden="true"/></a></div>
+      <div className="ladder-course-quick-grid">{courses.map(({id,label,count,icon:Icon})=><a key={id} href={'#course-'+id} onClick={()=>openCourse(id)}><Icon aria-hidden="true" size={19}/><span>{label}<small>{count}{id==='cinema'?'편':'개'}</small></span><ArrowUpRight size={14} aria-hidden="true"/></a>)}<a href="/surprise-words"><Sparkles size={19} aria-hidden="true"/><span>반전 영단어<small>{surpriseWords.length}개</small></span><ArrowUpRight size={14} aria-hidden="true"/></a><a href="/two-sounds"><AudioLines size={19} aria-hidden="true"/><span>한 단어 두 소리<small>{twoSoundWords.length}개</small></span><ArrowUpRight size={14} aria-hidden="true"/></a></div>
       <a className="ladder-writing-link" href="#writing-mission">추가 학습 · 영작하기 미션 ↓</a>
     </nav>
     <div className="ladder-flow ladder-home-flow"><span><Headphones size={18}/> 듣기</span><span><MessagesSquare size={18}/> 따라 말하기</span><span><TrendingUp size={18}/> 문장 확장</span><span><Repeat2 size={18}/> 반복 복습</span></div>
-    <div id="course-list" className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>카드를 눌러 예시부터 시작해 보세요 · {ladderSections.length+publicMovieSections.length+2}개 테마</small></div>
+    <div id="course-list" className="ladder-section-heading"><div><small className="ladder-section-kicker">CHOOSE YOUR LADDER</small><h2>주제별 English Ladder</h2></div><small>카드를 눌러 예시부터 시작해 보세요 · {ladderSections.length+publicMovieSections.length+3}개 테마</small></div>
     <div className="ladder-category-grid">
     <details id="course-stress" className="ladder-category">
       <summary><span className="ladder-number"><AudioLines size={21} aria-hidden="true"/><b>01</b></span><span><strong>명사와 동사 · 강세가 바뀌는 단어</strong><small>11개 단어 · 명사와 동사의 발음 비교</small><span className="ladder-card-example"><b>PROtest → proTEST</b><em>Students joined the protest.</em></span></span><span className="ladder-count">11</span></summary>
@@ -70,6 +71,10 @@ export function LadderHome(){
     <details id="course-surprise" className="ladder-category" data-topic="learning">
       <summary><span className="ladder-number"><Sparkles size={21} aria-hidden="true"/><b>NEW</b></span><span><strong>반전 영단어 · 아는 단어의 새로운 뜻</strong><small>{surpriseWords.length}개 단어 · {surpriseWords.length*2}개 예문 · 반전 퀴즈</small><span className="ladder-card-example"><b>iron · 철 → 다림질하다</b><em>I iron my shirt.</em></span></span><span className="ladder-count">{surpriseWords.length}</span></summary>
       <div className="ladder-category-body"><a className="vocabulary-entry" href="/surprise-words"><span>WORD DISCOVERY</span><strong>반전 영단어 시작 ↗</strong><small>생활 주제 10개 · 익숙한 뜻과 반전 뜻을 비교해요.</small></a></div>
+    </details>
+    <details id="course-two-sounds" className="ladder-category" data-topic="communication">
+      <summary><span className="ladder-number"><AudioLines size={21} aria-hidden="true"/><b>NEW</b></span><span><strong>한 단어 두 소리 · 소리가 바뀌면 뜻도 바뀌어요</strong><small>{twoSoundWords.length}개 단어 · 미국식 음성 · 소리 퀴즈</small><span className="ladder-card-example"><b>tear · 눈물 /tɪr/ → 찢다 /ter/</b><em>Don&apos;t shed a tear if you tear your jeans.</em></span></span><span className="ladder-count">{twoSoundWords.length}</span></summary>
+      <div className="ladder-category-body"><a className="vocabulary-entry" href="/two-sounds"><span>TWO SOUNDS</span><strong>한 단어 두 소리 시작 ↗</strong><small>{twoSoundWords.map(item=>item.word).join(' · ')}</small></a></div>
     </details>
     <section id="course-cinema" className="ladder-cinema-group" aria-labelledby="cinema-group-title">
       <header className="ladder-cinema-group-header">

@@ -264,11 +264,11 @@ test('English Ladder: themed sections before writing, original audio, repeat and
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(base);
-    assert.equal(await page.locator('.ladder-category').count(),15);
+    assert.equal(await page.locator('.ladder-category').count(),16);
     const metrics=page.getByLabel('English Ladder 학습 콘텐츠 현황');
     assert.equal(await metrics.locator('.ladder-stat-card').count(),4);
-    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','650단계','1055개','8편']);
-    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),8);
+    assert.deepEqual(await metrics.locator('strong').allTextContents(),['61개','650단계','1115개','8편']);
+    assert.equal(await page.getByLabel('학습 과정 바로가기').locator('.ladder-course-quick-grid a').count(),9);
     await page.getByLabel('학습 과정 바로가기').getByRole('link',{name:/생활 영어/}).click();
     assert.ok(await page.locator('#course-everyday').evaluate(el=>el.open));
     await page.locator('#course-everyday summary').click();
@@ -453,5 +453,42 @@ test('반전 영단어: 기존 학습 메뉴, 100개 카드, 정답 펼치기 �
     await page.locator('#course-surprise summary').click();
     await page.locator('#course-surprise a[href="/surprise-words"]').click();
     await page.waitForURL('**/surprise-words');
+  }finally{await context.close()}
+});
+
+test('한 단어 두 소리: 홈 링크, 실제 음성 60개, 소리 퀴즈 및 모바일', {timeout:60000}, async()=>{
+  const {context,page}=await makePage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await page.goto(base);
+    await page.locator('#course-two-sounds summary').click();
+    await page.locator('#course-two-sounds a[href="/two-sounds"]').click();
+    await page.waitForURL('**/two-sounds');
+    const cards=page.locator('.two-sound-card');
+    assert.equal(await cards.count(),10);
+    const lengths=await page.evaluate(async()=>{
+      const ctx=new AudioContext();
+      try{return await Promise.all([...document.querySelectorAll('.two-sound-card')].flatMap(card=>['a','b','a-sentence','b-sentence','twist','quiz'].map(async clip=>{
+        const response=await fetch(`/audio/two-sounds/v1/${card.id}/${clip}.mp3`);
+        return response.ok?(await ctx.decodeAudioData(await response.arrayBuffer())).duration:0;
+      })))}finally{await ctx.close()}
+    });
+    assert.equal(lengths.length,60);
+    assert.ok(lengths.every(s=>s>.5&&s<15),String(lengths));
+    const tear=page.locator('#tear');
+    const playing=page.waitForResponse(r=>r.url().endsWith('/two-sounds/v1/tear/b.mp3'));
+    const button=page.getByRole('button',{name:'tear B 소리 듣기'});
+    await button.click();
+    assert.ok((await playing).ok());
+    await page.waitForFunction(()=>document.querySelector('[aria-label="tear B 소리 듣기"]').getAttribute('aria-pressed')==='false');
+    assert.equal(await tear.getByRole('alert').count(),0);
+    await tear.getByRole('button',{name:/^B 소리/}).click();
+    await tear.getByText(/다시 골라/).waitFor();
+    await tear.getByRole('button',{name:/^A 소리/}).click();
+    await tear.getByText(/정답이에요/).waitFor();
+    await page.getByText('소리 퀴즈 10개 중 1개 맞혔어요',{exact:true}).waitFor();
+    assert.equal(await page.getByText(/@[ab]/).count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
   }finally{await context.close()}
 });
