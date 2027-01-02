@@ -524,3 +524,16 @@
 .surprise-words .ladder-home-flow{flex-wrap:wrap}
 .surprise-words .ladder-section-heading h2{font-size:22px}
 @media(max-width:640px){.surprise-grid{grid-template-columns:1fr;gap:10px}.surprise-demo{padding:0 17px 18px}.surprise-demo>div{padding:10px 14px}.surprise-demo>div:nth-child(2){margin-left:5%}.surprise-demo>div:nth-child(3){margin-left:10%}.surprise-card h3{font-size:27px}}
+
+/* One spelling, two sounds */
+.two-sound-card h2{font-size:30px;margin:4px 0 14px;line-height:1.2;font-family:'DM Sans',sans-serif}
+.two-sound-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.two-sounds .ladder-button{min-height:44px}
+.two-sound-twist{border-radius:14px;padding:13px;margin:10px 0;background:#eee9ff}
+.two-sound-twist small{display:block;color:#35435c;font-weight:900}
+.two-sound-twist p{margin:5px 0}
+.two-sound-twist .ladder-button{margin-top:6px}
+.two-sound-quiz{border:0;padding:0;margin:16px 0 0;min-width:0}
+.two-sound-quiz legend{font-weight:900;color:#23366c;padding:0}
+.two-sound-quiz .ladder-quiz-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two-sound-score{font-weight:800;color:#23366c;margin:0 0 12px}
