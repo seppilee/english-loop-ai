@@ -1,0 +1,312 @@
+[
+  {
+    "word": "desert",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "사막",
+        "ipa": "/ˈdezɚt/",
+        "hint": "앞에 강세",
+        "english": "It hardly ever rains in the desert@a.",
+        "korean": "사막에는 비가 거의 내리지 않아요."
+      },
+      {
+        "pos": "동사",
+        "meaning": "버리고 떠나다",
+        "ipa": "/dɪˈzɝːt/",
+        "hint": "뒤에 강세",
+        "english": "A true friend will not desert@b you.",
+        "korean": "진정한 친구는 당신을 버리고 떠나지 않아요."
+      }
+    ],
+    "twist": {
+      "english": "He would never desert@b his camel in the desert@a.",
+      "korean": "그는 사막에서 자기 낙타를 절대 버리고 떠나지 않을 거예요."
+    },
+    "quiz": {
+      "english": "Please don't desert@b me now.",
+      "korean": "제발 지금 저를 버리고 떠나지 마세요.",
+      "answer": "b"
+    },
+    "tip": "‘버리고 떠나다’ desert는 디저트 dessert와 소리가 똑같아요."
+  },
+  {
+    "word": "tear",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "눈물",
+        "ipa": "/tɪr/",
+        "hint": "ear와 같은 끝소리",
+        "english": "A tear@a rolled down her cheek.",
+        "korean": "눈물 한 방울이 그녀의 볼을 타고 흘렀어요."
+      },
+      {
+        "pos": "동사",
+        "meaning": "찢다",
+        "ipa": "/ter/",
+        "hint": "bear와 같은 끝소리",
+        "english": "Be careful not to tear@b the page.",
+        "korean": "책장을 찢지 않도록 조심하세요."
+      }
+    ],
+    "twist": {
+      "english": "Don't shed a tear@a if you tear@b your jeans.",
+      "korean": "청바지가 찢어져도 눈물 흘리지 마세요."
+    },
+    "quiz": {
+      "english": "She wiped away a tear@a.",
+      "korean": "그녀는 눈물을 닦았어요.",
+      "answer": "a"
+    },
+    "tip": "찢다의 과거형은 tore, 과거분사는 torn이에요."
+  },
+  {
+    "word": "wind",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "바람",
+        "ipa": "/wɪnd/",
+        "hint": "짧은 i 소리",
+        "english": "The wind@a is strong today.",
+        "korean": "오늘은 바람이 강해요."
+      },
+      {
+        "pos": "동사",
+        "meaning": "감다",
+        "ipa": "/waɪnd/",
+        "hint": "find와 같은 끝소리",
+        "english": "You have to wind@b this old clock every day.",
+        "korean": "이 오래된 시계는 매일 태엽을 감아야 해요."
+      }
+    ],
+    "twist": {
+      "english": "Wind@b up the kite string before the wind@a gets stronger.",
+      "korean": "바람이 더 강해지기 전에 연줄을 감으세요."
+    },
+    "quiz": {
+      "english": "The wind@a blew my hat off.",
+      "korean": "바람에 제 모자가 날아갔어요.",
+      "answer": "a"
+    },
+    "tip": "감다의 과거형은 wound예요. 아래 wound 카드에서 또 한 번 반전이 나와요."
+  },
+  {
+    "word": "minute",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "분, 잠깐",
+        "ipa": "/ˈmɪnɪt/",
+        "hint": "앞에 강세",
+        "english": "Please wait a minute@a.",
+        "korean": "잠깐만 기다려 주세요."
+      },
+      {
+        "pos": "형용사",
+        "meaning": "아주 작은",
+        "ipa": "/maɪˈnuːt/",
+        "hint": "뒤에 강세, my로 시작",
+        "english": "I found a minute@b crack in the cup.",
+        "korean": "컵에서 아주 작은 금을 발견했어요."
+      }
+    ],
+    "twist": {
+      "english": "It took a minute@a to find the minute@b hole.",
+      "korean": "그 아주 작은 구멍을 찾는 데 1분이 걸렸어요."
+    },
+    "quiz": {
+      "english": "There is a minute@b difference between the two photos.",
+      "korean": "두 사진에는 아주 작은 차이가 있어요.",
+      "answer": "b"
+    },
+    "tip": "1분처럼 짧고, 눈에 안 보일 만큼 작다고 이어서 기억해 보세요."
+  },
+  {
+    "word": "content",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "내용, 콘텐츠",
+        "ipa": "/ˈkɑːntent/",
+        "hint": "앞에 강세",
+        "english": "The content@a of this video is useful.",
+        "korean": "이 영상의 내용은 유용해요."
+      },
+      {
+        "pos": "형용사",
+        "meaning": "만족한",
+        "ipa": "/kənˈtent/",
+        "hint": "뒤에 강세",
+        "english": "The cat looks content@b in the sun.",
+        "korean": "고양이가 햇볕 아래에서 만족스러워 보여요."
+      }
+    ],
+    "twist": {
+      "english": "I am content@b with the content@a of my blog.",
+      "korean": "저는 제 블로그의 콘텐츠에 만족해요."
+    },
+    "quiz": {
+      "english": "Please check the content@a of this email.",
+      "korean": "이 이메일의 내용을 확인해 주세요.",
+      "answer": "a"
+    },
+    "tip": "만족하는 대상은 content with로 이어 말해요."
+  },
+  {
+    "word": "bow",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "활, 나비 모양 매듭",
+        "ipa": "/boʊ/",
+        "hint": "go와 같은 끝소리",
+        "english": "She tied the ribbon in a bow@a.",
+        "korean": "그녀는 리본을 나비 모양으로 묶었어요."
+      },
+      {
+        "pos": "동사·명사",
+        "meaning": "고개 숙여 인사하다, 인사",
+        "ipa": "/baʊ/",
+        "hint": "now와 같은 끝소리",
+        "english": "Koreans often bow@b to greet older people.",
+        "korean": "한국 사람들은 어른께 흔히 고개 숙여 인사해요."
+      }
+    ],
+    "twist": {
+      "english": "Take a bow@b with that bow@a in your hair!",
+      "korean": "머리에 그 나비 리본을 단 채로 인사해 보세요!"
+    },
+    "quiz": {
+      "english": "The actors bow@b after every show.",
+      "korean": "배우들은 공연이 끝날 때마다 고개 숙여 인사해요.",
+      "answer": "b"
+    },
+    "tip": "무지개 rainbow의 bow는 활이라서 /boʊ/로 읽어요."
+  },
+  {
+    "word": "wound",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "상처",
+        "ipa": "/wuːnd/",
+        "hint": "긴 oo 소리",
+        "english": "The nurse cleaned the wound@a.",
+        "korean": "간호사가 상처를 깨끗이 닦았어요."
+      },
+      {
+        "pos": "동사 과거형",
+        "meaning": "감았다(wind의 과거)",
+        "ipa": "/waʊnd/",
+        "hint": "found와 같은 끝소리",
+        "english": "She wound@b the scarf around her neck.",
+        "korean": "그녀는 목에 스카프를 감았어요."
+      }
+    ],
+    "twist": {
+      "english": "He wound@b a bandage around the wound@a.",
+      "korean": "그는 상처에 붕대를 감았어요."
+    },
+    "quiz": {
+      "english": "The wound@a will heal soon.",
+      "korean": "상처는 곧 나을 거예요.",
+      "answer": "a"
+    },
+    "tip": "find → found처럼 wind → wound로 묶으면 쉬워요."
+  },
+  {
+    "word": "bass",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "베이스(악기), 저음",
+        "ipa": "/beɪs/",
+        "hint": "base와 같은 소리",
+        "english": "My brother plays the bass@a in a band.",
+        "korean": "제 남동생은 밴드에서 베이스를 연주해요."
+      },
+      {
+        "pos": "명사",
+        "meaning": "배스(농어류 물고기)",
+        "ipa": "/bæs/",
+        "hint": "class와 같은 끝소리",
+        "english": "We caught a big bass@b in the lake.",
+        "korean": "우리는 호수에서 큰 배스를 잡았어요."
+      }
+    ],
+    "twist": {
+      "english": "He sang about a bass@b while playing the bass@a.",
+      "korean": "그는 베이스를 연주하며 배스라는 물고기에 대해 노래했어요."
+    },
+    "quiz": {
+      "english": "Turn up the bass@a, please.",
+      "korean": "저음을 키워 주세요.",
+      "answer": "a"
+    },
+    "tip": "악기일 때는 철자와 달리 base처럼 읽는 것이 반전이에요."
+  },
+  {
+    "word": "resume",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "이력서",
+        "ipa": "/ˈrezəmeɪ/",
+        "hint": "앞에 강세, 끝은 may",
+        "english": "I sent my resume@a yesterday.",
+        "korean": "저는 어제 이력서를 보냈어요."
+      },
+      {
+        "pos": "동사",
+        "meaning": "다시 시작하다",
+        "ipa": "/rɪˈzuːm/",
+        "hint": "뒤에 강세, 끝은 zoom",
+        "english": "The game will resume@b after the rain stops.",
+        "korean": "비가 그치면 경기가 다시 시작될 거예요."
+      }
+    ],
+    "twist": {
+      "english": "I will resume@b writing my resume@a after lunch.",
+      "korean": "점심 먹고 이력서 쓰기를 다시 시작할 거예요."
+    },
+    "quiz": {
+      "english": "Classes resume@b on Monday.",
+      "korean": "수업은 월요일에 다시 시작해요.",
+      "answer": "b"
+    },
+    "tip": "이력서는 résumé로도 써요. 이력서라는 뜻은 주로 미국식이고, 영국에서는 CV라고 해요."
+  },
+  {
+    "word": "dove",
+    "sounds": [
+      {
+        "pos": "명사",
+        "meaning": "비둘기",
+        "ipa": "/dʌv/",
+        "hint": "love와 같은 끝소리",
+        "english": "A white dove@a sat on the roof.",
+        "korean": "하얀 비둘기 한 마리가 지붕에 앉아 있었어요."
+      },
+      {
+        "pos": "동사 과거형",
+        "meaning": "뛰어들었다(dive의 과거, 미국식)",
+        "ipa": "/doʊv/",
+        "hint": "stove와 같은 끝소리",
+        "english": "He dove@b into the pool.",
+        "korean": "그는 수영장으로 뛰어들었어요."
+      }
+    ],
+    "twist": {
+      "english": "The dove@a dove@b into the bushes.",
+      "korean": "비둘기가 덤불 속으로 뛰어들었어요."
+    },
+    "quiz": {
+      "english": "She dove@b into the sea.",
+      "korean": "그녀는 바다로 뛰어들었어요.",
+      "answer": "b"
+    },
+    "tip": "영국에서는 dive의 과거형으로 보통 dived를 써요."
+  }
+]

@@ -32,6 +32,8 @@ Sample words and examples use bundled US English MP3s generated with the [Kokoro
 
 Vocabulary lessons 02 to 11 (`/vocabulary/project` and so on) are generated from `scripts/vocabulary/words/*.mjs`. After editing one, run `npm run vocabulary`. If its spoken sentences changed, also regenerate the MP3s in `public/audio/vocabulary/v1` with `scripts/vocabulary/audio.py` (instructions are at the top of that file).
 
+The `/two-sounds` page (same spelling, two pronunciations) reads `lib/two-sounds.json`. If its sentences change, regenerate `public/audio/two-sounds/v1` with `scripts/two-sounds/audio.py`.
+
 Automated KakaoTalk messaging is **not** implemented; users can copy the generated message.
 
 ## Reward rules
