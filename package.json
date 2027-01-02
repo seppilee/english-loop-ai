@@ -12,8 +12,8 @@
     "prebuild": "npm test",
     "test:e2e": "node --test e2e/*.test.mjs",
     "postbuild": "npm run test:e2e",
-    "predev": "node scripts/ladder/restore-detail-audio.mjs && node --import tsx scripts/ladder/restore-movie-audio.mjs",
-    "pretest": "node scripts/ladder/restore-detail-audio.mjs && node --import tsx scripts/ladder/restore-movie-audio.mjs"
+    "predev": "node scripts/ladder/restore-detail-audio.mjs && node --import tsx scripts/ladder/restore-movie-audio.mjs && node --import tsx scripts/ladder/restore-word-expansion-audio.mjs",
+    "pretest": "node scripts/ladder/restore-detail-audio.mjs && node --import tsx scripts/ladder/restore-movie-audio.mjs && node --import tsx scripts/ladder/restore-word-expansion-audio.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
